@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Games\BrowserGameController;
 use App\Http\Controllers\Games\LicensePlateBackgroundController;
+use App\Http\Controllers\MailingListController;
 use App\Http\Controllers\RepositoryController;
 use App\Http\Controllers\RepositoryFilesController;
 use App\Http\Controllers\SitemapController;
@@ -158,6 +159,26 @@ Route::get('/games/license-plates', LicensePlates::class)->name('games.license-p
 Route::get('/games/license-plates/backgrounds', [LicensePlateBackgroundController::class, 'index'])->name('games.license-plates.backgrounds');
 Route::get('/games/license-plates/backgrounds/state-plates.zip', [LicensePlateBackgroundController::class, 'zip'])->name('games.license-plates.backgrounds.zip');
 Route::get('/games/license-plates/plates/{code}.svg', [LicensePlateBackgroundController::class, 'show'])->where('code', 'generic|[A-Za-z]{2}')->name('games.license-plates.plate');
+
+/*
+ * Email list signup. Plain server-rendered POST/GET so the whole flow works
+ * with client-side JavaScript disabled.
+ */
+Route::post('mailing-list', [MailingListController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('mailing-list.store');
+
+Route::get('mailing-list/confirm/{token}', [MailingListController::class, 'confirm'])
+    ->middleware('throttle:30,1')
+    ->name('mailing-list.confirm');
+
+Route::get('mailing-list/unsubscribe/{subscription}', [MailingListController::class, 'showUnsubscribe'])
+    ->middleware('signed')
+    ->name('mailing-list.unsubscribe.show');
+
+Route::post('mailing-list/unsubscribe/{subscription}', [MailingListController::class, 'unsubscribe'])
+    ->middleware('signed')
+    ->name('mailing-list.unsubscribe');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
