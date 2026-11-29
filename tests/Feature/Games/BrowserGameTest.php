@@ -96,3 +96,11 @@ it('shows the losing word with the reason when a run ends', function () {
         ->assertSee('You played <strong>CARE</strong>.', false)
         ->assertSee('That word was already played.');
 });
+
+it('ignores a form posted twice for the same turn', function () {
+    $this->get('/games/four-letter-words/play')->assertOk()->assertSee('name="turn" value="0"', false);
+    $this->post('/games/four-letter-words/play', ['word' => 'CARE', 'turn' => 0])->assertRedirect('/games/four-letter-words/play');
+    $this->post('/games/four-letter-words/play', ['word' => 'CARE', 'turn' => 0])->assertRedirect('/games/four-letter-words/play');
+    expect(session('flw_browser_run.submissions'))->toBe(['CARE']);
+    $this->get('/games/four-letter-words/play')->assertOk()->assertSee('Streak: 1')->assertDontSee('Game over')->assertSee('name="turn" value="1"', false);
+});

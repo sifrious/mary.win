@@ -31,9 +31,14 @@ final class BrowserGameController extends Controller
 
     public function submit(Request $request, ValidateRun $validator)
     {
-        $data = $request->validate(['word' => ['required', 'string', 'max:32']]);
+        $data = $request->validate(['word' => ['required', 'string', 'max:32'], 'turn' => ['sometimes', 'integer', 'min:0']]);
         $run = $request->session()->get('flw_browser_run');
         abort_unless(is_array($run), 409, 'Open the game before submitting a word.');
+        // A form posted for an earlier turn (a double submit, a resent form) is stale:
+        // judging it against the word it just played would end the run.
+        if (isset($data['turn']) && (int) $data['turn'] !== count($run['submissions'])) {
+            return redirect()->route('games.flw.play');
+        }
         try {
             $words = [...$run['submissions'], $data['word']];
             $validator->validate($words);

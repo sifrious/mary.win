@@ -26,6 +26,7 @@
     @else
         <form method="post" action="{{ route('games.flw.submit') }}">
             @csrf
+            <input type="hidden" name="turn" value="{{ count($run['submissions']) }}">
             <label for="word">{{ $result['streak'] ? 'Change one letter' : 'Enter a word with four letters' }}</label>
             <input id="word" name="word" type="text" minlength="4" maxlength="4" pattern="[A-Za-z]{4}" required autocomplete="off" autocapitalize="characters" spellcheck="false" value="{{ old('word', end($result['accepted_words']) ?: '') }}">
             <button type="submit">Submit word</button>
