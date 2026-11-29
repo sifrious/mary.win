@@ -18,6 +18,19 @@ it('R1 renders the game page', function () {
         ->assertSeeLivewire(FourLetterWords::class);
 });
 
+// #17 — one landmark holding both stages, and a polite live region for outcomes.
+it('renders one main with both stages and a polite live region', function () {
+    $this->withoutVite();
+
+    $html = $this->get('/games/four-letter-words')->assertOk()->getContent();
+
+    expect(substr_count($html, '<main'))->toBe(1)
+        ->and(substr_count($html, '<section class="flw__stage"'))->toBe(2)
+        ->and($html)->toContain('aria-live="polite"')
+        ->and($html)->toContain('x-text="announcement()"')
+        ->and($html)->toContain('@media (prefers-reduced-motion: reduce)');
+});
+
 // R2 — the first real word begins the run at streak one.
 it('R2 begins the run at streak one on the first real word', function () {
     Livewire::test(FourLetterWords::class)

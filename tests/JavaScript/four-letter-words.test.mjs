@@ -155,3 +155,29 @@ test('a failed request unfreezes the composer', async () => {
     await editor.trySubmit();
     assert.equal(editor.submitting, false);
 });
+test('the live region announces accepted words and the loss, not keystrokes', async () => {
+    const editor = game(true);
+    editor.streak = 0;
+    editor.current = '';
+    editor.letters = ['', '', '', ''];
+    assert.equal(editor.announcement(), '');
+    for (const ch of 'CARE') editor.type(ch);
+    assert.equal(editor.announcement(), '');
+    editor.$wire = { submit: async () => ({ ok: true, streak: 1 }) };
+    await editor.trySubmit();
+    assert.equal(editor.announcement(), 'CARE accepted. streak 1.');
+    editor.type('W');
+    assert.equal(editor.announcement(), 'CARE accepted. streak 1.');
+    editor.letters = ['C', 'O', 'R', 'E'];
+    editor.$wire = { submit: async () => ({ ok: false, reason: 'not_one_change', streak: 1, log: ['CARE'] }) };
+    await editor.trySubmit();
+    assert.equal(editor.announcement(), 'you lost. CORE does not change exactly one letter. streak 1.');
+});
+test('Enter on a focused link or button is left to the browser', () => {
+    const editor = game();
+    editor.letters = ['C', 'A', 'R', 'D'];
+    const link = { closest: (sel) => (sel.includes('a[href]') ? {} : null) };
+    const event = key('Enter', { target: link });
+    editor.onKey(event);
+    assert.equal(event.defaultPrevented, false);
+});
