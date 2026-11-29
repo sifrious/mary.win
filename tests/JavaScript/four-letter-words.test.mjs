@@ -8,7 +8,7 @@ const template = readFileSync(new URL('../../resources/views/components/layouts/
 const script = template.slice(template.indexOf('const FLW_PAD'), template.indexOf('</script>', template.indexOf('const FLW_PAD')));
 function game(focused = false) {
     let factory;
-    const field = { value: '\u00a0'.repeat(4), setSelectionRange() {} };
+    const field = { value: '\u00a0'.repeat(4), setSelectionRange() {}, focus() {}, blur() {} };
     const document = { activeElement: focused ? field : null, addEventListener: (_, callback) => callback() };
     vm.runInNewContext(script, { document, window: { FLW_WORDS: ['CARE', 'CARD', 'CORE'] }, Alpine: { data: (_, value) => { factory = value; } } });
     const editor = factory();
@@ -78,4 +78,25 @@ test('lost games ignore digits, and selecting from submit keeps navigation worki
     editor.onKey(key('Backspace'));
     assert.equal(editor.word, 'CAE');
     assert.equal(editor.cursor, 1);
+});
+test('a loss keeps the losing word and a reason for the end screen', async () => {
+    for (const [reason, text] of [['not_a_word', 'is not in the word list'], ['not_one_change', 'does not change exactly one letter'], ['repeat', 'was already played']]) {
+        const editor = game();
+        editor.letters = ['C', 'O', 'R', 'E'];
+        editor.$wire = { submit: async () => ({ ok: false, reason, streak: 4, log: ['CARE', 'CARD'] }) };
+        await editor.trySubmit();
+        assert.equal(editor.status, 'lost');
+        assert.equal(editor.lostWord, 'CORE');
+        assert.equal(editor.reasonText(), text);
+        assert.equal(JSON.stringify(editor.endLog()), JSON.stringify([{ w: 'CORE', loss: true }, { w: 'CARE', loss: false }, { w: 'CARD', loss: false }]));
+    }
+});
+test('play again clears the losing word', async () => {
+    const editor = game();
+    editor.letters = ['C', 'O', 'R', 'E'];
+    editor.$wire = { submit: async () => ({ ok: false, reason: 'repeat', streak: 4, log: ['CARE'] }), playAgain: async () => {} };
+    await editor.trySubmit();
+    await editor.playAgain();
+    assert.equal(editor.lostWord, '');
+    assert.equal(editor.endLog().length, 0);
 });

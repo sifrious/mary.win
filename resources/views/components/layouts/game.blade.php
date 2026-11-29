@@ -44,6 +44,7 @@
                 streak: 0,
                 status: 'playing',// 'playing' | 'lost'
                 reason: null,
+                lostWord: '',     // the submit that ended the run; never a Play, so not in log
                 finalStreak: 0,
                 log: [],
                 words: null,
@@ -57,6 +58,23 @@
                 get armed() { return this.isWord && this.changed; },
 
                 promptText() { return this.current === '' ? 'enter a word with 4 letters' : 'change one letter'; },
+
+                // Why the run ended, in the core's own vocabulary (LossReason). Display only.
+                reasonText() {
+                    return {
+                        not_a_word: 'is not in the word list',
+                        not_one_change: 'does not change exactly one letter',
+                        repeat: 'was already played',
+                    }[this.reason] || 'ended the run';
+                },
+
+                // The end-screen log: the losing word on top, then the accepted words,
+                // most recent first (R7). Indexed, not keyed by word — a repeat loss puts
+                // the same word in twice.
+                endLog() {
+                    const played = this.log.map(w => ({ w, loss: false }));
+                    return this.lostWord ? [{ w: this.lostWord, loss: true }, ...played] : played;
+                },
 
                 select(i) { this.cursor = i; },
                 selectNumber(ch) {
@@ -167,6 +185,7 @@
                     } else {
                         this.status = 'lost';
                         this.reason = res.reason;
+                        this.lostWord = w;
                         this.finalStreak = res.streak;
                         this.log = res.log || [];
                         this.$refs.field?.blur(); // drop the phone keyboard so the end screen is visible
@@ -182,6 +201,7 @@
                     this.streak = 0;
                     this.status = 'playing';
                     this.reason = null;
+                    this.lostWord = '';
                     this.finalStreak = 0;
                     this.log = [];
                     this.focusField();
@@ -335,7 +355,10 @@
             letter-spacing: 0.28em;
             color: var(--soft);
         }
-        .flw__log li:first-child { color: var(--pop); font-weight: 600; }
+        .flw__log li.is-latest { color: var(--pop); font-weight: 600; }
+        .flw__log li.is-loss { color: var(--muted); text-decoration: line-through; }
+        .flw__reason { font-size: 0.82rem; color: var(--soft); margin: 0; }
+        .flw__reason b { color: var(--ink); letter-spacing: 0.28em; }
         .flw__note { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0 0; }
         .flw__note a { color: var(--pop); }
 

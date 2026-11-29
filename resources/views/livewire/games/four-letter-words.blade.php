@@ -53,10 +53,13 @@
             {{-- LOST --}}
             <main class="flw__stage" x-show="status === 'lost'" x-cloak>
                 <p class="flw__over-title">you lost.</p>
+                <p class="flw__reason" x-show="lostWord"><b x-text="lostWord"></b> <span x-text="reasonText()"></span></p>
                 <p class="flw__over-sub">STREAK&nbsp; <b x-text="finalStreak"></b></p>
 
                 <ol class="flw__log">
-                    <template x-for="w in log" :key="w"><li x-text="w"></li></template>
+                    <template x-for="(e, i) in endLog()" :key="i">
+                        <li :class="{ 'is-loss': e.loss, 'is-latest': i === (lostWord ? 1 : 0) }" x-text="e.w"></li>
+                    </template>
                 </ol>
 
                 <p class="flw__note"><a href="{{ route('games.flw.play') }}">Start a game with account saves</a></p>
