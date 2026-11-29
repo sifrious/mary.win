@@ -62,6 +62,7 @@
                         robs_rule_needs_three_letters: "rob's rule needs a plate with 3+ letters.",
                         timer_needs_positive_seconds: 'the timer needs a positive number of seconds.',
                         no_eligible_states: 'no states match those letter settings.',
+                        no_solvable_plate: 'could not deal a playable plate — try again.',
                         unknown_state: 'unknown state.',
                     }[reason] || 'rejected: ' + reason;
                 },

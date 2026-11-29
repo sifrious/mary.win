@@ -24,7 +24,7 @@ function lpRound(string $letters = 'MZE', array $played = [], bool $ended = fals
 
 function lpSubmit(Round $round, string $word, ?Settings $settings = null, int $now = 0): SubmitResult
 {
-    return (new Rules())->submit($round, $word, $settings ?? Settings::defaults(), lpDictionary(), $now);
+    return (new Rules)->submit($round, $word, $settings ?? Settings::defaults(), lpDictionary(), $now);
 }
 
 // R9: a word carrying the plate letters in order is accepted.
@@ -121,6 +121,14 @@ test('R19 plate numbers never affect validity or score', function () {
 
 // --- startRound ---------------------------------------------------------------
 
+/** The real packaged word list, loaded once per test process (dealing is judged against it). */
+function lpPackagedDictionary(): Dictionary
+{
+    static $dictionary = null;
+
+    return $dictionary ??= new Dictionary(file(__DIR__.'/../resources/words.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES));
+}
+
 function lpAllFormats(): array
 {
     return [
@@ -133,7 +141,7 @@ function lpAllFormats(): array
 // R2/C4: the generated plate matches the chosen state's pattern.
 test('R2 the generated plate matches the state pattern', function () {
     $settings = Settings::defaults()->selectingState('PA', ...lpAllFormats())->settings;
-    $result = (new Rules())->startRound($settings, 123, 1_000, ...lpAllFormats());
+    $result = (new Rules)->startRound($settings, lpPackagedDictionary(), 123, 1_000, ...lpAllFormats());
 
     expect($result->accepted())->toBeTrue()
         ->and($result->round->plate->stateCode)->toBe('PA')
@@ -143,17 +151,17 @@ test('R2 the generated plate matches the state pattern', function () {
 
 // R3: the seed is the only source of variation — same seed, same plate; seeds vary.
 test('R3 plates are deterministic per seed and vary across seeds', function () {
-    $rules = new Rules();
+    $rules = new Rules;
     $settings = Settings::defaults()->selectingState('PA', ...lpAllFormats())->settings;
 
-    $a = $rules->startRound($settings, 7, 0, ...lpAllFormats())->round->plate;
-    $b = $rules->startRound($settings, 7, 0, ...lpAllFormats())->round->plate;
+    $a = $rules->startRound($settings, lpPackagedDictionary(), 7, 0, ...lpAllFormats())->round->plate;
+    $b = $rules->startRound($settings, lpPackagedDictionary(), 7, 0, ...lpAllFormats())->round->plate;
 
     expect($a->letters)->toBe($b->letters)->and($a->numbers)->toBe($b->numbers);
 
     $seen = [];
     foreach (range(1, 20) as $seed) {
-        $seen[$rules->startRound($settings, $seed, 0, ...lpAllFormats())->round->plate->letters] = true;
+        $seen[$rules->startRound($settings, lpPackagedDictionary(), $seed, 0, ...lpAllFormats())->round->plate->letters] = true;
     }
 
     expect(count($seen))->toBeGreaterThan(1);
@@ -161,11 +169,11 @@ test('R3 plates are deterministic per seed and vary across seeds', function () {
 
 // R5/R7: with exclude-two active, a random draw never lands on a two-letter state.
 test('R5 a random draw honors the letter preference', function () {
-    $rules = new Rules();
+    $rules = new Rules;
     $settings = Settings::defaults()->withLetterPreference(true, false)->settings;
 
     foreach (range(1, 30) as $seed) {
-        $round = $rules->startRound($settings, $seed, 0, ...lpAllFormats())->round;
+        $round = $rules->startRound($settings, lpPackagedDictionary(), $seed, 0, ...lpAllFormats())->round;
         expect($round->plate->stateCode)->not->toBe('RI');
     }
 });
@@ -173,7 +181,7 @@ test('R5 a random draw honors the letter preference', function () {
 // A preference that empties the eligible set refuses to start.
 test('an impossible preference refuses to start a round', function () {
     $settings = Settings::defaults()->withLetterPreference(true, true)->settings;
-    $result = (new Rules())->startRound($settings, 1, 0, new StateFormat('RI', 'Rhode Island', 'LLNNNN'), new StateFormat('PA', 'Pennsylvania', 'LLLNNNN'));
+    $result = (new Rules)->startRound($settings, lpPackagedDictionary(), 1, 0, new StateFormat('RI', 'Rhode Island', 'LLNNNN'), new StateFormat('PA', 'Pennsylvania', 'LLLNNNN'));
 
     expect($result->accepted())->toBeFalse()
         ->and($result->reason)->toBe(RejectReason::NoEligibleStates);

@@ -81,6 +81,7 @@ class LicensePlates extends Component
     {
         $result = (new Rules)->startRound(
             $this->settings(),
+            WordList::dictionary(),
             $seed ?? random_int(1, 0x7FFFFFFF),
             $this->nowMs(),
             ...StateFormatList::formats(),

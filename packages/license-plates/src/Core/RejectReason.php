@@ -18,6 +18,7 @@ enum RejectReason: string
     case NotAWord = 'not_a_word';
     case RobsRule = 'robs_rule';
     case NoEligibleStates = 'no_eligible_states';
+    case NoSolvablePlate = 'no_solvable_plate';
     case UnknownState = 'unknown_state';
     case RobsRuleNeedsThreeLetters = 'robs_rule_needs_three_letters';
     case TimerNeedsPositiveSeconds = 'timer_needs_positive_seconds';

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Livewire\Games\LicensePlates;
+use LicensePlates\Core\Plate;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
@@ -189,4 +190,42 @@ it('refuses a submission before any plate exists', function () {
     Livewire::test(LicensePlates::class)
         ->call('submit', 'maze')
         ->assertReturned(['ok' => false, 'reason' => 'no_round']);
+});
+
+/** The first packaged word the plate's own R9/R11 checks accept, scanning the list in order. */
+function lpFirstAcceptedWord(array $plate, bool $robs): ?string
+{
+    static $words = null;
+    $words ??= file(base_path('packages/license-plates/resources/words.txt'), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    $p = new Plate($plate['code'], $plate['letters'], '');
+
+    foreach ($words as $word) {
+        if ($p->lettersAppearInOrderIn($word) && (! $robs || $p->anchorsSatisfiedBy($word))) {
+            return $word;
+        }
+    }
+
+    return null;
+}
+
+// R20/C10 (issue #6) — every dealt plate, over many seeds, has a word the server accepts,
+// with and without Rob's Rule.
+it('R20 deals only plates that have an accepted word', function () {
+    foreach ([false, true] as $robs) {
+        $component = Livewire::test(LicensePlates::class);
+
+        if ($robs) {
+            $component->call('setRobsRule', true);
+        }
+
+        foreach (range(1, 40) as $seed) {
+            $deal = lpReturn($component->call('newPlate', $seed));
+            $word = lpFirstAcceptedWord($deal['plate'], $robs && $deal['robs_available']);
+
+            expect($word)->not->toBeNull("seed {$seed} dealt {$deal['plate']['code']} {$deal['plate']['letters']}");
+
+            $component->call('submit', $word)
+                ->assertReturned(fn (array $r) => $r['ok'] === true);
+        }
+    }
 });

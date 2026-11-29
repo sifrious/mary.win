@@ -27,6 +27,7 @@ letters in their original order.
 | R17 | E   | When a round ends, the system does not reveal any word the player did not play. |
 | R18 | E   | When the player enables the timer and its time runs out, the system ends the round and scores it. |
 | R19 | E   | The plate's numbers and decorative styling never affect whether a word is valid or how it scores — they are decoration only. |
+| R20 | E   | When a round begins, the system deals only a plate for which at least one word in the word list would be accepted under the settings in force at that moment (R9, R10, and R11 when Rob's Rule is enabled and available). |
 
 ## Out of scope
 - Multiple named players, turn-taking, or a declared winner.
@@ -40,6 +41,7 @@ letters in their original order.
 - **The bonus** is a flat length threshold: any word of 8+ letters is worth 2 points; length beyond 8 gives no extra. The game deliberately never computes or reveals a "best possible" word (R17).
 - **When neither a state nor a preference is set**, the random state is drawn from all 50.
 - **Round shape**: one plate at a time; the player submits one or more words, then the round ends (by the player finishing, or by the timer in R18). The timer is off by default.
+- **Dealing a solvable plate (R20)**: candidate plates are drawn in turn from the round's seed and the first solvable one is dealt; after 64 unsolvable candidates the plate's letters are taken from a word chosen from the same seed (its first n−1 letters and its last, which satisfies R9 and R11 alike). The deal stays a pure function of settings, seed and word list. If the word list has no word with as many letters as the plate, the round is refused. R20 judges the settings at the deal only: enabling Rob's Rule mid-round is still allowed (R12) and can leave the current plate with no anchored word.
 - **Plate format data** is "accurate-ish": county-coded and numeric-only states are approximated with a plausible letter-bearing shape so every plate is playable.
 
 ## Vocabulary

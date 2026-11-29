@@ -48,6 +48,7 @@ Source: R1–R3, R9, R14, R16, R18.
 |-----------------------|---------------------------------------------------------------------------------------------------------------|-----------|
 | letter_count(state)   | the number of `L` characters in that state's `pattern`.                                                        | R7, R8, R12 |
 | eligible_states       | the StateFormats whose `letter_count` satisfies the active letter-count preference.                             | R5, R7, R8 |
+| is_solvable(plate, robs) | some Word `w` has `plate_letters` as an in-order subsequence and — if `robs` — starts with the first plate letter and ends with the last. Judged at the deal with `robs = robs_rule_enabled ∧ robs_rule_available`. | R20 |
 | robs_rule_available   | true exactly when the round's `plate_letters` has length ≥ 3.                                                   | R12 |
 | is_expired            | `timer_enabled` and `(now − started_at) ≥ timer_seconds`, where `now` is passed in.                             | R18 |
 | round_over            | the round's `ended` flag is true or `is_expired` is true.                                                       | R13, R18 |
@@ -66,3 +67,4 @@ Source: R1–R3, R9, R14, R16, R18.
 - **C7**: No two played words in a round are the same — a word scores at most once (R14).
 - **C8**: StateFormat contains exactly the 50 U.S. states, with unique `code`s (R1).
 - **C9**: Every state's `pattern` contains at least one `L`, so every plate has at least one letter to build on.
+- **C10**: When a Round begins, `is_solvable` holds for its plate under the Settings in force at that moment (R20).
