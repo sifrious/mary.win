@@ -104,3 +104,9 @@ it('ignores a form posted twice for the same turn', function () {
     expect(session('flw_browser_run.submissions'))->toBe(['CARE']);
     $this->get('/games/four-letter-words/play')->assertOk()->assertSee('Streak: 1')->assertDontSee('Game over')->assertSee('name="turn" value="1"', false);
 });
+
+it('discards a stored browser run that no longer replays', function () {
+    $this->withSession(['flw_browser_run' => ['id' => '00000000-0000-4000-8000-000000000021', 'submissions' => ['CARE', 'CA'], 'owner' => null]])
+        ->get('/games/four-letter-words/play')->assertOk()->assertSee('Streak: 0');
+    expect(session('flw_browser_run.submissions'))->toBe([]);
+});

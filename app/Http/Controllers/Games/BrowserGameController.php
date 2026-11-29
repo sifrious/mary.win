@@ -17,8 +17,14 @@ final class BrowserGameController extends Controller
 {
     public function show(Request $request, ValidateRun $validator)
     {
-        $run = $request->session()->get('flw_browser_run', ['id' => (string) Str::uuid(), 'submissions' => [], 'owner' => null]);
-        $result = $validator->validate($run['submissions']);
+        $fresh = ['id' => (string) Str::uuid(), 'submissions' => [], 'owner' => null];
+        $run = $request->session()->get('flw_browser_run', $fresh);
+        try {
+            $result = $validator->validate($run['submissions']);
+        } catch (InvalidArgumentException) {
+            // A stored run that no longer replays is discarded rather than a 500 on every load.
+            [$run, $result] = [$fresh, $validator->validate([])];
+        }
         $request->session()->put('flw_browser_run', $run);
 
         return response()->view('games.four-letter-words', [
