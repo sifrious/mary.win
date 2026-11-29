@@ -1,4 +1,4 @@
-<x-layouts.kite title="Kite Reader">
+<x-layouts.kite>
     @auth
         @if (auth()->user()->github_token)
         <div class="k-head">
