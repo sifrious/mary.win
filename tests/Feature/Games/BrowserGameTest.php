@@ -85,3 +85,28 @@ it('lists and resumes only the verified accounts saved runs', function () {
     $this->get('/games/four-letter-words/play')->assertOk()->assertSee('Streak: 2')->assertSee('CARD');
     expect(session('flw_browser_run.owner'))->toBe('acc_fixture');
 });
+
+it('shows the losing word with the reason when a run ends', function () {
+    $this->get('/games/four-letter-words/play')->assertOk();
+    $this->post('/games/four-letter-words/play', ['word' => 'CARE', 'turn' => 0]);
+    $this->post('/games/four-letter-words/play', ['word' => 'CARD', 'turn' => 1]);
+    $this->post('/games/four-letter-words/play', ['word' => 'CARE', 'turn' => 2]);
+    $this->get('/games/four-letter-words/play')->assertOk()
+        ->assertSee('Game over')
+        ->assertSee('You played <strong>CARE</strong>.', false)
+        ->assertSee('That word was already played.');
+});
+
+it('ignores a form posted twice for the same turn', function () {
+    $this->get('/games/four-letter-words/play')->assertOk()->assertSee('name="turn" value="0"', false);
+    $this->post('/games/four-letter-words/play', ['word' => 'CARE', 'turn' => 0])->assertRedirect('/games/four-letter-words/play');
+    $this->post('/games/four-letter-words/play', ['word' => 'CARE', 'turn' => 0])->assertRedirect('/games/four-letter-words/play');
+    expect(session('flw_browser_run.submissions'))->toBe(['CARE']);
+    $this->get('/games/four-letter-words/play')->assertOk()->assertSee('Streak: 1')->assertDontSee('Game over')->assertSee('name="turn" value="1"', false);
+});
+
+it('discards a stored browser run that no longer replays', function () {
+    $this->withSession(['flw_browser_run' => ['id' => '00000000-0000-4000-8000-000000000021', 'submissions' => ['CARE', 'CA'], 'owner' => null]])
+        ->get('/games/four-letter-words/play')->assertOk()->assertSee('Streak: 0');
+    expect(session('flw_browser_run.submissions'))->toBe([]);
+});

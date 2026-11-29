@@ -43,7 +43,10 @@
                 current: '',      // the current word; '' before the first play
                 streak: 0,
                 status: 'playing',// 'playing' | 'lost'
+                submitting: false,// a submit is awaiting the server; the composer is frozen
+                fieldFocused: false,// the invisible field has focus; drawn on the selection
                 reason: null,
+                lostWord: '',     // the submit that ended the run; never a Play, so not in log
                 finalStreak: 0,
                 log: [],
                 words: null,
@@ -58,17 +61,46 @@
 
                 promptText() { return this.current === '' ? 'enter a word with 4 letters' : 'change one letter'; },
 
-                select(i) { this.cursor = i; },
+                // Why the run ended, in the core's own vocabulary (LossReason). Display only.
+                reasonText() {
+                    return {
+                        not_a_word: 'is not in the word list',
+                        not_one_change: 'does not change exactly one letter',
+                        repeat: 'was already played',
+                    }[this.reason] || 'ended the run';
+                },
+
+                // The live region's text: changes only on a submit outcome.
+                announcement() {
+                    if (this.status === 'lost') return `you lost. ${this.lostWord} ${this.reasonText()}. streak ${this.finalStreak}.`;
+                    return this.streak > 0 ? `${this.current} accepted. streak ${this.streak}.` : '';
+                },
+
+                // The end-screen log: the losing word on top, then the accepted words,
+                // most recent first (R7). Indexed, not keyed by word — a repeat loss puts
+                // the same word in twice.
+                endLog() {
+                    const played = this.log.map(w => ({ w, loss: false }));
+                    return this.lostWord ? [{ w: this.lostWord, loss: true }, ...played] : played;
+                },
+
+                // While a submit is in flight every edit and move is dropped: the response
+                // overwrites letters and cursor, and the word on the wire must stay the word
+                // on screen.
+                get editable() { return this.status === 'playing' && !this.submitting; },
+
+                select(i) { if (this.editable) this.cursor = i; },
                 selectNumber(ch) {
                     if (this.status !== 'playing' || !/^[1-4]$/.test(ch)) return false;
                     this.select(Number(ch) - 1);
                     return true;
                 },
-                left() { if (this.cursor !== 'submit') this.cursor = Math.max(0, this.cursor - 1); },
-                right() { if (this.cursor !== 'submit') this.cursor = Math.min(3, this.cursor + 1); },
+                left() { if (this.editable && this.cursor !== 'submit') this.cursor = Math.max(0, this.cursor - 1); },
+                right() { if (this.editable && this.cursor !== 'submit') this.cursor = Math.min(3, this.cursor + 1); },
 
                 type(ch) {
                     if (this.selectNumber(ch)) return;
+                    if (!this.editable) return;
                     ch = ch.toUpperCase();
                     if (!/^[A-Z]$/.test(ch)) return;
                     const at = this.cursor === 'submit' ? 3 : this.cursor;
@@ -77,6 +109,7 @@
                     else this.cursor = this.armed ? 'submit' : 3;
                 },
                 backspace() {
+                    if (!this.editable) return;
                     if (this.cursor === 'submit') { this.cursor = 3; return; }
                     this.letters[this.cursor] = '';
                     if (this.cursor > 0) this.cursor--;
@@ -146,6 +179,8 @@
                     if (this.status !== 'playing' || e.ctrlKey || e.metaKey || e.altKey) return; // let the end screen use the keyboard normally
                     if (this.$refs.field && document.activeElement === this.$refs.field) return; // the field has it
                     const k = e.key;
+                    // A link or button reached with Tab keeps its own Enter/Space activation.
+                    if ((k === 'Enter' || k === ' ') && e.target?.closest?.('a[href], button')) return;
                     if (this.selectNumber(k)) { e.preventDefault(); }
                     else if (k === 'ArrowLeft') { e.preventDefault(); this.left(); }
                     else if (k === 'ArrowRight') { e.preventDefault(); this.right(); }
@@ -154,22 +189,30 @@
                     else if (/^[a-zA-Z]$/.test(k)) { e.preventDefault(); this.type(k); }
                 },
 
+                // One submit at a time: a second Enter before the first response lands would
+                // pass `armed` again and be judged against the word it just played.
                 async trySubmit() {
-                    if (!this.armed) return;
+                    if (this.submitting || !this.armed) return;
+                    this.submitting = true;
                     const w = this.word;
-                    const res = await this.$wire.submit(w);
-                    if (!res || res.ignored) return;
-                    if (res.ok) {
-                        this.current = w;                 // this word is the new base
-                        this.streak = res.streak;
-                        this.letters = w.split('');       // prefill for the next turn
-                        this.cursor = 0;
-                    } else {
-                        this.status = 'lost';
-                        this.reason = res.reason;
-                        this.finalStreak = res.streak;
-                        this.log = res.log || [];
-                        this.$refs.field?.blur(); // drop the phone keyboard so the end screen is visible
+                    try {
+                        const res = await this.$wire.submit(w);
+                        if (!res || res.ignored) return;
+                        if (res.ok) {
+                            this.current = w;                 // this word is the new base
+                            this.streak = res.streak;
+                            this.letters = w.split('');       // prefill for the next turn
+                            this.cursor = 0;
+                        } else {
+                            this.status = 'lost';
+                            this.reason = res.reason;
+                            this.lostWord = w;
+                            this.finalStreak = res.streak;
+                            this.log = res.log || [];
+                            this.$refs.field?.blur(); // drop the phone keyboard so the end screen is visible
+                        }
+                    } finally {
+                        this.submitting = false; // a failed request must not leave the game frozen
                     }
                 },
 
@@ -182,6 +225,7 @@
                     this.streak = 0;
                     this.status = 'playing';
                     this.reason = null;
+                    this.lostWord = '';
                     this.finalStreak = 0;
                     this.log = [];
                     this.focusField();
@@ -228,6 +272,28 @@
         .flw__mark { font-size: 0.72rem; letter-spacing: 0.24em; color: var(--accent); }
         .flw__back { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; }
         .flw__back:hover { color: var(--pop); }
+
+        .flw__main {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flw__sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* The site's focus ring (winrar .wr :focus-visible) — this page sits outside .wr. */
+        .flw :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        .flw .flw__typing:focus-visible { outline: none; } /* drawn on the selection instead */
 
         .flw__stage {
             flex: 1 1 auto;
@@ -315,6 +381,11 @@
         .flw__submit:active, .flw__again:active { transform: translateY(1px); }
         .flw__submit.is-focused { box-shadow: 0 0 0 4px color-mix(in oklab, var(--wcol-1) 26%, transparent); }
 
+        /* The real input is invisible, so while it has focus the same ring is drawn on
+           whatever it is driving: the selected box, or SELECT. */
+        .flw__boxes.has-focus .flw__box.is-selected,
+        .flw__submit.has-focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+
         .flw__over-title {
             font-family: var(--font-display);
             font-size: clamp(2.2rem, 9vw, 3.4rem);
@@ -335,7 +406,10 @@
             letter-spacing: 0.28em;
             color: var(--soft);
         }
-        .flw__log li:first-child { color: var(--pop); font-weight: 600; }
+        .flw__log li.is-latest { color: var(--pop); font-weight: 600; }
+        .flw__log li.is-loss { color: var(--muted); text-decoration: line-through; }
+        .flw__reason { font-size: 0.82rem; color: var(--soft); margin: 0; }
+        .flw__reason b { color: var(--ink); letter-spacing: 0.28em; }
         .flw__note { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0 0; }
         .flw__note a { color: var(--pop); }
 

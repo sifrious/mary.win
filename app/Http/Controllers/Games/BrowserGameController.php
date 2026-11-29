@@ -17,17 +17,34 @@ final class BrowserGameController extends Controller
 {
     public function show(Request $request, ValidateRun $validator)
     {
-        $run = $request->session()->get('flw_browser_run', ['id' => (string) Str::uuid(), 'submissions' => [], 'owner' => null]);
+        $fresh = ['id' => (string) Str::uuid(), 'submissions' => [], 'owner' => null];
+        $run = $request->session()->get('flw_browser_run', $fresh);
+        try {
+            $result = $validator->validate($run['submissions']);
+        } catch (InvalidArgumentException) {
+            // A stored run that no longer replays is discarded rather than a 500 on every load.
+            [$run, $result] = [$fresh, $validator->validate([])];
+        }
         $request->session()->put('flw_browser_run', $run);
 
-        return response()->view('games.four-letter-words', ['run' => $run, 'result' => $validator->validate($run['submissions']), 'connected' => $request->session()->has('game_credentials')]);
+        return response()->view('games.four-letter-words', [
+            'run' => $run,
+            'result' => $result,
+            'losing_word' => $result['status'] === 'lost' ? end($run['submissions']) : null,
+            'connected' => $request->session()->has('game_credentials'),
+        ]);
     }
 
     public function submit(Request $request, ValidateRun $validator)
     {
-        $data = $request->validate(['word' => ['required', 'string', 'max:32']]);
+        $data = $request->validate(['word' => ['required', 'string', 'max:32'], 'turn' => ['sometimes', 'integer', 'min:0']]);
         $run = $request->session()->get('flw_browser_run');
         abort_unless(is_array($run), 409, 'Open the game before submitting a word.');
+        // A form posted for an earlier turn (a double submit, a resent form) is stale:
+        // judging it against the word it just played would end the run.
+        if (isset($data['turn']) && (int) $data['turn'] !== count($run['submissions'])) {
+            return redirect()->route('games.flw.play');
+        }
         try {
             $words = [...$run['submissions'], $data['word']];
             $validator->validate($words);

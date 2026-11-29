@@ -21,10 +21,12 @@
     <p>Streak: {{ $result['streak'] }}</p>
     @if($result['status'] === 'lost')
         <h2>Game over</h2>
+        @if($losing_word !== null)<p>You played <strong>{{ $losing_word }}</strong>.</p>@endif
         <p>{{ match($result['loss_reason']) { 'not_a_word' => 'That word is not in the dictionary.', 'repeat' => 'That word was already played.', default => 'Change exactly one letter.' } }}</p>
     @else
         <form method="post" action="{{ route('games.flw.submit') }}">
             @csrf
+            <input type="hidden" name="turn" value="{{ count($run['submissions']) }}">
             <label for="word">{{ $result['streak'] ? 'Change one letter' : 'Enter a word with four letters' }}</label>
             <input id="word" name="word" type="text" minlength="4" maxlength="4" pattern="[A-Za-z]{4}" required autocomplete="off" autocapitalize="characters" spellcheck="false" value="{{ old('word', end($result['accepted_words']) ?: '') }}">
             <button type="submit">Submit word</button>
