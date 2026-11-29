@@ -85,3 +85,14 @@ it('lists and resumes only the verified accounts saved runs', function () {
     $this->get('/games/four-letter-words/play')->assertOk()->assertSee('Streak: 2')->assertSee('CARD');
     expect(session('flw_browser_run.owner'))->toBe('acc_fixture');
 });
+
+it('shows the losing word with the reason when a run ends', function () {
+    $this->get('/games/four-letter-words/play')->assertOk();
+    $this->post('/games/four-letter-words/play', ['word' => 'CARE', 'turn' => 0]);
+    $this->post('/games/four-letter-words/play', ['word' => 'CARD', 'turn' => 1]);
+    $this->post('/games/four-letter-words/play', ['word' => 'CARE', 'turn' => 2]);
+    $this->get('/games/four-letter-words/play')->assertOk()
+        ->assertSee('Game over')
+        ->assertSee('You played <strong>CARE</strong>.', false)
+        ->assertSee('That word was already played.');
+});

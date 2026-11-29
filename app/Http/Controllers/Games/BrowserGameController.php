@@ -18,9 +18,15 @@ final class BrowserGameController extends Controller
     public function show(Request $request, ValidateRun $validator)
     {
         $run = $request->session()->get('flw_browser_run', ['id' => (string) Str::uuid(), 'submissions' => [], 'owner' => null]);
+        $result = $validator->validate($run['submissions']);
         $request->session()->put('flw_browser_run', $run);
 
-        return response()->view('games.four-letter-words', ['run' => $run, 'result' => $validator->validate($run['submissions']), 'connected' => $request->session()->has('game_credentials')]);
+        return response()->view('games.four-letter-words', [
+            'run' => $run,
+            'result' => $result,
+            'losing_word' => $result['status'] === 'lost' ? end($run['submissions']) : null,
+            'connected' => $request->session()->has('game_credentials'),
+        ]);
     }
 
     public function submit(Request $request, ValidateRun $validator)

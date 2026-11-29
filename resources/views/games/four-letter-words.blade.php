@@ -21,6 +21,7 @@
     <p>Streak: {{ $result['streak'] }}</p>
     @if($result['status'] === 'lost')
         <h2>Game over</h2>
+        @if($losing_word !== null)<p>You played <strong>{{ $losing_word }}</strong>.</p>@endif
         <p>{{ match($result['loss_reason']) { 'not_a_word' => 'That word is not in the dictionary.', 'repeat' => 'That word was already played.', default => 'Change exactly one letter.' } }}</p>
     @else
         <form method="post" action="{{ route('games.flw.submit') }}">
