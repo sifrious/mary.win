@@ -3,6 +3,7 @@
 use App\Http\Controllers\Games\BrowserGameController;
 use App\Http\Controllers\RepositoryController;
 use App\Http\Controllers\RepositoryFilesController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\ProtectGameAccountResponses;
 use App\Livewire\Games\FourLetterWords;
 use App\Livewire\Games\LicensePlates;
@@ -13,7 +14,10 @@ use App\Models\ArticleVocabulary;
 use App\Models\RepositoryArticle;
 use App\Models\RepositoryToRead;
 use App\Models\ResearchSource;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::get('/', function () {
     // TALKS — LOVED comes from the research library shared with clever/landing.
@@ -29,6 +33,11 @@ Route::get('/', function () {
 
     return view('home', compact('talksLoved'));
 })->name('home');
+
+// Static list of the public, indexable pages. No database, no session.
+Route::get('/sitemap.xml', SitemapController::class)
+    ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, ValidateCsrfToken::class])
+    ->name('sitemap');
 
 // TALKS — GIVEN: a static page per talk, summary + verified citations.
 Route::view('/talks/nativephp-patterns', 'talks.nativephp-patterns')->name('talks.nativephp-patterns');
