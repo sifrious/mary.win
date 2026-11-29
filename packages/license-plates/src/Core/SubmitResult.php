@@ -16,8 +16,7 @@ final class SubmitResult
         public readonly Round $round,
         public readonly ?int $points,
         public readonly ?RejectReason $reason,
-    ) {
-    }
+    ) {}
 
     public static function ok(Round $round, int $points): self
     {

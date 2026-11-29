@@ -16,8 +16,7 @@ final class Plate
         public readonly string $stateCode,
         public readonly string $letters,
         public readonly string $numbers,
-    ) {
-    }
+    ) {}
 
     /** R9: the plate letters appear in $word in their original left-to-right order. */
     public function lettersAppearInOrderIn(string $word): bool

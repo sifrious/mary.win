@@ -5,6 +5,7 @@ declare(strict_types=1);
 use FourLetterWords\Core\Chain;
 use FourLetterWords\Core\Dictionary;
 use FourLetterWords\Core\LossReason;
+use FourLetterWords\Core\MoveResult;
 use FourLetterWords\Core\Rules;
 use FourLetterWords\Core\Word;
 
@@ -17,9 +18,9 @@ function flwDictionary(): Dictionary
     ]);
 }
 
-function flwSubmit(Chain $chain, string $word): FourLetterWords\Core\MoveResult
+function flwSubmit(Chain $chain, string $word): MoveResult
 {
-    return (new Rules())->submit($chain, Word::of($word), flwDictionary());
+    return (new Rules)->submit($chain, Word::of($word), flwDictionary());
 }
 
 // R2: the first word may be any real four-letter word; streak becomes one.
@@ -107,7 +108,7 @@ test('a loss leaves the chain unchanged', function () {
 
 // C5 preserved on the happy path across a longer chain.
 test('C5 a full legal chain keeps each step one letter apart', function () {
-    $rules = new Rules();
+    $rules = new Rules;
     $dict = flwDictionary();
     $chain = Chain::empty();
 

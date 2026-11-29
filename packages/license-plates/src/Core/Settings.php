@@ -19,8 +19,7 @@ final class Settings
         public readonly bool $robsRuleEnabled,
         public readonly bool $timerEnabled,
         public readonly ?int $timerSeconds,
-    ) {
-    }
+    ) {}
 
     public static function defaults(): self
     {

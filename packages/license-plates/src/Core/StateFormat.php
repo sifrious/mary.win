@@ -15,8 +15,7 @@ final class StateFormat
         public readonly string $code,
         public readonly string $name,
         public readonly string $pattern,
-    ) {
-    }
+    ) {}
 
     /** Derived: how many letter slots this plate has (STATE.md: letter_count). */
     public function letterCount(): int
