@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Livewire\Games\FourLetterWords;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
 
 // R1 — the game page loads with the component mounted.
@@ -86,3 +87,39 @@ it('ignores malformed input without ending the run', function () {
         ->assertReturned(['ok' => false, 'ignored' => true])
         ->assertSet('played', ['CARE']);
 });
+
+// The run is server-held: a client cannot rewrite it.
+it('rejects a client update to the played words', function () {
+    Livewire::test(FourLetterWords::class)
+        ->call('submit', 'CARE')
+        ->set('played', ['CORE', 'WORE']);
+})->throws(CannotUpdateLockedPropertyException::class);
+
+it('keeps the server run intact after a rejected client update', function () {
+    $component = Livewire::test(FourLetterWords::class)->call('submit', 'CARE');
+
+    try {
+        $component->set('played', []);
+    } catch (CannotUpdateLockedPropertyException) {
+    }
+
+    $component->assertSet('played', ['CARE'])
+        ->call('submit', 'CARD')
+        ->assertReturned(['ok' => true, 'streak' => 2])
+        ->assertSet('played', ['CARE', 'CARD']);
+});
+
+// A stored run that no longer parses is discarded, not a 500.
+it('ignores a submit against an unparseable stored run and resets it', function (array $stored) {
+    $component = new FourLetterWords;
+    $component->played = $stored;
+
+    expect($component->submit('CARE'))->toBe(['ok' => false, 'ignored' => true])
+        ->and($component->played)->toBe([]);
+    expect($component->submit('CARE'))->toBe(['ok' => true, 'streak' => 1])
+        ->and($component->played)->toBe(['CARE']);
+})->with([
+    'short word' => [['CARE', 'CA']],
+    'non-letters' => [['C4RE']],
+    'non-string' => [[['CARE']]],
+]);

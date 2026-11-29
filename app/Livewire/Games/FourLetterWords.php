@@ -9,6 +9,7 @@ use FourLetterWords\Core\Chain;
 use FourLetterWords\Core\Rules;
 use FourLetterWords\Core\Word;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Throwable;
 
@@ -24,7 +25,13 @@ use Throwable;
 #[Layout('components.layouts.game')]
 class FourLetterWords extends Component
 {
-    /** @var list<string> the run so far — words played, in order (STATE.md: Play) */
+    /**
+     * The run so far — words played, in order (STATE.md: Play). Server-held: locked so a
+     * client update to it is rejected rather than trusted.
+     *
+     * @var list<string>
+     */
+    #[Locked]
     public array $played = [];
 
     /**
@@ -34,18 +41,23 @@ class FourLetterWords extends Component
      */
     public function submit(string $word): array
     {
-        // (a) parse guard: only a well-formed four-letter word reaches the core.
+        // (a) parse guard: only a well-formed four-letter word reaches the core, and only
+        // against a stored run that still parses. An unparseable stored run is discarded.
         try {
             $candidate = Word::of($word);
         } catch (Throwable) {
             return ['ok' => false, 'ignored' => true];
         }
 
-        $result = (new Rules)->submit(
-            Chain::fromWords(...array_map(Word::of(...), $this->played)),
-            $candidate,
-            WordList::dictionary(),
-        );
+        try {
+            $chain = Chain::fromWords(...array_map(Word::of(...), $this->played));
+        } catch (Throwable) {
+            $this->played = [];
+
+            return ['ok' => false, 'ignored' => true];
+        }
+
+        $result = (new Rules)->submit($chain, $candidate, WordList::dictionary());
 
         // (b) dispatch the core's decision — no game logic here.
         if ($result->accepted) {
