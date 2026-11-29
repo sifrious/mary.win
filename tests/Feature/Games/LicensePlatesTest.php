@@ -370,3 +370,25 @@ it('plays a full round through the actions with locked state', function () {
         ->call('submit', 'mazes')
         ->assertReturned(fn (array $r) => $r['reason'] === 'round_over');
 });
+
+// Issue #17 (License Plate part) — one <main> holding the three stages, polite live regions
+// for the message, score and round result, a non-live countdown, and a labelled word input.
+it('renders one main with three stages, live regions and a labelled word input', function () {
+    $this->withoutVite();
+
+    $html = $this->get('/games/license-plates')->assertOk()->getContent();
+
+    expect(substr_count($html, '<main'))->toBe(1)
+        ->and(substr_count($html, '</main>'))->toBe(1)
+        ->and(preg_match_all('/<section class="lpg__stage"/', $html))->toBe(3)
+        ->and($html)->toMatch('/<p class="lpg__message"[^>]*aria-live="polite"/')
+        ->and($html)->toMatch('/<span aria-live="polite" aria-atomic="true">SCORE/')
+        ->and($html)->toMatch('/<p class="lpg__sr" role="status" aria-live="polite"[^>]*x-text="announcement"/')
+        ->and($html)->toMatch('/class="lpg__timer" role="timer" aria-live="off"/')
+        ->and($html)->toContain('<label for="lpg-word"')
+        ->and($html)->toContain('<input id="lpg-word"');
+
+    // the stages sit inside the one main
+    $main = substr($html, strpos($html, '<main'), strpos($html, '</main>') - strpos($html, '<main'));
+    expect(preg_match_all('/<section class="lpg__stage"/', $main))->toBe(3);
+});

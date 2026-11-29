@@ -38,6 +38,7 @@
                 message: '',
                 messageKind: 'ok',
                 result: null,          // {score, words} after finish
+                announcement: '',      // screen-reader-only round result (aria-live)
                 // settings mirrors (server-confirmed)
                 stateCode: '',
                 exclTwo: false,
@@ -145,6 +146,7 @@
                     this.draft = '';
                     this.status = 'playing';
                     this.message = '';
+                    this.announcement = '';
                     this.startCountdown(res.timer_seconds);
                     this.$nextTick(() => this.$refs.word?.focus());
                 },
@@ -159,11 +161,12 @@
                         this.draft = '';
                     } else {
                         this.say(this.reasonText(res.reason), 'err');
-                        if (res.reason === 'round_over') this.endRound();
+                        if (res.reason === 'round_over') this.endRound('time');
                     }
                 },
 
-                async endRound() {
+                // cause: 'time' when the countdown ran out or the server said the round is over.
+                async endRound(cause = 'finish') {
                     if (this.status === 'over') return;
                     const res = await this.$wire.finish();
                     if (!res.ok) return;
@@ -172,6 +175,9 @@
                     this.score = res.score;
                     this.status = 'over';
                     this.message = '';
+                    const n = res.words.length;
+                    this.announcement = (cause === 'time' ? "time's up. " : '')
+                        + `round over. score ${res.score}, ${n} ${n === 1 ? 'word' : 'words'}.`;
                 },
 
                 startCountdown(seconds) {
@@ -181,7 +187,7 @@
                     this.remaining = seconds;
                     this.ticker = setInterval(() => {
                         this.remaining = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000));
-                        if (this.remaining <= 0) this.endRound(); // server re-checks; this is UX
+                        if (this.remaining <= 0) this.endRound('time'); // server re-checks; this is UX
                     }, 250);
                 },
                 stopCountdown() {
@@ -249,6 +255,21 @@
         }
         .lpg__settings input[type="number"] { width: 4.2rem; }
         .lpg__hint { color: var(--muted); font-size: 0.7rem; }
+
+        .lpg__main { display: flex; flex-direction: column; gap: 1.4rem; }
+
+        /* visually hidden, still read by assistive technology */
+        .lpg__sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
 
         .lpg__stage { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; text-align: center; }
 
