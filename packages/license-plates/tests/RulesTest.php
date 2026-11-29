@@ -17,9 +17,9 @@ function lpDictionary(): Dictionary
     return new Dictionary(['maze', 'mazes', 'amaze', 'amazed', 'mesmerize', 'magazine', 'me', 'cat']);
 }
 
-function lpRound(string $letters = 'MZE', array $played = [], bool $ended = false, int $startedAt = 0): Round
+function lpRound(string $letters = 'MZE', array $played = [], bool $ended = false, int $startedAt = 0, ?int $timer = null): Round
 {
-    return Round::restore(new Plate('PA', $letters, '0000'), $startedAt, $ended, $played);
+    return Round::restore(new Plate('PA', $letters, '0000'), $startedAt, $timer, $ended, $played);
 }
 
 function lpSubmit(Round $round, string $word, ?Settings $settings = null, int $now = 0): SubmitResult
@@ -90,10 +90,36 @@ test('C7 a repeated word is refused', function () {
 
 // R18: an expired timer refuses further words.
 test('R18 submissions after the timer expires are refused', function () {
-    $settings = Settings::defaults()->withTimer(true, 10)->settings;
-    $result = lpSubmit(lpRound(startedAt: 0), 'maze', $settings, now: 20_000);
+    $result = lpSubmit(lpRound(startedAt: 0, timer: 10), 'maze', now: 20_000);
 
     expect($result->reason)->toBe(RejectReason::RoundOver);
+});
+
+// R18/C11 (issue #10): expiry is judged against the round's own timer, not current settings.
+test('R18 a timer change after the deal does not move the round expiry', function () {
+    $round = lpRound(startedAt: 0, timer: 10);
+    $longer = Settings::defaults()->withTimer(true, 600)->settings;
+    $off = Settings::defaults()->withTimer(false, null)->settings;
+
+    expect(lpSubmit($round, 'maze', $longer, now: 20_000)->reason)->toBe(RejectReason::RoundOver)
+        ->and(lpSubmit($round, 'maze', $off, now: 20_000)->reason)->toBe(RejectReason::RoundOver)
+        ->and($round->secondsRemaining(4_000))->toBe(6);
+
+    // and a round dealt with no timer never expires, whatever the timer is set to later.
+    $untimed = lpRound(startedAt: 0);
+    $short = Settings::defaults()->withTimer(true, 1)->settings;
+
+    expect(lpSubmit($untimed, 'maze', $short, now: 60_000)->accepted)->toBeTrue()
+        ->and($untimed->secondsRemaining(60_000))->toBeNull();
+});
+
+// R18/C11: the deal fixes the timer in force at that moment on the round.
+test('R18 a round keeps the timer in force when it was dealt', function () {
+    $pa = new StateFormat('PA', 'Pennsylvania', 'LLLNNNN');
+    $timed = Settings::defaults()->selectingState('PA', $pa)->settings->withTimer(true, 45)->settings;
+
+    expect((new Rules)->startRound($timed, lpPackagedDictionary(), 1, 0, $pa)->round->timerSeconds)->toBe(45)
+        ->and((new Rules)->startRound(Settings::defaults(), lpPackagedDictionary(), 1, 0, $pa)->round->timerSeconds)->toBeNull();
 });
 
 // R16: finishing is by choice; the score sums 1s and 2s.
@@ -113,8 +139,8 @@ test('a refusal leaves the round unchanged', function () {
 
 // R19: the plate numbers play no part in judging or scoring.
 test('R19 plate numbers never affect validity or score', function () {
-    $a = lpSubmit(Round::restore(new Plate('PA', 'MZE', '1111'), 0, false, []), 'amazed');
-    $b = lpSubmit(Round::restore(new Plate('PA', 'MZE', '9999'), 0, false, []), 'amazed');
+    $a = lpSubmit(Round::restore(new Plate('PA', 'MZE', '1111'), 0, null, false, []), 'amazed');
+    $b = lpSubmit(Round::restore(new Plate('PA', 'MZE', '9999'), 0, null, false, []), 'amazed');
 
     expect($a->accepted)->toBe($b->accepted)->and($a->points)->toBe($b->points);
 });

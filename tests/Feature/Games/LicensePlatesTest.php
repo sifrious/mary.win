@@ -159,13 +159,55 @@ it('R16 reports score and words on finish, revealing no unplayed word', function
         });
 });
 
-// R18 — after the timer expires, submissions are refused.
+// R18 — after the round's timer expires, submissions are refused.
 it('R18 refuses words after the timer expires', function () {
-    lpWithPlate()
+    $this->freezeTime();
+
+    $component = Livewire::test(LicensePlates::class)
         ->call('setTimer', true, 10)
-        ->set('startedAtMs', 1) // long past relative to the real clock
-        ->call('submit', 'maze')
+        ->call('newPlate', 7)
+        ->assertReturned(fn (array $r) => $r['timer_seconds'] === 10);
+
+    $this->travel(11)->seconds();
+
+    $component->call('submit', 'maze')
         ->assertReturned(fn (array $r) => $r['ok'] === false && $r['reason'] === 'round_over');
+});
+
+// R18/C11 (issue #10) — changing or disabling the timer mid-round does not move this
+// round's expiry; the change applies to the next round.
+it('R18 a mid-round timer change applies to the next round only', function () {
+    foreach ([[true, 600], [false, null]] as [$enabled, $seconds]) {
+        $this->freezeTime();
+
+        $component = Livewire::test(LicensePlates::class)
+            ->call('setTimer', true, 10)
+            ->call('newPlate', 7)
+            ->call('setTimer', $enabled, $seconds)
+            ->assertReturned(fn (array $r) => $r['ok'] === true)
+            ->assertSet('roundTimerSeconds', 10);
+
+        $this->travel(11)->seconds();
+
+        $component->call('submit', 'maze')
+            ->assertReturned(fn (array $r) => $r['reason'] === 'round_over')
+            ->call('newPlate', 8)
+            ->assertReturned(fn (array $r) => $r['timer_seconds'] === $seconds);
+    }
+});
+
+// R18/C11 — turning the timer on mid-round does not put an untimed round on a clock.
+it('R18 enabling the timer mid-round leaves the current round untimed', function () {
+    $this->freezeTime();
+
+    $component = Livewire::test(LicensePlates::class)
+        ->call('newPlate', 7)
+        ->call('setTimer', true, 1);
+
+    $this->travel(30)->seconds();
+
+    $component->call('submit', 'zzzz')
+        ->assertReturned(fn (array $r) => $r['ok'] === false && $r['reason'] !== 'round_over');
 });
 
 // R19 — plate numbers never affect the judgment.
@@ -228,4 +270,17 @@ it('R20 deals only plates that have an accepted word', function () {
                 ->assertReturned(fn (array $r) => $r['ok'] === true);
         }
     }
+});
+
+// Issue #10 (UI) — the timer controls are disabled while a round is in play, and the settings
+// rejection path restores the controls (syncBack is no longer a no-op).
+it('R18 renders the timer controls disabled during play and restores refused settings', function () {
+    $this->withoutVite();
+
+    $this->get('/games/license-plates')
+        ->assertOk()
+        ->assertSee('x-model="timerOn" @change="pickTimer()" :disabled="status === \'playing\'"', false)
+        ->assertSee(':disabled="!timerOn || status === \'playing\'"', false)
+        ->assertSee('this.timerOn = c.timerOn;', false)
+        ->assertDontSee('/* x-model bindings re-read mirrors */', false);
 });

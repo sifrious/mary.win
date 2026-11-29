@@ -42,6 +42,9 @@ class LicensePlates extends Component
 
     public int $startedAtMs = 0;
 
+    /** the timer in force for this round, fixed at the deal (STATE.md: Round.timer_seconds) */
+    public ?int $roundTimerSeconds = null;
+
     public bool $ended = false;
 
     /** @var list<string> accepted words this round, in order (STATE.md: Round.played) */
@@ -98,6 +101,7 @@ class LicensePlates extends Component
             'numbers' => $round->plate->numbers,
         ];
         $this->startedAtMs = $round->startedAtMs;
+        $this->roundTimerSeconds = $round->timerSeconds;
         $this->ended = false;
         $this->played = [];
 
@@ -105,7 +109,7 @@ class LicensePlates extends Component
             'ok' => true,
             'plate' => $this->platePayload($round->plate),
             'robs_available' => $round->plate->robsRuleAvailable(),
-            'timer_seconds' => $this->timerEnabled ? $this->timerSeconds : null,
+            'timer_seconds' => $round->timerSeconds,
         ];
     }
 
@@ -184,7 +188,7 @@ class LicensePlates extends Component
             return null;
         }
 
-        return Round::restore($plate, $this->startedAtMs, $this->ended, $this->played);
+        return Round::restore($plate, $this->startedAtMs, $this->roundTimerSeconds, $this->ended, $this->played);
     }
 
     private function applySettings(SettingsResult $result): array
@@ -241,9 +245,9 @@ class LicensePlates extends Component
         ];
     }
 
-    /** The only clock read in the feature. */
+    /** The only clock read in the feature (Laravel's clock, so tests can travel in time). */
     private function nowMs(): int
     {
-        return (int) (microtime(true) * 1000);
+        return (int) now()->getTimestampMs();
     }
 }

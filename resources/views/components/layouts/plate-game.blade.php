@@ -78,32 +78,60 @@
 
                 say(text, kind = 'ok') { this.message = text; this.messageKind = kind; },
 
+                // The last settings the server confirmed; the controls snap back to these
+                // whenever the server refuses a change.
+                confirmed: null,
+
+                init() {
+                    this.remember({
+                        selected_state_code: this.$wire.selectedStateCode,
+                        exclude_two_letter: this.$wire.excludeTwoLetter,
+                        exclude_more_than_two_letter: this.$wire.excludeMoreThanTwoLetter,
+                        robs_rule_enabled: this.$wire.robsRuleEnabled,
+                        timer_enabled: this.$wire.timerEnabled,
+                        timer_seconds: this.$wire.timerSeconds,
+                    });
+                },
+
+                remember(s) {
+                    this.confirmed = {
+                        stateCode: s.selected_state_code || '',
+                        exclTwo: !!s.exclude_two_letter,
+                        exclMore: !!s.exclude_more_than_two_letter,
+                        robs: !!s.robs_rule_enabled,
+                        timerOn: !!s.timer_enabled,
+                        // keep the last shown duration while the timer is off
+                        timerSecs: s.timer_seconds || this.confirmed?.timerSecs || this.timerSecs,
+                    };
+                    this.syncBack();
+                },
+
                 applySettings(res) {
                     if (!res) return;
                     if (!res.ok) { this.say(this.reasonText(res.reason), 'err'); this.syncBack(); return; }
-                    const s = res.settings;
-                    this.stateCode = s.selected_state_code || '';
-                    this.exclTwo = s.exclude_two_letter;
-                    this.exclMore = s.exclude_more_than_two_letter;
-                    this.robs = s.robs_rule_enabled;
-                    this.timerOn = s.timer_enabled;
-                    if (s.timer_seconds) this.timerSecs = s.timer_seconds;
+                    this.remember(res.settings);
                     this.message = '';
                 },
-                // On a rejected toggle, snap the controls back to the confirmed mirrors.
-                syncBack() { this.$nextTick(() => { /* x-model bindings re-read mirrors */ }); },
+                // Restore every settings control to the server-confirmed values.
+                syncBack() {
+                    if (!this.confirmed) return;
+                    const c = this.confirmed;
+                    this.stateCode = c.stateCode;
+                    this.exclTwo = c.exclTwo;
+                    this.exclMore = c.exclMore;
+                    this.robs = c.robs;
+                    this.timerOn = c.timerOn;
+                    this.timerSecs = c.timerSecs;
+                },
 
                 async pickState() { this.applySettings(await this.$wire.selectState(this.stateCode || null)); },
                 async pickPrefs() { this.applySettings(await this.$wire.setLetterPreference(this.exclTwo, this.exclMore)); },
-                async pickRobs() {
-                    const res = await this.$wire.setRobsRule(this.robs);
-                    if (res && !res.ok) this.robs = !this.robs; // snap back
-                    this.applySettings(res);
-                },
+                async pickRobs() { this.applySettings(await this.$wire.setRobsRule(this.robs)); },
+                // The timer controls are disabled during a round (a change applies to the
+                // next round anyway: the server fixes each round's timer at the deal).
                 async pickTimer() {
-                    const res = await this.$wire.setTimer(this.timerOn, Number(this.timerSecs) || null);
-                    if (res && !res.ok) this.timerOn = !this.timerOn;
-                    this.applySettings(res);
+                    if (this.status === 'playing') { this.syncBack(); return; }
+                    this.applySettings(await this.$wire.setTimer(this.timerOn, Number(this.timerSecs) || null));
                 },
 
                 async newPlate() {

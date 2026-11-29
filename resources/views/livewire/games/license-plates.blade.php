@@ -33,9 +33,10 @@
                     <span class="lpg__hint" x-show="plate && !robsAvailable">(needs 3+ letters)</span>
                 </label>
 
-                <label>
-                    <input type="checkbox" x-model="timerOn" @change="pickTimer()"> timer
-                    <input type="number" min="1" x-model="timerSecs" @change="timerOn && pickTimer()" :disabled="!timerOn"> s
+                <label :style="status === 'playing' ? 'opacity:.45' : ''">
+                    <input type="checkbox" x-model="timerOn" @change="pickTimer()" :disabled="status === 'playing'"> timer
+                    <input type="number" min="1" x-model="timerSecs" @change="timerOn && pickTimer()" :disabled="!timerOn || status === 'playing'" aria-label="timer seconds"> s
+                    <span class="lpg__hint" x-show="status === 'playing'">(set between rounds)</span>
                 </label>
 
                 <button type="button" class="lpg__btn" @click="newPlate()">new plate</button>

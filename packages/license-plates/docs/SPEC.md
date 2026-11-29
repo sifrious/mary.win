@@ -25,7 +25,7 @@ letters in their original order.
 | R15 | E   | When an accepted word has eight or more letters, the system awards it 2 points instead of 1. |
 | R16 | E   | When a round ends, the system reports the round's total score and the words the player played. |
 | R17 | E   | When a round ends, the system does not reveal any word the player did not play. |
-| R18 | E   | When the player enables the timer and its time runs out, the system ends the round and scores it. |
+| R18 | E   | When the player enables the timer and its time runs out, the system ends the round and scores it. The timer in force for a round is the one set when the round began; changing or disabling the timer during a round applies to the next round. |
 | R19 | E   | The plate's numbers and decorative styling never affect whether a word is valid or how it scores — they are decoration only. |
 | R20 | E   | When a round begins, the system deals only a plate for which at least one word in the word list would be accepted under the settings in force at that moment (R9, R10, and R11 when Rob's Rule is enabled and available). |
 
