@@ -100,3 +100,58 @@ test('play again clears the losing word', async () => {
     assert.equal(editor.lostWord, '');
     assert.equal(editor.endLog().length, 0);
 });
+function pending() {
+    let resolve, reject;
+    const promise = new Promise((ok, fail) => { resolve = ok; reject = fail; });
+    return { promise, resolve, reject };
+}
+test('a second submit while the first is in flight is dropped', async () => {
+    const editor = game(true);
+    editor.letters = ['C', 'A', 'R', 'D'];
+    const calls = [];
+    const reply = pending();
+    editor.$wire = { submit: (w) => { calls.push(w); return reply.promise; } };
+    const first = editor.trySubmit();
+    editor.onFieldKey(key('Enter'));
+    editor.onEdit({ inputType: 'insertLineBreak', preventDefault() {} });
+    assert.equal(calls.length, 1);
+    reply.resolve({ ok: true, streak: 5 });
+    await first;
+    assert.equal(editor.submitting, false);
+    assert.equal(editor.current, 'CARD');
+    assert.equal(editor.status, 'playing');
+});
+test('typing, backspace and moves are frozen until the response lands', async () => {
+    const editor = game(true);
+    editor.letters = ['C', 'A', 'R', 'D'];
+    editor.cursor = 'submit';
+    const reply = pending();
+    editor.$wire = { submit: () => reply.promise };
+    const first = editor.trySubmit();
+    editor.onEdit({ inputType: 'insertText', data: 'x', preventDefault() {} });
+    editor.onEdit({ inputType: 'deleteContentBackward', preventDefault() {} });
+    editor.onFieldKey(key('ArrowLeft'));
+    editor.onFieldKey(key('2'));
+    editor.onKey(key('b'));
+    editor.onKey(key('Backspace'));
+    editor.select(1);
+    assert.equal(editor.word, 'CARD');
+    assert.equal(editor.cursor, 'submit');
+    reply.resolve({ ok: true, streak: 5 });
+    await first;
+    assert.equal(editor.cursor, 0);
+    editor.type('w');
+    assert.equal(editor.word, 'WARD');
+});
+test('a failed request unfreezes the composer', async () => {
+    const editor = game(true);
+    editor.letters = ['C', 'A', 'R', 'D'];
+    editor.$wire = { submit: async () => { throw new Error('network'); } };
+    await assert.rejects(editor.trySubmit());
+    assert.equal(editor.submitting, false);
+    editor.select(2);
+    assert.equal(editor.cursor, 2);
+    editor.$wire = { submit: async () => ({ ok: false, ignored: true }) };
+    await editor.trySubmit();
+    assert.equal(editor.submitting, false);
+});

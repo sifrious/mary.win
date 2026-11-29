@@ -43,6 +43,7 @@
                 current: '',      // the current word; '' before the first play
                 streak: 0,
                 status: 'playing',// 'playing' | 'lost'
+                submitting: false,// a submit is awaiting the server; the composer is frozen
                 reason: null,
                 lostWord: '',     // the submit that ended the run; never a Play, so not in log
                 finalStreak: 0,
@@ -76,17 +77,23 @@
                     return this.lostWord ? [{ w: this.lostWord, loss: true }, ...played] : played;
                 },
 
-                select(i) { this.cursor = i; },
+                // While a submit is in flight every edit and move is dropped: the response
+                // overwrites letters and cursor, and the word on the wire must stay the word
+                // on screen.
+                get editable() { return this.status === 'playing' && !this.submitting; },
+
+                select(i) { if (this.editable) this.cursor = i; },
                 selectNumber(ch) {
                     if (this.status !== 'playing' || !/^[1-4]$/.test(ch)) return false;
                     this.select(Number(ch) - 1);
                     return true;
                 },
-                left() { if (this.cursor !== 'submit') this.cursor = Math.max(0, this.cursor - 1); },
-                right() { if (this.cursor !== 'submit') this.cursor = Math.min(3, this.cursor + 1); },
+                left() { if (this.editable && this.cursor !== 'submit') this.cursor = Math.max(0, this.cursor - 1); },
+                right() { if (this.editable && this.cursor !== 'submit') this.cursor = Math.min(3, this.cursor + 1); },
 
                 type(ch) {
                     if (this.selectNumber(ch)) return;
+                    if (!this.editable) return;
                     ch = ch.toUpperCase();
                     if (!/^[A-Z]$/.test(ch)) return;
                     const at = this.cursor === 'submit' ? 3 : this.cursor;
@@ -95,6 +102,7 @@
                     else this.cursor = this.armed ? 'submit' : 3;
                 },
                 backspace() {
+                    if (!this.editable) return;
                     if (this.cursor === 'submit') { this.cursor = 3; return; }
                     this.letters[this.cursor] = '';
                     if (this.cursor > 0) this.cursor--;
@@ -172,23 +180,30 @@
                     else if (/^[a-zA-Z]$/.test(k)) { e.preventDefault(); this.type(k); }
                 },
 
+                // One submit at a time: a second Enter before the first response lands would
+                // pass `armed` again and be judged against the word it just played.
                 async trySubmit() {
-                    if (!this.armed) return;
+                    if (this.submitting || !this.armed) return;
+                    this.submitting = true;
                     const w = this.word;
-                    const res = await this.$wire.submit(w);
-                    if (!res || res.ignored) return;
-                    if (res.ok) {
-                        this.current = w;                 // this word is the new base
-                        this.streak = res.streak;
-                        this.letters = w.split('');       // prefill for the next turn
-                        this.cursor = 0;
-                    } else {
-                        this.status = 'lost';
-                        this.reason = res.reason;
-                        this.lostWord = w;
-                        this.finalStreak = res.streak;
-                        this.log = res.log || [];
-                        this.$refs.field?.blur(); // drop the phone keyboard so the end screen is visible
+                    try {
+                        const res = await this.$wire.submit(w);
+                        if (!res || res.ignored) return;
+                        if (res.ok) {
+                            this.current = w;                 // this word is the new base
+                            this.streak = res.streak;
+                            this.letters = w.split('');       // prefill for the next turn
+                            this.cursor = 0;
+                        } else {
+                            this.status = 'lost';
+                            this.reason = res.reason;
+                            this.lostWord = w;
+                            this.finalStreak = res.streak;
+                            this.log = res.log || [];
+                            this.$refs.field?.blur(); // drop the phone keyboard so the end screen is visible
+                        }
+                    } finally {
+                        this.submitting = false; // a failed request must not leave the game frozen
                     }
                 },
 

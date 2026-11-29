@@ -46,6 +46,7 @@
 
                 <button type="button" class="flw__submit" x-show="armed" x-cloak
                         :class="{ 'is-focused': cursor === 'submit' }"
+                        :aria-disabled="submitting ? 'true' : null"
                         @mousedown.prevent
                         @click="trySubmit()">SELECT →</button>
             </main>
