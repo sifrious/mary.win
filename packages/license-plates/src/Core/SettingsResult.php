@@ -13,8 +13,7 @@ final class SettingsResult
     private function __construct(
         public readonly ?Settings $settings,
         public readonly ?RejectReason $reason,
-    ) {
-    }
+    ) {}
 
     public static function ok(Settings $settings): self
     {

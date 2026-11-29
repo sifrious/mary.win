@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Games;
 
+use App\Games\LicensePlates\SeedSource;
 use App\Games\LicensePlates\StateFormatList;
 use App\Games\LicensePlates\WordList;
 use LicensePlates\Core\Plate;
@@ -12,6 +13,7 @@ use LicensePlates\Core\Rules;
 use LicensePlates\Core\Settings;
 use LicensePlates\Core\SettingsResult;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -24,27 +26,44 @@ use Livewire\Component;
 #[Layout('components.layouts.plate-game')]
 class LicensePlates extends Component
 {
+    // Every public property is server-owned and #[Locked]: a client update to any of them is
+    // refused, so state changes only through the action methods below.
+
     // Settings (STATE.md: Settings), as wire-serializable primitives.
+    #[Locked]
     public ?string $selectedStateCode = null;
 
+    #[Locked]
     public bool $excludeTwoLetter = false;
 
+    #[Locked]
     public bool $excludeMoreThanTwoLetter = false;
 
+    #[Locked]
     public bool $robsRuleEnabled = false;
 
+    #[Locked]
     public bool $timerEnabled = false;
 
+    #[Locked]
     public ?int $timerSeconds = null;
 
     /** @var array{state_code: string, letters: string, numbers: string}|null the current plate */
+    #[Locked]
     public ?array $plate = null;
 
+    #[Locked]
     public int $startedAtMs = 0;
 
+    /** the timer in force for this round, fixed at the deal (STATE.md: Round.timer_seconds) */
+    #[Locked]
+    public ?int $roundTimerSeconds = null;
+
+    #[Locked]
     public bool $ended = false;
 
     /** @var list<string> accepted words this round, in order (STATE.md: Round.played) */
+    #[Locked]
     public array $played = [];
 
     // --- settings ---------------------------------------------------------------
@@ -76,12 +95,13 @@ class LicensePlates extends Component
 
     // --- the round ----------------------------------------------------------------
 
-    /** Begin a round. The seed parameter exists for tests; players let the shell draw it. */
-    public function newPlate(?int $seed = null): array
+    /** Begin a round. The shell draws the seed ({@see SeedSource}); the client cannot pick it. */
+    public function newPlate(): array
     {
         $result = (new Rules)->startRound(
             $this->settings(),
-            $seed ?? random_int(1, 0x7FFFFFFF),
+            WordList::dictionary(),
+            app(SeedSource::class)->next(),
             $this->nowMs(),
             ...StateFormatList::formats(),
         );
@@ -97,6 +117,7 @@ class LicensePlates extends Component
             'numbers' => $round->plate->numbers,
         ];
         $this->startedAtMs = $round->startedAtMs;
+        $this->roundTimerSeconds = $round->timerSeconds;
         $this->ended = false;
         $this->played = [];
 
@@ -104,7 +125,7 @@ class LicensePlates extends Component
             'ok' => true,
             'plate' => $this->platePayload($round->plate),
             'robs_available' => $round->plate->robsRuleAvailable(),
-            'timer_seconds' => $this->timerEnabled ? $this->timerSeconds : null,
+            'timer_seconds' => $round->timerSeconds,
         ];
     }
 
@@ -183,7 +204,7 @@ class LicensePlates extends Component
             return null;
         }
 
-        return Round::restore($plate, $this->startedAtMs, $this->ended, $this->played);
+        return Round::restore($plate, $this->startedAtMs, $this->roundTimerSeconds, $this->ended, $this->played);
     }
 
     private function applySettings(SettingsResult $result): array
@@ -240,9 +261,9 @@ class LicensePlates extends Component
         ];
     }
 
-    /** The only clock read in the feature. */
+    /** The only clock read in the feature (Laravel's clock, so tests can travel in time). */
     private function nowMs(): int
     {
-        return (int) (microtime(true) * 1000);
+        return (int) now()->getTimestampMs();
     }
 }

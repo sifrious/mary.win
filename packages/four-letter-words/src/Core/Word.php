@@ -18,15 +18,13 @@ final class Word
 {
     public const LENGTH = 4;
 
-    private function __construct(public readonly string $value)
-    {
-    }
+    private function __construct(public readonly string $value) {}
 
     public static function of(string $raw): self
     {
         $normalised = strtoupper(trim($raw));
 
-        if (preg_match('/^[A-Z]{' . self::LENGTH . '}$/', $normalised) !== 1) {
+        if (preg_match('/^[A-Z]{'.self::LENGTH.'}$/', $normalised) !== 1) {
             throw new InvalidArgumentException(
                 sprintf('A word must be exactly %d letters; got "%s".', self::LENGTH, $raw)
             );

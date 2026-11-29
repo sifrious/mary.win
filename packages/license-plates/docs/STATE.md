@@ -39,19 +39,21 @@ Source: R4–R8, R11, R18.
 | plate_letters | string    | the letters in left-to-right order — outcome of the seed draw |
 | plate_numbers | string    | the numeric characters — decoration only (R19) |
 | started_at    | int (ms)  | clock reading when the round began (shell input; timer only) |
+| timer_seconds | int \| null | the timer in force when the round began (Settings' `timer_seconds` if `timer_enabled`, else null); fixed for the round's lifetime |
 | ended         | bool      | true once the player finishes by choice (human action, not derivable) |
 | played        | list of string | the accepted words this round, in order, unique |
-Source: R1–R3, R9, R14, R16, R18.
+Source: R1–R3, R9, R14, R16, R18. `timer_seconds` is essential, not derived: Settings may change during the round.
 
 ## Derived data (computed, never stored)
 | name                  | definition                                                                                                    | needed by |
 |-----------------------|---------------------------------------------------------------------------------------------------------------|-----------|
 | letter_count(state)   | the number of `L` characters in that state's `pattern`.                                                        | R7, R8, R12 |
 | eligible_states       | the StateFormats whose `letter_count` satisfies the active letter-count preference.                             | R5, R7, R8 |
+| is_solvable(plate, robs) | some Word `w` has `plate_letters` as an in-order subsequence and — if `robs` — starts with the first plate letter and ends with the last. Judged at the deal with `robs = robs_rule_enabled ∧ robs_rule_available`. | R20 |
 | robs_rule_available   | true exactly when the round's `plate_letters` has length ≥ 3.                                                   | R12 |
-| is_expired            | `timer_enabled` and `(now − started_at) ≥ timer_seconds`, where `now` is passed in.                             | R18 |
+| is_expired            | the Round's `timer_seconds` is set and `(now − started_at) ≥ timer_seconds`, where `now` is passed in. Judged against the Round, never the current Settings. | R18 |
 | round_over            | the round's `ended` flag is true or `is_expired` is true.                                                       | R13, R18 |
-| seconds_remaining     | when `timer_enabled`, `max(0, timer_seconds − ⌊(now − started_at)/1000⌋)`; countdown display only.              | R18 |
+| seconds_remaining     | when the Round's `timer_seconds` is set, `max(0, timer_seconds − ⌊(now − started_at)/1000⌋)`; countdown display only. | R18 |
 | is_valid(word)        | `word` is in Word, `plate_letters` is an in-order subsequence of `word`, and — if Rob's Rule is active — `word` starts with the first plate letter and ends with the last. | R9–R11, R13 |
 | word_score(w)         | 2 if `length(w) ≥ 8`, otherwise 1.                                                                              | R14, R15 |
 | round_score           | the sum of `word_score` over every played word.                                                                 | R14–R16 |
@@ -66,3 +68,5 @@ Source: R1–R3, R9, R14, R16, R18.
 - **C7**: No two played words in a round are the same — a word scores at most once (R14).
 - **C8**: StateFormat contains exactly the 50 U.S. states, with unique `code`s (R1).
 - **C9**: Every state's `pattern` contains at least one `L`, so every plate has at least one letter to build on.
+- **C10**: When a Round begins, `is_solvable` holds for its plate under the Settings in force at that moment (R20).
+- **C11**: A Round's `timer_seconds` equals the Settings' timer at the moment the Round began; a timer change during a round applies from the next round (R18).

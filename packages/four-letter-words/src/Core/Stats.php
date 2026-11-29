@@ -17,7 +17,7 @@ final class Stats
     /**
      * R22: the player's longest streak across all their runs (0 if they have none).
      *
-     * @param iterable<Chain> $runs
+     * @param  iterable<Chain>  $runs
      */
     public function bestStreak(iterable $runs): int
     {
@@ -34,7 +34,7 @@ final class Stats
      * R23: how many times the player has played each word, across all their runs.
      * Ordered deterministically: most-played first, ties broken alphabetically.
      *
-     * @param iterable<Chain> $runs
+     * @param  iterable<Chain>  $runs
      * @return array<string, int> uppercased word => count
      */
     public function wordTotals(iterable $runs): array
@@ -57,7 +57,7 @@ final class Stats
     /**
      * R23: the player's most-played words, at most $limit of them.
      *
-     * @param iterable<Chain> $runs
+     * @param  iterable<Chain>  $runs
      * @return array<string, int>
      */
     public function mostPlayed(iterable $runs, int $limit): array

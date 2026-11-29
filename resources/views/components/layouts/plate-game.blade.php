@@ -38,6 +38,7 @@
                 message: '',
                 messageKind: 'ok',
                 result: null,          // {score, words} after finish
+                announcement: '',      // screen-reader-only round result (aria-live)
                 // settings mirrors (server-confirmed)
                 stateCode: '',
                 exclTwo: false,
@@ -62,6 +63,7 @@
                         robs_rule_needs_three_letters: "rob's rule needs a plate with 3+ letters.",
                         timer_needs_positive_seconds: 'the timer needs a positive number of seconds.',
                         no_eligible_states: 'no states match those letter settings.',
+                        no_solvable_plate: 'could not deal a playable plate — try again.',
                         unknown_state: 'unknown state.',
                     }[reason] || 'rejected: ' + reason;
                 },
@@ -77,32 +79,60 @@
 
                 say(text, kind = 'ok') { this.message = text; this.messageKind = kind; },
 
+                // The last settings the server confirmed; the controls snap back to these
+                // whenever the server refuses a change.
+                confirmed: null,
+
+                init() {
+                    this.remember({
+                        selected_state_code: this.$wire.selectedStateCode,
+                        exclude_two_letter: this.$wire.excludeTwoLetter,
+                        exclude_more_than_two_letter: this.$wire.excludeMoreThanTwoLetter,
+                        robs_rule_enabled: this.$wire.robsRuleEnabled,
+                        timer_enabled: this.$wire.timerEnabled,
+                        timer_seconds: this.$wire.timerSeconds,
+                    });
+                },
+
+                remember(s) {
+                    this.confirmed = {
+                        stateCode: s.selected_state_code || '',
+                        exclTwo: !!s.exclude_two_letter,
+                        exclMore: !!s.exclude_more_than_two_letter,
+                        robs: !!s.robs_rule_enabled,
+                        timerOn: !!s.timer_enabled,
+                        // keep the last shown duration while the timer is off
+                        timerSecs: s.timer_seconds || this.confirmed?.timerSecs || this.timerSecs,
+                    };
+                    this.syncBack();
+                },
+
                 applySettings(res) {
                     if (!res) return;
                     if (!res.ok) { this.say(this.reasonText(res.reason), 'err'); this.syncBack(); return; }
-                    const s = res.settings;
-                    this.stateCode = s.selected_state_code || '';
-                    this.exclTwo = s.exclude_two_letter;
-                    this.exclMore = s.exclude_more_than_two_letter;
-                    this.robs = s.robs_rule_enabled;
-                    this.timerOn = s.timer_enabled;
-                    if (s.timer_seconds) this.timerSecs = s.timer_seconds;
+                    this.remember(res.settings);
                     this.message = '';
                 },
-                // On a rejected toggle, snap the controls back to the confirmed mirrors.
-                syncBack() { this.$nextTick(() => { /* x-model bindings re-read mirrors */ }); },
+                // Restore every settings control to the server-confirmed values.
+                syncBack() {
+                    if (!this.confirmed) return;
+                    const c = this.confirmed;
+                    this.stateCode = c.stateCode;
+                    this.exclTwo = c.exclTwo;
+                    this.exclMore = c.exclMore;
+                    this.robs = c.robs;
+                    this.timerOn = c.timerOn;
+                    this.timerSecs = c.timerSecs;
+                },
 
                 async pickState() { this.applySettings(await this.$wire.selectState(this.stateCode || null)); },
                 async pickPrefs() { this.applySettings(await this.$wire.setLetterPreference(this.exclTwo, this.exclMore)); },
-                async pickRobs() {
-                    const res = await this.$wire.setRobsRule(this.robs);
-                    if (res && !res.ok) this.robs = !this.robs; // snap back
-                    this.applySettings(res);
-                },
+                async pickRobs() { this.applySettings(await this.$wire.setRobsRule(this.robs)); },
+                // The timer controls are disabled during a round (a change applies to the
+                // next round anyway: the server fixes each round's timer at the deal).
                 async pickTimer() {
-                    const res = await this.$wire.setTimer(this.timerOn, Number(this.timerSecs) || null);
-                    if (res && !res.ok) this.timerOn = !this.timerOn;
-                    this.applySettings(res);
+                    if (this.status === 'playing') { this.syncBack(); return; }
+                    this.applySettings(await this.$wire.setTimer(this.timerOn, Number(this.timerSecs) || null));
                 },
 
                 async newPlate() {
@@ -116,6 +146,7 @@
                     this.draft = '';
                     this.status = 'playing';
                     this.message = '';
+                    this.announcement = '';
                     this.startCountdown(res.timer_seconds);
                     this.$nextTick(() => this.$refs.word?.focus());
                 },
@@ -130,11 +161,12 @@
                         this.draft = '';
                     } else {
                         this.say(this.reasonText(res.reason), 'err');
-                        if (res.reason === 'round_over') this.endRound();
+                        if (res.reason === 'round_over') this.endRound('time');
                     }
                 },
 
-                async endRound() {
+                // cause: 'time' when the countdown ran out or the server said the round is over.
+                async endRound(cause = 'finish') {
                     if (this.status === 'over') return;
                     const res = await this.$wire.finish();
                     if (!res.ok) return;
@@ -143,6 +175,9 @@
                     this.score = res.score;
                     this.status = 'over';
                     this.message = '';
+                    const n = res.words.length;
+                    this.announcement = (cause === 'time' ? "time's up. " : '')
+                        + `round over. score ${res.score}, ${n} ${n === 1 ? 'word' : 'words'}.`;
                 },
 
                 startCountdown(seconds) {
@@ -152,7 +187,7 @@
                     this.remaining = seconds;
                     this.ticker = setInterval(() => {
                         this.remaining = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000));
-                        if (this.remaining <= 0) this.endRound(); // server re-checks; this is UX
+                        if (this.remaining <= 0) this.endRound('time'); // server re-checks; this is UX
                     }, 250);
                 },
                 stopCountdown() {
@@ -220,6 +255,21 @@
         }
         .lpg__settings input[type="number"] { width: 4.2rem; }
         .lpg__hint { color: var(--muted); font-size: 0.7rem; }
+
+        .lpg__main { display: flex; flex-direction: column; gap: 1.4rem; }
+
+        /* visually hidden, still read by assistive technology */
+        .lpg__sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
 
         .lpg__stage { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; text-align: center; }
 

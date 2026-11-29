@@ -18,7 +18,9 @@ mirroring `packages/four-letter-words`:
 - **tests/** — Pest tests named for the SPEC requirement or STATE constraint they trace.
 
 The imperative shell lives in the app: `App\Games\LicensePlates\*` (file loaders),
-`App\Livewire\Games\LicensePlates` (the component — the feature's only clock/seed reads),
+`App\Games\LicensePlates\SeedSource` (the seed draw, container-bound so tests can fix it),
+`App\Livewire\Games\LicensePlates` (the component — the feature's only clock/seed reads; every
+public property is `#[Locked]`, so state changes only through its actions),
 and the `plate-game` layout + `livewire.games.license-plates` view (Alpine paints what the
 server returns; all rules are server-side).
 

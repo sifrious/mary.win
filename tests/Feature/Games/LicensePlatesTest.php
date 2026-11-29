@@ -2,18 +2,43 @@
 
 declare(strict_types=1);
 
+use App\Games\LicensePlates\SeedSource;
 use App\Livewire\Games\LicensePlates;
+use LicensePlates\Core\Plate;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
-/** Put a known plate up so word rules are deterministic against the real ENABLE list. */
-function lpWithPlate(string $letters = 'MZE', string $numbers = '0000'): Testable
+/** Bind the shell's seed source to a fixed sequence (the last seed repeats once exhausted). */
+function lpSeeds(int ...$seeds): void
 {
-    return Livewire::test(LicensePlates::class)
-        ->set('plate', ['state_code' => 'PA', 'letters' => $letters, 'numbers' => $numbers])
-        ->set('startedAtMs', 0)
-        ->set('ended', false)
-        ->set('played', []);
+    app()->instance(SeedSource::class, new class($seeds) extends SeedSource
+    {
+        /** @param list<int> $seeds */
+        public function __construct(private array $seeds) {}
+
+        public function next(): int
+        {
+            return count($this->seeds) > 1 ? array_shift($this->seeds) : $this->seeds[0];
+        }
+    });
+}
+
+/**
+ * Deal a known PA plate through the real actions so word rules are deterministic against the
+ * real ENABLE list: seeds 8712 and 24786 both deal MZE (numbers 6651 and 4304).
+ */
+function lpWithPlate(int $seed = 8712): Testable
+{
+    lpSeeds($seed);
+
+    $component = Livewire::test(LicensePlates::class)
+        ->call('selectState', 'PA')
+        ->call('newPlate');
+
+    expect($component->get('plate')['letters'])->toBe('MZE');
+
+    return $component;
 }
 
 /** Capture the last method return value from a Livewire test component. */
@@ -40,9 +65,11 @@ it('R1 renders the game page', function () {
 
 // R2/R4 — a selected state's plate matches its pattern (PA: 3 letters, 4 numbers).
 it('R2 generates a plate matching the selected state pattern', function () {
+    lpSeeds(7);
+
     Livewire::test(LicensePlates::class)
         ->call('selectState', 'PA')
-        ->call('newPlate', 7)
+        ->call('newPlate')
         ->assertReturned(function (array $res) {
             return $res['ok'] === true
                 && $res['plate']['code'] === 'PA'
@@ -53,11 +80,12 @@ it('R2 generates a plate matching the selected state pattern', function () {
 
 // R3 — the same seed reproduces the same plate; different seeds vary.
 it('R3 plates are deterministic per seed and vary across seeds', function () {
+    lpSeeds(7, 7, 8);
     $component = Livewire::test(LicensePlates::class)->call('selectState', 'PA');
 
-    $a = lpReturn($component->call('newPlate', 7));
-    $b = lpReturn($component->call('newPlate', 7));
-    $c = lpReturn($component->call('newPlate', 8));
+    $a = lpReturn($component->call('newPlate'));
+    $b = lpReturn($component->call('newPlate'));
+    $c = lpReturn($component->call('newPlate'));
 
     expect($a['plate']['letters'])->toBe($b['plate']['letters'])
         ->and($a['plate']['letters'] === $c['plate']['letters'] && $a['plate']['cells'] === $c['plate']['cells'])->toBeFalse();
@@ -65,10 +93,11 @@ it('R3 plates are deterministic per seed and vary across seeds', function () {
 
 // R5/R7 — with exclude-two active, random draws avoid two-letter states.
 it('R5 honors the letter preference on random draws', function () {
+    lpSeeds(...range(1, 15));
     $component = Livewire::test(LicensePlates::class)->call('setLetterPreference', true, false);
 
-    foreach (range(1, 15) as $seed) {
-        $res = lpReturn($component->call('newPlate', $seed));
+    foreach (range(1, 15) as $_) {
+        $res = lpReturn($component->call('newPlate'));
         expect(strlen($res['plate']['letters']))->not->toBe(2);
     }
 });
@@ -88,10 +117,11 @@ it('R6 keeps state pick and letter preference mutually exclusive', function () {
 
 // R8 — excluding 3+-letter plates leaves only short-lettered states eligible.
 it('R8 only short-lettered plates remain under exclude-more-than-two', function () {
+    lpSeeds(...range(1, 10));
     $component = Livewire::test(LicensePlates::class)->call('setLetterPreference', false, true);
 
-    foreach (range(1, 10) as $seed) {
-        $res = lpReturn($component->call('newPlate', $seed));
+    foreach (range(1, 10) as $_) {
+        $res = lpReturn($component->call('newPlate'));
         expect(strlen($res['plate']['letters']))->toBeLessThanOrEqual(2);
     }
 });
@@ -132,9 +162,13 @@ it("R11 enforces Rob's Rule anchors when enabled", function () {
         ->assertReturned(fn (array $r) => $r['ok'] === false && $r['reason'] === 'robs_rule');
 });
 
-// R12 — Rob's Rule cannot be enabled on a two-letter plate.
+// R12 — Rob's Rule cannot be enabled on a two-letter plate (Illinois: LLNNNNN).
 it("R12 refuses Rob's Rule on a two-letter plate", function () {
-    lpWithPlate('MZ')
+    lpSeeds(7);
+
+    Livewire::test(LicensePlates::class)
+        ->call('selectState', 'IL')
+        ->call('newPlate')
         ->call('setRobsRule', true)
         ->assertReturned(['ok' => false, 'reason' => 'robs_rule_needs_three_letters'])
         ->assertSet('robsRuleEnabled', false);
@@ -158,21 +192,68 @@ it('R16 reports score and words on finish, revealing no unplayed word', function
         });
 });
 
-// R18 — after the timer expires, submissions are refused.
+// R18 — after the round's timer expires, submissions are refused.
 it('R18 refuses words after the timer expires', function () {
-    lpWithPlate()
+    $this->freezeTime();
+
+    lpSeeds(7);
+
+    $component = Livewire::test(LicensePlates::class)
         ->call('setTimer', true, 10)
-        ->set('startedAtMs', 1) // long past relative to the real clock
-        ->call('submit', 'maze')
+        ->call('newPlate')
+        ->assertReturned(fn (array $r) => $r['timer_seconds'] === 10);
+
+    $this->travel(11)->seconds();
+
+    $component->call('submit', 'maze')
         ->assertReturned(fn (array $r) => $r['ok'] === false && $r['reason'] === 'round_over');
 });
 
-// R19 — plate numbers never affect the judgment.
-it('R19 judges identically whatever the plate numbers are', function () {
-    $a = lpReturn(lpWithPlate('MZE', '1111')->call('submit', 'amazed'));
-    $b = lpReturn(lpWithPlate('MZE', '9999')->call('submit', 'amazed'));
+// R18/C11 (issue #10) — changing or disabling the timer mid-round does not move this
+// round's expiry; the change applies to the next round.
+it('R18 a mid-round timer change applies to the next round only', function () {
+    foreach ([[true, 600], [false, null]] as [$enabled, $seconds]) {
+        $this->freezeTime();
+        lpSeeds(7, 8);
 
-    expect($a)->toBe($b);
+        $component = Livewire::test(LicensePlates::class)
+            ->call('setTimer', true, 10)
+            ->call('newPlate')
+            ->call('setTimer', $enabled, $seconds)
+            ->assertReturned(fn (array $r) => $r['ok'] === true)
+            ->assertSet('roundTimerSeconds', 10);
+
+        $this->travel(11)->seconds();
+
+        $component->call('submit', 'maze')
+            ->assertReturned(fn (array $r) => $r['reason'] === 'round_over')
+            ->call('newPlate')
+            ->assertReturned(fn (array $r) => $r['timer_seconds'] === $seconds);
+    }
+});
+
+// R18/C11 — turning the timer on mid-round does not put an untimed round on a clock.
+it('R18 enabling the timer mid-round leaves the current round untimed', function () {
+    $this->freezeTime();
+    lpSeeds(7);
+
+    $component = Livewire::test(LicensePlates::class)
+        ->call('newPlate')
+        ->call('setTimer', true, 1);
+
+    $this->travel(30)->seconds();
+
+    $component->call('submit', 'zzzz')
+        ->assertReturned(fn (array $r) => $r['ok'] === false && $r['reason'] !== 'round_over');
+});
+
+// R19 — plate numbers never affect the judgment (two MZE plates, different numbers).
+it('R19 judges identically whatever the plate numbers are', function () {
+    $first = lpWithPlate(8712);
+    $second = lpWithPlate(24786);
+
+    expect($first->get('plate')['numbers'])->not->toBe($second->get('plate')['numbers'])
+        ->and(lpReturn($first->call('submit', 'amazed')))->toBe(lpReturn($second->call('submit', 'amazed')));
 });
 
 // C7 — a word scores once.
@@ -189,4 +270,125 @@ it('refuses a submission before any plate exists', function () {
     Livewire::test(LicensePlates::class)
         ->call('submit', 'maze')
         ->assertReturned(['ok' => false, 'reason' => 'no_round']);
+});
+
+/** The first packaged word the plate's own R9/R11 checks accept, scanning the list in order. */
+function lpFirstAcceptedWord(array $plate, bool $robs): ?string
+{
+    static $words = null;
+    $words ??= file(base_path('packages/license-plates/resources/words.txt'), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    $p = new Plate($plate['code'], $plate['letters'], '');
+
+    foreach ($words as $word) {
+        if ($p->lettersAppearInOrderIn($word) && (! $robs || $p->anchorsSatisfiedBy($word))) {
+            return $word;
+        }
+    }
+
+    return null;
+}
+
+// R20/C10 (issue #6) — every dealt plate, over many seeds, has a word the server accepts,
+// with and without Rob's Rule.
+it('R20 deals only plates that have an accepted word', function () {
+    foreach ([false, true] as $robs) {
+        lpSeeds(...range(1, 40));
+        $component = Livewire::test(LicensePlates::class);
+
+        if ($robs) {
+            $component->call('setRobsRule', true);
+        }
+
+        foreach (range(1, 40) as $seed) {
+            $deal = lpReturn($component->call('newPlate'));
+            $word = lpFirstAcceptedWord($deal['plate'], $robs && $deal['robs_available']);
+
+            expect($word)->not->toBeNull("seed {$seed} dealt {$deal['plate']['code']} {$deal['plate']['letters']}");
+
+            $component->call('submit', $word)
+                ->assertReturned(fn (array $r) => $r['ok'] === true);
+        }
+    }
+});
+
+// Issue #10 (UI) — the timer controls are disabled while a round is in play, and the settings
+// rejection path restores the controls (syncBack is no longer a no-op).
+it('R18 renders the timer controls disabled during play and restores refused settings', function () {
+    $this->withoutVite();
+
+    $this->get('/games/license-plates')
+        ->assertOk()
+        ->assertSee('x-model="timerOn" @change="pickTimer()" :disabled="status === \'playing\'"', false)
+        ->assertSee(':disabled="!timerOn || status === \'playing\'"', false)
+        ->assertSee('this.timerOn = c.timerOn;', false)
+        ->assertDontSee('/* x-model bindings re-read mirrors */', false);
+});
+
+// Server-held state is locked: a client update to any server-owned property is refused.
+it('refuses a client update to every server-owned property', function (string $property, mixed $value) {
+    $component = lpWithPlate();
+    $before = $component->get($property);
+
+    expect(fn () => $component->set($property, $value))
+        ->toThrow(CannotUpdateLockedPropertyException::class, "Cannot update locked property: [{$property}]");
+
+    expect($component->get($property))->toBe($before);
+})->with([
+    'selectedStateCode' => ['selectedStateCode', 'NJ'],
+    'excludeTwoLetter' => ['excludeTwoLetter', true],
+    'excludeMoreThanTwoLetter' => ['excludeMoreThanTwoLetter', true],
+    'robsRuleEnabled' => ['robsRuleEnabled', true],
+    'timerEnabled' => ['timerEnabled', true],
+    'timerSeconds' => ['timerSeconds', 1],
+    'plate' => ['plate', ['state_code' => 'PA', 'letters' => 'AAA', 'numbers' => '0000']],
+    'startedAtMs' => ['startedAtMs', 1],
+    'roundTimerSeconds' => ['roundTimerSeconds', 1],
+    'ended' => ['ended', false],
+    'played' => ['played', []],
+]);
+
+// The client cannot choose the seed: an extra argument to newPlate is ignored.
+it('ignores a client-supplied seed', function () {
+    lpSeeds(8712);
+
+    Livewire::test(LicensePlates::class)
+        ->call('selectState', 'PA')
+        ->call('newPlate', 3)
+        ->assertReturned(fn (array $r) => $r['plate']['letters'] === 'MZE');
+});
+
+// With everything locked, normal play still works end to end through the actions.
+it('plays a full round through the actions with locked state', function () {
+    lpWithPlate()
+        ->call('setRobsRule', true)
+        ->assertSet('robsRuleEnabled', true)
+        ->call('submit', 'maze')
+        ->assertReturned(['ok' => true, 'word' => 'maze', 'points' => 1, 'score' => 1])
+        ->call('finish')
+        ->assertReturned(['ok' => true, 'score' => 1, 'words' => ['maze']])
+        ->assertSet('ended', true)
+        ->call('submit', 'mazes')
+        ->assertReturned(fn (array $r) => $r['reason'] === 'round_over');
+});
+
+// Issue #17 (License Plate part) — one <main> holding the three stages, polite live regions
+// for the message, score and round result, a non-live countdown, and a labelled word input.
+it('renders one main with three stages, live regions and a labelled word input', function () {
+    $this->withoutVite();
+
+    $html = $this->get('/games/license-plates')->assertOk()->getContent();
+
+    expect(substr_count($html, '<main'))->toBe(1)
+        ->and(substr_count($html, '</main>'))->toBe(1)
+        ->and(preg_match_all('/<section class="lpg__stage"/', $html))->toBe(3)
+        ->and($html)->toMatch('/<p class="lpg__message"[^>]*aria-live="polite"/')
+        ->and($html)->toMatch('/<span aria-live="polite" aria-atomic="true">SCORE/')
+        ->and($html)->toMatch('/<p class="lpg__sr" role="status" aria-live="polite"[^>]*x-text="announcement"/')
+        ->and($html)->toMatch('/class="lpg__timer" role="timer" aria-live="off"/')
+        ->and($html)->toContain('<label for="lpg-word"')
+        ->and($html)->toContain('<input id="lpg-word"');
+
+    // the stages sit inside the one main
+    $main = substr($html, strpos($html, '<main'), strpos($html, '</main>') - strpos($html, '<main'));
+    expect(preg_match_all('/<section class="lpg__stage"/', $main))->toBe(3);
 });

@@ -15,8 +15,7 @@ final class MoveResult
         public readonly bool $accepted,
         public readonly Chain $chain,
         public readonly ?LossReason $reason,
-    ) {
-    }
+    ) {}
 
     public static function accepted(Chain $chain): self
     {

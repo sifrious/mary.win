@@ -13,8 +13,7 @@ final class StartResult
     private function __construct(
         public readonly ?Round $round,
         public readonly ?RejectReason $reason,
-    ) {
-    }
+    ) {}
 
     public static function ok(Round $round): self
     {

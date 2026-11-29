@@ -5,7 +5,7 @@ declare(strict_types=1);
 /** The real packaged reference data, validated against STATE.md's constraints. */
 function lpRawFormats(): array
 {
-    return require __DIR__ . '/../resources/state-formats.php';
+    return require __DIR__.'/../resources/state-formats.php';
 }
 
 // C8: exactly the 50 states, unique codes.
