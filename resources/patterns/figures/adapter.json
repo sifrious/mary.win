@@ -1,0 +1,128 @@
+{
+  "schema": "mary.win/pattern-figure/1",
+  "figure_id": "fig-adapter-01",
+  "display_id": "FIG. ADAPTER-01",
+  "pattern": "adapter",
+  "section": "figure slot of patterns/show.blade.php (after the body, before the talks)",
+  "learning_objective": "See that close_window calls one method on ReportSink, that each adapter turns that call into its vendor's call, and that each vendor failure comes back as a ReportError variant.",
+  "instructional_claim": "Calls are translated at the adapter on the way out and failures are translated at the adapter on the way back, so the caller only ever sees Result<(), ReportError>.",
+  "visualization_type": "ArchitectureMap with a round trip (interface translation, both directions)",
+  "evidence_class": "conceptual",
+  "evidence_note": "Conceptual illustration of examples/cp12-adapters/src/lib.rs. The crate's test-output.txt records 7 passed; this session read the source and did not compile or run it.",
+  "caption": "close_window calls deliver on a borrowed ReportSink. WebhookSink and CommandSink each translate the call out and the failure back, so the caller receives a ReportError.",
+  "description": "A diagram read top to bottom. At the top, close_window<S: ReportSink>, taking sink: &S and report: &ShutdownReport. An arrow labelled deliver(report) runs down to the trait ReportSink, whose one method is fn deliver(&self, report: &ShutdownReport) returning Result<(), ReportError>; a second arrow labelled Result<(), ReportError> runs back up. Below the trait are two lanes with an ADAPTER column and a VENDOR column. In the first lane WebhookSink owns a ureq::Agent; under it, ureq::Error::Status(code, _) becomes Rejected(code) and ureq::Error::Transport(_) becomes Unreachable. In the second lane CommandSink builds a std::process::Command; under it, ErrorKind::NotFound becomes ToolMissing, a nonzero exit code becomes ToolFailed(code), and any other io::Error becomes Unreachable. The figure shows five states: the shape; the call going out through WebhookSink; a 503 coming back as ReportError::Rejected(503); the call going out through CommandSink; an exit code of 3 coming back as ReportError::ToolFailed(3). A round dot stands for the call, a hollow diamond for the vendor's result, and a square for the ReportError.",
+  "participants": [
+    {"id": "caller", "label": "close_window<S: ReportSink>", "role": "the one caller; generic over the trait and borrows the sink", "source": "cp12-adapters/src/lib.rs L89-94; script 14.4, 14.6"},
+    {"id": "sink", "label": "«trait» ReportSink", "role": "the interface the caller keeps: one method, deliver", "source": "lib.rs L29-31; script 14.4"},
+    {"id": "webhook", "label": "WebhookSink", "role": "adapter over the vendor HTTP client", "source": "lib.rs L33-55; script 14.4"},
+    {"id": "agent", "label": "ureq::Agent", "role": "the vendor client WebhookSink owns", "source": "lib.rs L34 (`agent: ureq::Agent`); Cargo.toml (`ureq = \"=2.12.1\"`)"},
+    {"id": "command", "label": "CommandSink", "role": "adapter over a command-line tool", "source": "lib.rs L57-87; script 14.4"},
+    {"id": "cmd", "label": "std::process::Command", "role": "the standard-library type CommandSink builds on each deliver", "source": "lib.rs L2, L73-76"}
+  ],
+  "relationships": [
+    {"id": "call", "from": "caller", "to": "sink", "label": "deliver(report)", "kind": "calls", "source": "lib.rs L93 (`sink.deliver(report)`)"},
+    {"id": "ret", "from": "sink", "to": "caller", "label": "Result<(), ReportError>", "kind": "returns", "source": "lib.rs L30, L92"},
+    {"id": "spine_w", "from": "sink", "to": "webhook", "label": null, "kind": "implemented by", "source": "lib.rs L47 (`impl ReportSink for WebhookSink`)"},
+    {"id": "spine_c", "from": "sink", "to": "command", "label": null, "kind": "implemented by", "source": "lib.rs L71 (`impl ReportSink for CommandSink`)"},
+    {"id": "own_w", "from": "webhook", "to": "agent", "label": "owns", "kind": "owns", "source": "lib.rs L34; script 14.4 ('It owns a ureq Agent and a URL')"},
+    {"id": "own_c", "from": "command", "to": "cmd", "label": "builds", "kind": "constructs per call", "source": "lib.rs L58-59 (fields are `program: String`, `args: Vec<String>`), L73 (`Command::new(&self.program)`)"},
+    {"id": "map_w1", "from": "ureq::Error::Status(code, _)", "to": "ReportError::Rejected(code)", "label": "translation", "kind": "translates", "source": "lib.rs L51; test `webhook_refusal_keeps_its_status` L146-149"},
+    {"id": "map_w2", "from": "ureq::Error::Transport(_)", "to": "ReportError::Unreachable", "label": "translation", "kind": "translates", "source": "lib.rs L52; test L152-155"},
+    {"id": "map_c1", "from": "ErrorKind::NotFound", "to": "ReportError::ToolMissing", "label": "translation", "kind": "translates", "source": "lib.rs L78; test L170-173"},
+    {"id": "map_c2", "from": "nonzero exit status", "to": "ReportError::ToolFailed(code)", "label": "translation", "kind": "translates", "source": "lib.rs L81-85; test `command_tool_failure_keeps_its_exit_code` L164-167"},
+    {"id": "map_c3", "from": "any other io::Error", "to": "ReportError::Unreachable", "label": "translation", "kind": "translates", "source": "lib.rs L79 (the `_ =>` arm); not mentioned in the script"}
+  ],
+  "states": [
+    {"id": "s1", "title": "One interface", "ms": 1400, "stepwise": true,
+     "caption": ["close_window calls one method, deliver, on a", "borrowed ReportSink. Two adapters implement it."],
+     "active": [], "muted": [], "hidden": []},
+    {"id": "s2", "title": "WebhookSink sends the call", "ms": 1900, "stepwise": true,
+     "caption": ["WebhookSink turns deliver(report) into", "self.agent.post(&self.url).send_string(..)"],
+     "active": ["call", "spine_w", "webhook", "own_w", "agent"], "muted": ["ret", "command", "cmd", "spine_c", "own_c", "map_c1", "map_c2", "map_c3"], "hidden": []},
+    {"id": "s3", "title": "A 503 comes back translated", "ms": 2300, "stepwise": true,
+     "caption": ["A 503 arrives as ureq::Error::Status(503, _).", "The caller receives ReportError::Rejected(503)."],
+     "active": ["ret", "spine_w", "webhook", "own_w", "map_w1"], "muted": ["call", "command", "cmd", "spine_c", "own_c", "map_c1", "map_c2", "map_c3", "map_w2"], "hidden": []},
+    {"id": "s4", "title": "CommandSink sends the call", "ms": 1900, "stepwise": true,
+     "caption": ["CommandSink turns the same deliver(report) into", "Command::new(&self.program) .. .status()"],
+     "active": ["call", "spine_c", "command", "own_c", "cmd"], "muted": ["ret", "webhook", "agent", "spine_w", "own_w", "map_w1", "map_w2"], "hidden": []},
+    {"id": "s5", "title": "An exit code comes back", "ms": 2300, "stepwise": true,
+     "caption": ["The tool exits with code 3.", "The caller receives ReportError::ToolFailed(3)."],
+     "active": ["ret", "spine_c", "command", "own_c", "map_c2"], "muted": ["call", "webhook", "agent", "spine_w", "own_w", "map_w1", "map_w2", "map_c1", "map_c3"], "hidden": []}
+  ],
+  "source_references": [
+    {"path": "vault/rust-courses/courses/rust-design-patterns/examples/cp12-adapters/src/lib.rs", "locator": "L1-94 (types, trait, both adapters, close_window); tests L96-174", "status": "read 2026-11-29; not compiled in this session"},
+    {"path": "vault/rust-courses/courses/rust-design-patterns/examples/cp12-adapters/Cargo.toml", "locator": "`ureq = \"=2.12.1\"`, edition 2024", "status": "read 2026-11-29"},
+    {"path": "vault/rust-courses/courses/rust-design-patterns/examples/cp12-adapters/test-output.txt", "locator": "7 passed; 0 failed", "status": "read 2026-11-29; a recorded output, not re-run"},
+    {"path": "vault/rust-courses/courses/rust-design-patterns/source/twelve-patterns-script.md", "locator": "chapter 14 Adapters, frames 14.4, 14.5, 14.6 (How it works), 14.7 (proves / doesn't)", "status": "read 2026-11-29; script is DRAFT-C"}
+  ],
+  "animation": {
+    "mechanism": "One round trip per adapter. A dot (the call) goes out through the adapter to the vendor; a hollow diamond (the vendor's result) returns to the adapter; a square (the ReportError) returns to the caller.",
+    "fade_ms": 300,
+    "loop": "Each round trip ends back at the caller, so the last state crossfades into the first.",
+    "css_only": true,
+    "controls": "Pause button swaps to the stepwise view and sets animation-play-state: paused.",
+    "duration_note": "9.8 s, above the 4-8 s guide: five states with two-line captions needed about 2 s each to read."
+  },
+  "static_equivalent": "Five panels, one per state, each with its caption (the stepwise view in the partial; public/img/patterns/adapter.svg and adapter-dark.svg as files).",
+  "output_variants": [
+    "resources/views/patterns/figures/adapter.blade.php (inline SVG, CSS motion, theme tokens)",
+    "public/img/patterns/adapter.svg (static, five panels, light tokens resolved)",
+    "public/img/patterns/adapter-dark.svg (static, five panels, dark tokens resolved)",
+    "public/img/patterns/adapter.webp (animated, light background #ebf9f9)",
+    "public/img/patterns/adapter.gif (animated, light background #ebf9f9)"
+  ],
+  "verification_notes": [
+    "Every box, arrow and translation line maps to a line of cp12-adapters/src/lib.rs; see participants[].source and relationships[].source.",
+    "The script's 14.6 frame says each adapter owns its client. In the crate that holds for WebhookSink (field `agent: ureq::Agent`). CommandSink owns `program: String` and `args: Vec<String>` and builds a `std::process::Command` inside deliver, so the figure labels that arrow 'builds', not 'owns'.",
+    "The crate maps any io::Error other than NotFound to ReportError::Unreachable (L79). The script does not mention that arm; the figure shows it.",
+    "The script draws calls left to right and failures right to left. The figure runs top to bottom so it fits a 320-unit column; direction of travel is otherwise the same.",
+    "States s3 and s5 use the values from the crate's own tests: status 503 and exit code 3.",
+    "The second caption line of s4 abbreviates lib.rs L73-76 with `..`; the full chain is Command::new(&self.program).args(&self.args).arg(report.summary()).status().",
+    "Nothing here was compiled or run in this session. The figure does not show what 14.7 says the tests do not prove: that a real endpoint or a real tool accepts the report."
+  ],
+  "layout": {
+    "viewBox": [320, 412],
+    "caption_y": [391, 405],
+    "nodes": [
+      {"id": "caller", "kind": "struct", "x": 8, "y": 8, "w": 304, "h": 42, "lines": [{"t": "close_window<S: ReportSink>", "size": 11, "weight": 600}, {"t": "(sink: &S, report: &ShutdownReport)", "size": 10}]},
+      {"id": "sink", "kind": "trait", "x": 8, "y": 92, "w": 304, "h": 58, "lines": [{"t": "«trait» ReportSink", "size": 11, "weight": 600}, {"t": "fn deliver(&self, report: &ShutdownReport)", "size": 10}, {"t": "-> Result<(), ReportError>", "size": 10}]},
+      {"id": "webhook", "kind": "struct", "x": 36, "y": 180, "w": 84, "h": 34, "lines": [{"t": "WebhookSink", "size": 11, "weight": 600}]},
+      {"id": "agent", "kind": "struct", "x": 172, "y": 180, "w": 140, "h": 34, "lines": [{"t": "ureq::Agent", "size": 11}]},
+      {"id": "command", "kind": "struct", "x": 36, "y": 270, "w": 84, "h": 34, "lines": [{"t": "CommandSink", "size": 11, "weight": 600}]},
+      {"id": "cmd", "kind": "struct", "x": 172, "y": 270, "w": 140, "h": 34, "lines": [{"t": "std::process::Command", "size": 10}]}
+    ],
+    "edges": [
+      {"id": "call", "points": [[40, 50], [40, 92]], "arrow": "solid", "label": {"t": "deliver(report)", "x": 48, "y": 75, "anchor": "start"}},
+      {"id": "ret", "points": [[150, 92], [150, 50]], "arrow": "solid", "label": {"t": "Result<(), ReportError>", "x": 158, "y": 75, "anchor": "start"}},
+      {"id": "spine_c", "points": [[24, 150], [24, 287], [36, 287]], "arrow": "solid", "label": null},
+      {"id": "spine_w", "points": [[24, 150], [24, 197], [36, 197]], "arrow": "solid", "label": null},
+      {"id": "own_w", "points": [[120, 197], [172, 197]], "arrow": "solid", "label": {"t": "owns", "x": 146, "y": 191, "anchor": "middle"}},
+      {"id": "own_c", "points": [[120, 287], [172, 287]], "arrow": "solid", "label": {"t": "builds", "x": 146, "y": 281, "anchor": "middle"}}
+    ],
+    "notes": [
+      {"id": "h_adapter", "x": 36, "y": 172, "t": "ADAPTER", "size": 10, "weight": 600, "tracking": 1.4},
+      {"id": "h_vendor", "x": 172, "y": 172, "t": "VENDOR", "size": 10, "weight": 600, "tracking": 1.4},
+      {"id": "map_w1", "x": 36, "y": 231, "t": "ureq::Error::Status(code, _) → Rejected(code)", "size": 10},
+      {"id": "map_w2", "x": 36, "y": 245, "t": "ureq::Error::Transport(_) → Unreachable", "size": 10},
+      {"id": "map_c1", "x": 36, "y": 321, "t": "ErrorKind::NotFound → ToolMissing", "size": 10},
+      {"id": "map_c2", "x": 36, "y": 335, "t": "exit code ≠ 0 → ToolFailed(code)", "size": 10},
+      {"id": "map_c3", "x": 36, "y": 349, "t": "other io::Error → Unreachable", "size": 10},
+      {"id": "key_call", "x": 20, "y": 367, "t": "call", "size": 10},
+      {"id": "key_vendor", "x": 70, "y": 367, "t": "vendor result", "size": 10},
+      {"id": "key_err", "x": 174, "y": 367, "t": "ReportError", "size": 10}
+    ],
+    "glyphs": [
+      {"id": "g_call", "shape": "dot", "x": 12, "y": 363.5},
+      {"id": "g_vendor", "shape": "diamond", "x": 61, "y": 363.5},
+      {"id": "g_err", "shape": "square", "x": 165, "y": 363.5}
+    ],
+    "movers": [
+      {"id": "m_w_call", "state": "s2", "shape": "dot", "means": "the call", "segs": [{"pts": [[40, 50], [40, 88]], "t": [300, 650]}, {"pts": [[24, 154], [24, 197], [32, 197]], "t": [850, 1200]}, {"pts": [[124, 197], [168, 197]], "t": [1400, 1750]}]},
+      {"id": "m_w_vendor", "state": "s3", "shape": "diamond", "means": "ureq::Error::Status(503, _)", "segs": [{"pts": [[168, 197], [124, 197]], "t": [350, 750]}]},
+      {"id": "m_w_err", "state": "s3", "shape": "square", "means": "ReportError::Rejected(503)", "segs": [{"pts": [[32, 197], [24, 197], [24, 154]], "t": [950, 1350]}, {"pts": [[150, 88], [150, 54]], "t": [1550, 1950]}]},
+      {"id": "m_c_call", "state": "s4", "shape": "dot", "means": "the call", "segs": [{"pts": [[40, 50], [40, 88]], "t": [300, 650]}, {"pts": [[24, 154], [24, 287], [32, 287]], "t": [850, 1200]}, {"pts": [[124, 287], [168, 287]], "t": [1400, 1750]}]},
+      {"id": "m_c_vendor", "state": "s5", "shape": "diamond", "means": "exit status 3", "segs": [{"pts": [[168, 287], [124, 287]], "t": [350, 750]}]},
+      {"id": "m_c_err", "state": "s5", "shape": "square", "means": "ReportError::ToolFailed(3)", "segs": [{"pts": [[32, 287], [24, 287], [24, 154]], "t": [950, 1350]}, {"pts": [[150, 88], [150, 54]], "t": [1550, 1950]}]}
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "mary.win/pattern-figure/1",
+  "figure_id": "fig-raii-01",
+  "display_id": "FIG. RAII-01",
+  "pattern": "raii",
+  "section": "figure slot of patterns/show.blade.php (after the body, before the talks)",
+  "learning_objective": "Tell apart the cleanup that ownership gives you (WorkspaceGuard dropping when it leaves scope) from the shutdown that has to be awaited (drop the sender, await the owner, get a ShutdownReport).",
+  "instructional_claim": "Drop removes the temp directory on every return path, but Drop is synchronous and returns nothing, so running work ends through shutdown(), which is awaited and returns a ShutdownReport.",
+  "visualization_type": "ScopeBoundary (guard lifetime) over a Timeline (awaited shutdown sequence)",
+  "evidence_class": "conceptual",
+  "evidence_note": "Conceptual illustration of the code described in the script. The script marks its excerpts as compiled on rustc 1.97.0; this session did not compile or run them.",
+  "caption": "Two endings. WorkspaceGuard leaves scope and Drop removes its directory; running work ends through shutdown(), which is awaited and returns a ShutdownReport.",
+  "description": "A diagram in two parts. The top part, labelled LOCAL · Drop, is a dashed boundary marked as the scope of check_in_workspace. Inside it, WorkspaceGuard owns a temp directory. A path labelled early return: PermissionDenied leaves the boundary, with a note that the last line drops the guard too. Between the parts a line reads: Drop is synchronous: no .await, no report. The bottom part, labelled AWAITED · shutdown(), is a five-step sequence read top to bottom: window closes, and the close handler awaits shutdown(); drop(self.tx), where the only sender drops and the mailbox closes; the owner's receive loop ends and it sends each job a stop signal on a oneshot channel; the owner awaits every job handle, and a stopped job returns TaskState::Cancelled; self.owner.await yields ShutdownReport { cancelled, completed }. The figure shows three states: the guard in scope with its directory existing; the guard dropped and the directory removed after the early return; the shutdown sequence completed down to the report.",
+  "participants": [
+    {"id": "scope", "label": "scope of check_in_workspace", "role": "the function whose return paths end the guard's lifetime", "source": "script 13.4 frame and narration"},
+    {"id": "guard", "label": "WorkspaceGuard", "role": "the value that owns the temp directory; its Drop implementation removes it", "source": "script 13.4 (`impl Drop for WorkspaceGuard`)"},
+    {"id": "dir", "label": "temp directory", "role": "the resource", "source": "script 13.4 ('WorkspaceGuard owns a temp directory'); 13.5 ('a real directory in the temp folder')"},
+    {"id": "r1", "label": "window closes", "role": "the close handler would call shutdown() and await it", "source": "script 13.7"},
+    {"id": "r2", "label": "drop(self.tx)", "role": "RunnerHandle holds the only sender; dropping it closes the mailbox", "source": "script 13.6 frame (`drop(self.tx)`) and narration"},
+    {"id": "r3", "label": "the owner's receive loop ends", "role": "the owner task, then a stop signal to each job on its oneshot channel", "source": "script 13.6, 13.7; 12.4 (owner task, oneshot per job)"},
+    {"id": "r4", "label": "the owner awaits every job handle", "role": "each job's select sees the signal and returns TaskState::Cancelled", "source": "script 13.7"},
+    {"id": "r5", "label": "self.owner.await", "role": "shutdown returns ShutdownReport { cancelled, completed }", "source": "script 13.6 frame (`self.owner.await`); 13.7 frame (`ShutdownReport { cancelled, completed }`)"}
+  ],
+  "relationships": [
+    {"id": "owns", "from": "guard", "to": "dir", "label": "owns", "kind": "owns", "source": "script 13.4"},
+    {"id": "exit", "from": "guard", "to": "outside the scope", "label": "early return: PermissionDenied", "kind": "leaves scope", "source": "script 13.4 ('if the command starts with sudo, we return PermissionDenied early, and the guard drops right there'); test `workspace_is_removed_on_every_return_path` 13.5"},
+    {"id": "n_last", "from": "guard", "to": "outside the scope", "label": "the last line drops it too", "kind": "leaves scope", "source": "script 13.4 ('if we make it all the way to the end, it drops there too')"},
+    {"id": "n_sync", "from": "Drop", "to": "shutdown()", "label": "Drop is synchronous: no .await, no report", "kind": "limit", "source": "script 13.6 ('Drop is a plain synchronous function, so it can't await anything, and it can't hand you back a report')"},
+    {"id": "rail1", "from": "r1", "to": "r2", "label": null, "kind": "then", "source": "script 13.7 sequence"},
+    {"id": "rail2", "from": "r2", "to": "r3", "label": null, "kind": "then", "source": "script 13.7 sequence"},
+    {"id": "rail3", "from": "r3", "to": "r4", "label": null, "kind": "then", "source": "script 13.7 sequence"},
+    {"id": "rail4", "from": "r4", "to": "r5", "label": null, "kind": "then", "source": "script 13.7 sequence"}
+  ],
+  "states": [
+    {"id": "s1", "title": "A guard owns the directory", "ms": 1600, "stepwise": true,
+     "caption": ["check_in_workspace creates a WorkspaceGuard.", "The guard owns a temp directory."],
+     "active": ["guard", "owns", "dir"], "muted": ["exit", "n_last", "h_b", "r1", "r2", "r3", "r4", "r5", "rail1", "rail2", "rail3", "rail4"], "hidden": []},
+    {"id": "s2a", "title": "The function returns early", "ms": 900, "stepwise": false,
+     "caption": ["The command starts with sudo, so the function", "returns PermissionDenied early."],
+     "active": ["exit"], "muted": ["n_last", "h_b", "r1", "r2", "r3", "r4", "r5", "rail1", "rail2", "rail3", "rail4"], "hidden": []},
+    {"id": "s2", "title": "Leaving scope runs Drop", "ms": 1500, "stepwise": true,
+     "caption": ["The guard left scope on the early return.", "Drop ran and the directory is removed."],
+     "active": ["exit"], "muted": ["guard", "owns", "dir", "h_b", "r1", "r2", "r3", "r4", "r5", "rail1", "rail2", "rail3", "rail4"], "hidden": []},
+    {"id": "b1", "title": "The window closes", "ms": 800, "stepwise": false,
+     "caption": ["Running work needs the awaited path: shutdown()", "drops the sender, then awaits the owner."],
+     "active": ["h_b", "r1"], "muted": ["h_a", "scope", "guard", "owns", "dir", "exit", "n_last", "r2", "r3", "r4", "r5", "rail1", "rail2", "rail3", "rail4"], "hidden": []},
+    {"id": "b2", "title": "The sender drops", "ms": 800, "stepwise": false,
+     "caption": ["Running work needs the awaited path: shutdown()", "drops the sender, then awaits the owner."],
+     "active": ["h_b", "r2", "rail1"], "muted": ["h_a", "scope", "guard", "owns", "dir", "exit", "n_last", "r3", "r4", "r5", "rail2", "rail3", "rail4"], "hidden": []},
+    {"id": "b3", "title": "The owner's loop ends", "ms": 800, "stepwise": false,
+     "caption": ["Running work needs the awaited path: shutdown()", "drops the sender, then awaits the owner."],
+     "active": ["h_b", "r3", "rail2"], "muted": ["h_a", "scope", "guard", "owns", "dir", "exit", "n_last", "r4", "r5", "rail3", "rail4"], "hidden": []},
+    {"id": "b4", "title": "Every job is awaited", "ms": 800, "stepwise": false,
+     "caption": ["Running work needs the awaited path: shutdown()", "drops the sender, then awaits the owner."],
+     "active": ["h_b", "r4", "rail3"], "muted": ["h_a", "scope", "guard", "owns", "dir", "exit", "n_last", "r5", "rail4"], "hidden": []},
+    {"id": "b5", "title": "Awaited shutdown and a report", "ms": 2000, "stepwise": true,
+     "caption": ["shutdown() dropped the sender and awaited the", "owner. The ShutdownReport says what happened."],
+     "active": ["h_b", "r5", "rail4"], "muted": ["h_a", "scope", "guard", "owns", "dir", "exit", "n_last"], "hidden": []},
+    {"id": "end", "title": "End of the demonstration", "ms": 800, "stepwise": false, "kind": "restart",
+     "caption": ["End of the demonstration.", "It starts again from the top."],
+     "active": [], "muted": ["h_a", "scope", "guard", "owns", "dir", "exit", "n_last", "n_sync", "h_b", "r1", "r2", "r3", "r4", "r5", "rail1", "rail2", "rail3", "rail4"], "hidden": []}
+  ],
+  "source_references": [
+    {"path": "vault/rust-courses/courses/rust-design-patterns/source/twelve-patterns-script.md", "locator": "chapter 13 RAII and shutdown, frames 13.4, 13.5, 13.6, 13.7 (How it works), 13.8 (proves / doesn't)", "status": "read 2026-11-29; script is DRAFT-C, exported 2026-11-29 at revision 97"},
+    {"path": "vault/rust-courses/courses/rust-design-patterns/source/twelve-patterns-script.md", "locator": "chapter 12 Actors, frame 12.4 (RunnerHandle::spawn, the owner task, a oneshot per job)", "status": "read 2026-11-29"}
+  ],
+  "animation": {
+    "mechanism": "A guard's lifetime ends at the scope boundary (a dot leaves the boundary on the early return; the guard and directory turn dashed, with the words 'dropped' and 'removed'). Then the shutdown sequence lights one step at a time, a dot moving down the rail.",
+    "fade_ms": 300,
+    "loop": "A dropped guard and a finished shutdown do not return to their start. The cycle ends on an 'End of the demonstration' state with every element dashed, then starts again; nothing runs in reverse.",
+    "css_only": true,
+    "controls": "Pause button swaps to the stepwise view and sets animation-play-state: paused.",
+    "duration_note": "10.0 s, above the 4-8 s guide: the objective joins two mechanisms (scope exit, awaited sequence of five steps)."
+  },
+  "static_equivalent": "Three panels (guard in scope; guard dropped; shutdown sequence complete), each with its caption (the stepwise view in the partial; public/img/patterns/raii.svg and raii-dark.svg as files).",
+  "output_variants": [
+    "resources/views/patterns/figures/raii.blade.php (inline SVG, CSS motion, theme tokens)",
+    "public/img/patterns/raii.svg (static, three panels, light tokens resolved)",
+    "public/img/patterns/raii-dark.svg (static, three panels, dark tokens resolved)",
+    "public/img/patterns/raii.webp (animated, light background #ebf9f9)",
+    "public/img/patterns/raii.gif (animated, light background #ebf9f9)"
+  ],
+  "verification_notes": [
+    "Every box, arrow and sequence step maps to a script frame; see participants[].source and relationships[].source.",
+    "The script export has no code listing for check_in_workspace, WorkspaceGuard or shutdown; names are taken from the frame descriptions and narration. The function's parameters are not shown because the script does not give them.",
+    "The figure does not name the call Drop uses to remove the directory; the script does not give it.",
+    "The sequence follows 13.7 in order. 'The only sender' is the script's own qualification ('RunnerHandle holds the only sender in this sketch').",
+    "Not shown: 13.6's limits that destructors do not run after an abort or a kill, and that `unwrap_or_default()` returns an empty report if the owner task panicked.",
+    "The runner sketch source file was not available in the connected folders. Nothing here was compiled in this session.",
+    "The figure does not show what 13.8 says the check does not prove: that a dropped handle stopped the underlying process."
+  ],
+  "layout": {
+    "viewBox": [320, 408],
+    "caption_y": [387, 401],
+    "nodes": [
+      {"id": "scope", "kind": "scope", "x": 8, "y": 22, "w": 304, "h": 122, "lines": [{"t": "scope of check_in_workspace", "size": 10}]},
+      {"id": "guard", "kind": "struct", "x": 20, "y": 46, "w": 128, "h": 42, "lines": [{"t": "WorkspaceGuard", "size": 11, "weight": 600}, {"t": "in scope", "size": 10, "in": ["s1", "s2a"]}, {"t": "dropped", "size": 10, "in": ["s2", "b1", "b2", "b3", "b4", "b5", "end"]}]},
+      {"id": "dir", "kind": "struct", "x": 192, "y": 46, "w": 108, "h": 42, "lines": [{"t": "temp directory", "size": 11}, {"t": "exists", "size": 10, "in": ["s1", "s2a"]}, {"t": "removed", "size": 10, "in": ["s2", "b1", "b2", "b3", "b4", "b5", "end"]}]},
+      {"id": "r1", "kind": "row", "x": 20, "y": 206, "lines": [{"t": "window closes", "size": 11, "weight": 500}, {"t": "the close handler awaits shutdown()", "size": 10}]},
+      {"id": "r2", "kind": "row", "x": 20, "y": 240, "lines": [{"t": "drop(self.tx)", "size": 11, "weight": 500}, {"t": "the only sender drops; the mailbox closes", "size": 10}]},
+      {"id": "r3", "kind": "row", "x": 20, "y": 274, "lines": [{"t": "the owner's receive loop ends", "size": 11, "weight": 500}, {"t": "it sends each job a stop signal (oneshot)", "size": 10}]},
+      {"id": "r4", "kind": "row", "x": 20, "y": 308, "lines": [{"t": "the owner awaits every job handle", "size": 11, "weight": 500}, {"t": "a stopped job returns TaskState::Cancelled", "size": 10}]},
+      {"id": "r5", "kind": "row", "x": 20, "y": 342, "lines": [{"t": "self.owner.await", "size": 11, "weight": 500}, {"t": "ShutdownReport { cancelled, completed }", "size": 10}]}
+    ],
+    "edges": [
+      {"id": "owns", "points": [[148, 67], [192, 67]], "arrow": "solid", "label": {"t": "owns", "x": 168, "y": 61, "anchor": "middle"}},
+      {"id": "exit", "points": [[84, 88], [84, 118], [317, 118]], "arrow": "solid", "label": {"t": "early return: PermissionDenied", "x": 94, "y": 112, "anchor": "start"}},
+      {"id": "rail1", "points": [[20, 213], [20, 233]], "arrow": "none", "label": null},
+      {"id": "rail2", "points": [[20, 247], [20, 267]], "arrow": "none", "label": null},
+      {"id": "rail3", "points": [[20, 281], [20, 301]], "arrow": "none", "label": null},
+      {"id": "rail4", "points": [[20, 315], [20, 335]], "arrow": "none", "label": null}
+    ],
+    "notes": [
+      {"id": "h_a", "x": 8, "y": 14, "t": "LOCAL · Drop", "size": 10, "weight": 600, "tracking": 1.2},
+      {"id": "n_last", "x": 94, "y": 135, "t": "the last line drops it too", "size": 10},
+      {"id": "n_sync", "x": 8, "y": 164, "t": "Drop is synchronous: no .await, no report", "size": 10},
+      {"id": "h_b", "x": 8, "y": 188, "t": "AWAITED · shutdown()", "size": 10, "weight": 600, "tracking": 1.2}
+    ],
+    "glyphs": [],
+    "movers": [
+      {"id": "m_exit", "state": "s2a", "shape": "dot", "means": "control leaving the scope", "segs": [{"pts": [[84, 92], [84, 118], [306, 118]], "t": [150, 800]}]},
+      {"id": "m_r2", "state": "b2", "shape": "dot", "means": "the sequence advancing", "segs": [{"pts": [[20, 213], [20, 233]], "t": [0, 300]}]},
+      {"id": "m_r3", "state": "b3", "shape": "dot", "means": "the sequence advancing", "segs": [{"pts": [[20, 247], [20, 267]], "t": [0, 300]}]},
+      {"id": "m_r4", "state": "b4", "shape": "dot", "means": "the sequence advancing", "segs": [{"pts": [[20, 281], [20, 301]], "t": [0, 300]}]},
+      {"id": "m_r5", "state": "b5", "shape": "dot", "means": "the sequence advancing", "segs": [{"pts": [[20, 315], [20, 335]], "t": [0, 300]}]}
+    ]
+  }
+}

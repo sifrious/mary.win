@@ -1,0 +1,88 @@
+{
+  "schema": "mary.win/pattern-figure/1",
+  "figure_id": "fig-strategy-01",
+  "display_id": "FIG. STRATEGY-01",
+  "pattern": "strategy",
+  "section": "figure slot of patterns/show.blade.php (after the body, before the talks)",
+  "learning_objective": "See that Runner<E: Executor> depends on one narrow trait, and that main and a test each pick a different implementation without Runner changing.",
+  "instructional_claim": "Runner knows only the Executor trait. main picks LocalExecutor, a test picks FakeExecutor, and the Runner code is the same for either choice.",
+  "visualization_type": "ParticipantDiagram with one swapped relationship (replaceable behavior)",
+  "evidence_class": "conceptual",
+  "evidence_note": "Conceptual illustration of the code described in the script. The script marks its excerpts as compiled on rustc 1.97.0; this session did not compile or run them.",
+  "caption": "One caller, one narrow trait, two implementations. main picks LocalExecutor and a test picks FakeExecutor; Runner is the same code for both.",
+  "description": "A diagram with four boxes. At the top, Runner<E: Executor>, marked as the same code for either choice. An arrow labelled execute(&ready) runs down to the trait Executor, which has one method: fn execute(&self, task: &ReadyTask), returning Result<Output, RunError>. Two boxes below implement the trait. LocalExecutor is there to run the real process, and main() picks it. FakeExecutor records the task ID and starts no process, and a test picks it. The figure shows three states: the shape with nothing chosen; main picking LocalExecutor, with FakeExecutor drawn dashed; a test picking FakeExecutor, with LocalExecutor drawn dashed.",
+  "participants": [
+    {"id": "runner", "label": "Runner<E: Executor>", "role": "caller; generic over the trait, so the implementation is picked at compile time", "source": "script 09.5 narration ('It's Runner of E, where E is an Executor'); 09.6"},
+    {"id": "executor", "label": "«trait» Executor", "role": "the narrow capability: one method, execute", "source": "script 09.4 frame (line 2 `fn execute(&self, task: &ReadyTask)`); return type from 09.4 narration ('returns a Result: Output when it works, and RunError when it doesn't')"},
+    {"id": "local", "label": "LocalExecutor", "role": "implementation that is there to run the real process", "source": "script 09.6"},
+    {"id": "fake", "label": "FakeExecutor", "role": "implementation that records the task ID and starts no process", "source": "script 09.4 narration; 09.5 test `the_fake_sees_the_task_and_runs_no_process`"}
+  ],
+  "relationships": [
+    {"id": "call", "from": "runner", "to": "executor", "label": "execute(&ready)", "kind": "calls", "source": "script 10.4 frame (`match self.executor.execute(&ready)`); 09.6 ('Runner only knows about one thing, the Executor trait')"},
+    {"id": "impl_local", "from": "local", "to": "executor", "label": "impl", "kind": "implements", "source": "script 09.6 frame ('implemented by LocalExecutor and FakeExecutor')"},
+    {"id": "impl_fake", "from": "fake", "to": "executor", "label": "impl", "kind": "implements", "source": "script 09.4 frame (`impl Executor for FakeExecutor`)"},
+    {"id": "main_picks", "from": "main()", "to": "local", "label": "main() picks it", "kind": "selects", "source": "script 09.6 ('main picks LocalExecutor'); 03.x ('main() builds LocalExecutor and passes it to Runner')"},
+    {"id": "test_picks", "from": "a test", "to": "fake", "label": "a test picks it", "kind": "selects", "source": "script 09.6 ('a test picks the fake'); 09.5"}
+  ],
+  "states": [
+    {"id": "s1", "title": "The shape", "ms": 1800, "stepwise": true,
+     "caption": ["Runner<E> knows one thing: the Executor trait.", "Two implementations sit behind it."],
+     "active": [], "muted": [], "hidden": []},
+    {"id": "s2", "title": "main picks LocalExecutor", "ms": 2800, "stepwise": true,
+     "caption": ["main() picks LocalExecutor.", "execute() is there to run the real process."],
+     "active": ["call", "local", "impl_local", "main_picks"], "muted": ["fake", "impl_fake", "test_picks"], "hidden": []},
+    {"id": "s3", "title": "A test picks FakeExecutor", "ms": 2800, "stepwise": true,
+     "caption": ["A test picks FakeExecutor. execute() records", "the task ID and starts no process."],
+     "active": ["call", "fake", "impl_fake", "test_picks"], "muted": ["local", "impl_local", "main_picks"], "hidden": []}
+  ],
+  "source_references": [
+    {"path": "vault/rust-courses/courses/rust-design-patterns/source/twelve-patterns-script.md", "locator": "chapter 09 Strategy, frames 09.4, 09.5, 09.6 (How it works), 09.7 (proves / doesn't)", "status": "read 2026-11-29; script is DRAFT-C, exported 2026-11-29 at revision 97"},
+    {"path": "vault/rust-courses/courses/rust-design-patterns/source/twelve-patterns-script.md", "locator": "chapter 10 Typed results, frame 10.4 (`match self.executor.execute(&ready)`)", "status": "read 2026-11-29"},
+    {"path": "vault/rust-courses/courses/rust-design-patterns/source/twelve-patterns-script.md", "locator": "chapter 03 Composition root (main() builds LocalExecutor and passes it to Runner; the test builds FakeExecutor)", "status": "read 2026-11-29 (grep excerpt, lines 145-163)"}
+  ],
+  "animation": {
+    "mechanism": "The selected implementation changes. A dot travels Runner to Executor to the selected implementation; the other implementation and its connector turn dashed.",
+    "fade_ms": 300,
+    "loop": "The swap is reversible, so the last state crossfades into the first. No restart marker is needed.",
+    "css_only": true,
+    "controls": "Pause button swaps to the stepwise view and sets animation-play-state: paused."
+  },
+  "static_equivalent": "Three panels, one per state, each with its caption (the stepwise view in the partial; public/img/patterns/strategy.svg and strategy-dark.svg as files).",
+  "output_variants": [
+    "resources/views/patterns/figures/strategy.blade.php (inline SVG, CSS motion, theme tokens)",
+    "public/img/patterns/strategy.svg (static, three panels, light tokens resolved)",
+    "public/img/patterns/strategy-dark.svg (static, three panels, dark tokens resolved)",
+    "public/img/patterns/strategy.webp (animated, light background #ebf9f9)",
+    "public/img/patterns/strategy.gif (animated, light background #ebf9f9)"
+  ],
+  "verification_notes": [
+    "Every box and arrow maps to a script frame; see participants[].source and relationships[].source.",
+    "The return type `Result<Output, RunError>` is taken from the 09.4 narration. The script export has no code listing for the trait, so the exact token order was not checked against a file.",
+    "`execute(&ready)` is the call text from the 10.4 frame description; the binding name `ready` comes from that frame.",
+    "The runner sketch source file was not available in the connected folders. Nothing here was compiled in this session.",
+    "The figure does not show what 09.7 says the check does not prove: that LocalExecutor behaves like the fake."
+  ],
+  "layout": {
+    "viewBox": [320, 352],
+    "caption_y": [331, 345],
+    "nodes": [
+      {"id": "runner", "kind": "struct", "x": 70, "y": 12, "w": 180, "h": 44, "lines": [{"t": "Runner<E: Executor>", "size": 11, "weight": 600}, {"t": "same code for either choice", "size": 10}]},
+      {"id": "executor", "kind": "trait", "x": 28, "y": 96, "w": 264, "h": 62, "lines": [{"t": "«trait» Executor", "size": 11, "weight": 600}, {"t": "fn execute(&self, task: &ReadyTask)", "size": 10}, {"t": "-> Result<Output, RunError>", "size": 10}]},
+      {"id": "local", "kind": "struct", "x": 8, "y": 200, "w": 146, "h": 58, "lines": [{"t": "LocalExecutor", "size": 11, "weight": 600}, {"t": "there to run", "size": 10}, {"t": "the real process", "size": 10}]},
+      {"id": "fake", "kind": "struct", "x": 166, "y": 200, "w": 146, "h": 58, "lines": [{"t": "FakeExecutor", "size": 11, "weight": 600}, {"t": "records the task ID,", "size": 10}, {"t": "starts no process", "size": 10}]}
+    ],
+    "edges": [
+      {"id": "call", "points": [[160, 56], [160, 96]], "arrow": "solid", "label": {"t": "execute(&ready)", "x": 168, "y": 80, "anchor": "start"}},
+      {"id": "impl_local", "points": [[81, 200], [81, 158]], "arrow": "hollow", "label": {"t": "impl", "x": 89, "y": 184, "anchor": "start"}},
+      {"id": "impl_fake", "points": [[239, 200], [239, 158]], "arrow": "hollow", "label": {"t": "impl", "x": 247, "y": 184, "anchor": "start"}},
+      {"id": "main_picks", "points": [[81, 294], [81, 258]], "arrow": "solid", "label": {"t": "main() picks it", "x": 81, "y": 308, "anchor": "middle"}},
+      {"id": "test_picks", "points": [[239, 294], [239, 258]], "arrow": "solid", "label": {"t": "a test picks it", "x": 239, "y": 308, "anchor": "middle"}}
+    ],
+    "notes": [],
+    "glyphs": [],
+    "movers": [
+      {"id": "m_local", "state": "s2", "shape": "dot", "means": "the call", "segs": [{"pts": [[160, 56], [160, 92]], "t": [400, 1000]}, {"pts": [[81, 162], [81, 196]], "t": [1300, 1900]}]},
+      {"id": "m_fake", "state": "s3", "shape": "dot", "means": "the call", "segs": [{"pts": [[160, 56], [160, 92]], "t": [400, 1000]}, {"pts": [[239, 162], [239, 196]], "t": [1300, 1900]}]}
+    ]
+  }
+}

@@ -896,6 +896,8 @@
 
                 <p class="np-note" style="margin: 22px 0 0;">Every one of these is a forced move at a boundary —
                     and the cycle resolves into something you can watch happen.</p>
+
+                <p class="np-note" style="margin: 12px 0 0;"><a href="{{ route('patterns.index') }}">The pattern index →</a></p>
             </section>
 
             {{-- ============ CITATIONS ============ --}}

@@ -6,6 +6,7 @@
         ['title' => 'the observer pattern', 'when' => 'wire:live ’25', 'url' => 'https://www.youtube.com/watch?v=Rc4Q1D0uWAg'],
         ['title' => 'cleverness is a loan', 'when' => 'laracon us ’26', 'url' => 'https://clever.mary.win'],
         ['title' => 'design patterns in nativephp', 'when' => 'summary + sources', 'url' => route('talks.nativephp-patterns')],
+        ['title' => 'the patterns, one page each', 'when' => 'pattern index', 'url' => route('patterns.index')],
     ];
 
     // $talksLoved arrives from the route: type=talk rows in the research library.
