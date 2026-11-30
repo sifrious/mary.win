@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }

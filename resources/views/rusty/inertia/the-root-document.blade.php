@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,7 +96,7 @@
 <p>The root view was a function of nine lines, and it was the only HTML the server would write. It put the title in, joined the head, and placed the body. After the first response it was not consulted again; every later page arrived as JSON and React did the rest.</p>
 <p>Sometimes a page needs something in the document that isn't a prop: a title, a meta tag, a script. Thankfully, the document is your own function. Take a look at Example 8-1.</p>
 <p><strong>Example 8-1. A root view with a title</strong></p>
-<pre tabindex="0"><code class="language-rust">pub fn root_view(view: &amp;inertia::View&lt;'_&gt;) -&gt; String &#123;
+<pre><code class="language-rust">pub fn root_view(view: &amp;inertia::View&lt;'_&gt;) -&gt; String &#123;
     let title = view.data.get(&quot;title&quot;).and_then(|title| title.as_str()).unwrap_or(&quot;Ledger&quot;);
 
     format!(
@@ -113,7 +113,7 @@ pub async fn about(inertia: Inertia) -&gt; inertia::Response &#123;
 <p>There are three new pieces here. A root view is any function from a <code>View</code> to a <code>String</code>, registered with <code>Config::root_view</code>. <code>view.body</code> is markup the crate has already built. <code>with_view_data</code> attaches data that only the root view sees; the page does not receive it.</p>
 <p>Example 8-2 is the response to a first visit.</p>
 <p><strong>Example 8-2. The first visit</strong></p>
-<pre tabindex="0"><code class="language-html">&lt;!DOCTYPE html&gt;
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;head&gt;
 &lt;title&gt;About Ledger&lt;/title&gt;
@@ -134,7 +134,7 @@ pub async fn about(inertia: Inertia) -&gt; inertia::Response &#123;
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Example 8-3 makes a request with no Inertia header. It fails if the title is missing from the document or present in the props.</p>
 <p><strong>Example 8-3. The document and the page inside it</strong></p>
-<pre tabindex="0"><code class="language-rust">let request = http::Request::get(&quot;/about&quot;).header(&quot;host&quot;, &quot;localhost&quot;).body(Body::empty()).unwrap();
+<pre><code class="language-rust">let request = http::Request::get(&quot;/about&quot;).header(&quot;host&quot;, &quot;localhost&quot;).body(Body::empty()).unwrap();
 let reply = send(&amp;app(), request).await;
 
 assert!(reply.body.contains(&quot;&lt;title&gt;About Ledger&lt;/title&gt;&quot;));
@@ -146,7 +146,7 @@ AssertablePage::from_body(&amp;reply.body).component(&quot;About&quot;).url(&quo
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">

@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,7 +96,7 @@
 <p>The test asserted the component name <code>Invoices/Show</code> and passed for a month. The file on disk was <code>Invoice/Show.tsx</code>. The handler agreed with the test, the test agreed with the handler, and neither had been introduced to the frontend.</p>
 <p>Sometimes you want to assert on what a handler sent without starting a browser. Thankfully, the crate ships a type for that. Take a look at Example 5-1.</p>
 <p><strong>Example 5-1. Component, values and absences</strong></p>
-<pre tabindex="0"><code class="language-rust">AssertablePage::from_body(&amp;reply.body)
+<pre><code class="language-rust">AssertablePage::from_body(&amp;reply.body)
     .component(&quot;Invoices/Show&quot;)
     .equals(&quot;invoiceId&quot;, 7)
     .equals(&quot;auth.user&quot;, &quot;Mary&quot;)
@@ -106,12 +106,12 @@
 <h2 class="wr-display ri-h2">Two checks that are easy to miss</h2>
 <p>You can also ask a scope to account for every key. Inside <code>scope</code>, the closure must assert on each key of the object or call <code>etc()</code> to allow the rest (see Example 5-2).</p>
 <p><strong>Example 5-2. A scope that tolerates nothing extra</strong></p>
-<pre tabindex="0"><code class="language-rust">page.scope(&quot;invoice&quot;, |invoice| invoice.equals(&quot;id&quot;, 7));
+<pre><code class="language-rust">page.scope(&quot;invoice&quot;, |invoice| invoice.equals(&quot;id&quot;, 7));
 </code></pre>
 <p>Run against a page whose <code>invoice</code> prop is <code>&#123;"id":7,"secret":"x"&#125;</code>, Example 5-2 panics and names <code>secret</code>. That is the check that notices a field you didn't mean to send.</p>
 <p>The second check is for the file. Give the page your pages directory with <code>pages_in</code>, and <code>component</code> also asserts that a page file exists for that name, with one of six extensions: <code>js</code>, <code>jsx</code>, <code>svelte</code>, <code>ts</code>, <code>tsx</code> or <code>vue</code> (see Example 5-3).</p>
 <p><strong>Example 5-3. The component must exist on disk</strong></p>
-<pre tabindex="0"><code class="language-rust">AssertablePage::from_body(&amp;reply.body)
+<pre><code class="language-rust">AssertablePage::from_body(&amp;reply.body)
     .pages_in(&quot;resources/js/Pages&quot;)
     .component(&quot;Invoices/Show&quot;);
 </code></pre>
@@ -126,7 +126,7 @@
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">

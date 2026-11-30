@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,7 +96,7 @@
 <p>The <code>report</code> prop trusted its upstream service. The service was down. The handler had returned by then, satisfied, with a callback still to run. The callback ran during rendering, failed, and the customer received three words: Internal Server Error.</p>
 <p>Sometimes the right response to a request is an error the user can read. Thankfully, an error page is an ordinary page returned with a status code. Take a look at Example 9-1.</p>
 <p><strong>Example 9-1. A 404 that is still an Inertia page</strong></p>
-<pre tabindex="0"><code class="language-rust">pub async fn missing(inertia: Inertia) -&gt; Response &#123;
+<pre><code class="language-rust">pub async fn missing(inertia: Inertia) -&gt; Response &#123;
     (StatusCode::NOT_FOUND, inertia.render(&quot;Error&quot;, props! &#123; status =&gt; 404 &#125;)).into_response()
 &#125;
 </code></pre>
@@ -104,7 +104,7 @@
 <h2 class="wr-display ri-h2">When a prop fails</h2>
 <p>A prop callback may return a <code>Result</code>. Example 9-2 has one that always fails.</p>
 <p><strong>Example 9-2. A prop that fails</strong></p>
-<pre tabindex="0"><code class="language-rust">async fn load_report() -&gt; Result&lt;u32, std::io::Error&gt; &#123;
+<pre><code class="language-rust">async fn load_report() -&gt; Result&lt;u32, std::io::Error&gt; &#123;
     Err(std::io::Error::other(&quot;The report service is down&quot;))
 &#125;
 
@@ -115,10 +115,10 @@ pub async fn report(inertia: Inertia) -&gt; inertia::Response &#123;
 <p><code>try_lazy</code> takes a callback that returns a <code>Result</code>. When it returns an error, the whole response fails: the layer logs the error and replies <code>500</code> with a plain-text body. No page is rendered, so no error component is shown.</p>
 <p>You can also rescue a prop. Add <code>.rescue()</code>, and its failure is reported in a <code>rescuedProps</code> field on the page while the rest of the page goes out as normal (see Example 9-3).</p>
 <p><strong>Example 9-3. A rescued, deferred prop</strong></p>
-<pre tabindex="0"><code class="language-rust">props! &#123; &quot;title&quot; =&gt; &quot;Q4&quot;, &quot;report&quot; =&gt; inertia::try_lazy(load_report).deferred().rescue() &#125;
+<pre><code class="language-rust">props! &#123; &quot;title&quot; =&gt; &quot;Q4&quot;, &quot;report&quot; =&gt; inertia::try_lazy(load_report).deferred().rescue() &#125;
 </code></pre>
 <p>A partial reload asking for <code>report</code> gets a <code>200</code> with this page:</p>
-<pre tabindex="0"><code class="language-json">&#123;&quot;component&quot;:&quot;Reports/Show&quot;,&quot;props&quot;:&#123;&quot;errors&quot;:&#123;&#125;&#125;,&quot;url&quot;:&quot;/report-rescued&quot;,&quot;version&quot;:&quot;1&quot;,
+<pre><code class="language-json">&#123;&quot;component&quot;:&quot;Reports/Show&quot;,&quot;props&quot;:&#123;&quot;errors&quot;:&#123;&#125;&#125;,&quot;url&quot;:&quot;/report-rescued&quot;,&quot;version&quot;:&quot;1&quot;,
  &quot;sharedProps&quot;:[&quot;errors&quot;,&quot;app_name&quot;,&quot;auth&quot;],&quot;rescuedProps&quot;:[&quot;report&quot;]&#125;
 </code></pre>
 <p>The second way is to replace the <code>500</code>. <code>InertiaLayer::handle_with</code> runs the layer's logic with a callback for a failed prop, and that callback may return a page render, such as your own error page. The crate's test suite exercises this; this chapter's listings do not. If you're unsure which to reach for, I'd rescue the props a page can live without and leave the rest to fail loudly.</p>
@@ -127,7 +127,7 @@ pub async fn report(inertia: Inertia) -&gt; inertia::Response &#123;
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Example 9-4 fails if a prop error starts producing a page, or stops producing a <code>500</code>.</p>
 <p><strong>Example 9-4. A failing prop</strong></p>
-<pre tabindex="0"><code class="language-rust">let reply = send(&amp;app(), visit(&quot;GET&quot;, &quot;/report&quot;).body(Body::empty()).unwrap()).await;
+<pre><code class="language-rust">let reply = send(&amp;app(), visit(&quot;GET&quot;, &quot;/report&quot;).body(Body::empty()).unwrap()).await;
 
 assert_eq!(reply.status, StatusCode::INTERNAL_SERVER_ERROR);
 assert_eq!(reply.body, &quot;Internal Server Error&quot;);
@@ -138,7 +138,7 @@ assert_eq!(reply.body, &quot;Internal Server Error&quot;);
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">

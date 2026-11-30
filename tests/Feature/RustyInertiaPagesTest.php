@@ -25,7 +25,7 @@ test('the rusty-inertia index lists every chapter', function () {
 });
 
 test('a rusty-inertia chapter renders and keeps the public-page promises', function (string $uri, string $title) {
-    $html = $this->get($uri)->assertOk()->assertSee('Check my', false)->getContent();
+    $html = $this->get($uri)->assertOk()->assertSee('<span class="wr-em">sources.</span>', false)->getContent();
 
     expect(substr_count($html, '<main'))->toBe(1)
         ->and(substr_count($html, '<h1'))->toBe(1)

@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,14 +96,14 @@
 <p>The browser tab had been open since Tuesday and held Tuesday's JavaScript. On Thursday it asked for the next page as if nothing had happened. The server compared two version strings, found its own <code>1</code> against the tab's <code>0</code>, and answered <code>409</code>.</p>
 <p>Sometimes you deploy new assets while people have the old ones loaded. Thankfully, the version check handles that before your handler runs. Take a look at Example 7-1.</p>
 <p><strong>Example 7-1. Setting the version</strong></p>
-<pre tabindex="0"><code class="language-rust">Config::new().version(&quot;1&quot;)
+<pre><code class="language-rust">Config::new().version(&quot;1&quot;)
 </code></pre>
 <p>There is one piece here. Every Inertia <code>GET</code> visit carries the client's version in a header. When it differs from the server's, the crate replies <code>409 Conflict</code> with an <code>X-Inertia-Location</code> header holding the full URL, and the client makes a full page load to pick up the new assets. Only <code>GET</code> visits are checked.</p>
 <p>You can also compute the version on every request with <code>Config::version_with</code>, for example from a hash of the build manifest.</p>
 <h2 class="wr-display ri-h2">What happens to your redirects</h2>
 <p>Example 7-2 is four handlers that each return something ordinary.</p>
 <p><strong>Example 7-2. Four ordinary responses</strong></p>
-<pre tabindex="0"><code class="language-rust">pub async fn archive() -&gt; Response &#123;
+<pre><code class="language-rust">pub async fn archive() -&gt; Response &#123;
     inertia::redirect(&quot;/invoices&quot;).into_response()
 &#125;
 
@@ -159,7 +159,7 @@ pub async fn touch() -&gt; StatusCode &#123;
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Example 7-3 sends a visit with an old version and fails unless the reply is a <code>409</code> with the full URL.</p>
 <p><strong>Example 7-3. An outdated client</strong></p>
-<pre tabindex="0"><code class="language-rust">let request = http::Request::builder()
+<pre><code class="language-rust">let request = http::Request::builder()
     .uri(&quot;/invoices&quot;)
     .header(&quot;host&quot;, &quot;localhost&quot;)
     .header(&quot;x-inertia&quot;, &quot;true&quot;)
@@ -177,7 +177,7 @@ assert_eq!(reply.header(&quot;x-inertia-location&quot;), Some(&quot;http://local
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">

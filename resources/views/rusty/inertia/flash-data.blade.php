@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,7 +96,7 @@
 <p>The handler flashed <code>notice</code> and redirected, and considered the customer informed. There was no session layer on the router. The crate wrote one warning line to the log and threw the notice away.</p>
 <p>Sometimes a handler finishes its work and has something to say on the page it redirects to. Thankfully, the per-request handle can hold that for you. Take a look at Example 3-1.</p>
 <p><strong>Example 3-1. A typed notice</strong></p>
-<pre tabindex="0"><code class="language-rust">#[derive(Serialize, TS)]
+<pre><code class="language-rust">#[derive(Serialize, TS)]
 #[serde(rename_all = &quot;lowercase&quot;)]
 pub enum FlashLevel &#123;
     Success,
@@ -117,7 +117,7 @@ pub async fn send(inertia: Inertia) -&gt; Response &#123;
 <p>There are two new pieces here. <code>inertia.flash</code> takes a key and any <code>Serialize</code> value and queues it. <code>inertia::redirect</code> sends the browser on. The queued data is written to the session when the request ends, and the next page render takes it out again.¹</p>
 <p>The generated types are in Example 3-2.</p>
 <p><strong>Example 3-2. The generated types</strong></p>
-<pre tabindex="0"><code class="language-ts">type FlashLevel = &quot;success&quot; | &quot;error&quot;;
+<pre><code class="language-ts">type FlashLevel = &quot;success&quot; | &quot;error&quot;;
 type Flash = &#123; level: FlashLevel, body: string, &#125;;
 </code></pre>
 <p>On the page object, flash data sits in its own <code>flash</code> field, beside <code>props</code> and not inside it. The crate's documentation gives the reason: flash data isn't kept in the browser history. In React, Inertia's v3 documentation reads it with <code>usePage().flash</code>.</p>
@@ -128,7 +128,7 @@ type Flash = &#123; level: FlashLevel, body: string, &#125;;
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Example 3-3 visits three times with one session cookie. It fails if the notice doesn't arrive, and it fails if the notice arrives twice.</p>
 <p><strong>Example 3-3. One page, then gone</strong></p>
-<pre tabindex="0"><code class="language-rust">let reply = send(&amp;app, visit(&quot;POST&quot;, &quot;/invoices/7/send&quot;).body(Body::empty()).unwrap()).await;
+<pre><code class="language-rust">let reply = send(&amp;app, visit(&quot;POST&quot;, &quot;/invoices/7/send&quot;).body(Body::empty()).unwrap()).await;
 let cookie = reply.cookie.expect(&quot;a session cookie&quot;);
 
 let reply = send(&amp;app, visit(&quot;GET&quot;, &quot;/invoices/7&quot;).header(header::COOKIE, &amp;cookie).body(Body::empty()).unwrap()).await;
@@ -146,7 +146,7 @@ AssertablePage::from_body(&amp;reply.body).missing_flash(&quot;notice&quot;);
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">

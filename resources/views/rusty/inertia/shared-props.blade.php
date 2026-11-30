@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,7 +96,7 @@
 <p>The <code>props!</code> macro wrote down <code>app_name</code> exactly as it was spelled, the way a court reporter would. It had no opinion about JavaScript. The layout asked the page for <code>appName</code>, got <code>undefined</code>, and rendered a title bar with nothing in it.</p>
 <p>Sometimes it can become a hassle to pass the same value from every handler. Thankfully, there are two hooks, one for the application and one for the request. Take a look at Example 2-1.</p>
 <p><strong>Example 2-1. Sharing for the application and for the request</strong></p>
-<pre tabindex="0"><code class="language-rust">pub fn config() -&gt; Config &#123;
+<pre><code class="language-rust">pub fn config() -&gt; Config &#123;
     Config::new()
         .version(&quot;1&quot;)
         .share(|_request| props! &#123; app_name =&gt; &quot;Ledger&quot; &#125;)
@@ -110,7 +110,7 @@ pub async fn share_user(inertia: Inertia, request: Request, next: Next) -&gt; Re
 <p>Let's walk through the two. <code>Config::share</code> takes a callback and runs it on every render, so it suits values that don't depend on who is asking. <code>Inertia::share</code> is called on the per-request handle, here from an Axum middleware, so it suits the current user.¹</p>
 <p>Example 2-2 is the page those two produce, together with the struct from Chapter 1.</p>
 <p><strong>Example 2-2. The page object</strong></p>
-<pre tabindex="0"><code class="language-json">&#123;&quot;component&quot;:&quot;Invoices/Show&quot;,
+<pre><code class="language-json">&#123;&quot;component&quot;:&quot;Invoices/Show&quot;,
  &quot;props&quot;:&#123;&quot;errors&quot;:&#123;&#125;,&quot;app_name&quot;:&quot;Ledger&quot;,&quot;auth&quot;:&#123;&quot;user&quot;:&quot;Mary&quot;&#125;,
           &quot;invoiceId&quot;:7,&quot;totalCents&quot;:1200,&quot;paidAt&quot;:null&#125;,
  &quot;url&quot;:&quot;/invoices/7&quot;,&quot;version&quot;:&quot;1&quot;,
@@ -123,7 +123,7 @@ pub async fn share_user(inertia: Inertia, request: Request, next: Next) -&gt; Re
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Example 2-3 fails if either hook stops running.</p>
 <p><strong>Example 2-3. Asserting shared props</strong></p>
-<pre tabindex="0"><code class="language-rust">page.equals(&quot;app_name&quot;, &quot;Ledger&quot;).equals(&quot;auth.user&quot;, &quot;Mary&quot;);
+<pre><code class="language-rust">page.equals(&quot;app_name&quot;, &quot;Ledger&quot;).equals(&quot;auth.user&quot;, &quot;Mary&quot;);
 </code></pre>
 <h2 class="wr-display ri-h2">TL;DR</h2>
 <p><code>Config::share</code> runs a callback on every render and is the place for application-wide props. <code>Inertia::share</code> adds a prop for one request and is usually called from a middleware. Keys written in <code>props!</code> are used as written. The page's <code>sharedProps</code> field lists the shared top-level keys unless you turn it off.</p>
@@ -132,7 +132,7 @@ pub async fn share_user(inertia: Inertia, request: Request, next: Next) -&gt; Re
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">

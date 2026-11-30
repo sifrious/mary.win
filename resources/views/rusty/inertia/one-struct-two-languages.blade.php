@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,7 +96,7 @@
 <p>The struct <code>InvoiceShow</code> declared <code>invoice_id</code> a <code>u64</code> and regarded that as the end of the conversation. The generator took it at its word and wrote <code>invoiceId: bigint</code>. <code>serde</code> wrote <code>7</code>. The component compared the route's id with the prop using <code>===</code>, and found on the first page load that invoice 7 was not invoice <code>7n</code>.</p>
 <p>Sometimes you write a prop's shape twice, once in Rust and once in TypeScript, and the two drift. Thankfully, <code>render</code> doesn't need a <code>props!</code> block: it takes any value that serializes to a JSON object. Take a look at Example 1-1.</p>
 <p><strong>Example 1-1. A struct as the page's props</strong></p>
-<pre tabindex="0"><code class="language-rust">#[derive(Serialize, TS)]
+<pre><code class="language-rust">#[derive(Serialize, TS)]
 #[serde(rename_all = &quot;camelCase&quot;)]
 pub struct InvoiceShow &#123;
     #[ts(type = &quot;number&quot;)]
@@ -118,10 +118,10 @@ pub async fn show(inertia: Inertia) -&gt; inertia::Response &#123;
 <p>There are three new pieces here. <code>#[derive(TS)]</code> asks <code>ts-rs</code> for a TypeScript declaration of the struct. <code>rename_all = "camelCase"</code> is a <code>serde</code> attribute, and both <code>serde</code> and <code>ts-rs</code> follow it. <code>#[ts(type = "number")]</code> overrides what <code>ts-rs</code> would write for that one field.¹</p>
 <p>Example 1-2 is the declaration <code>ts-rs</code> produces, and Example 1-3 is the page <code>serde</code> sends.</p>
 <p><strong>Example 1-2. The generated type</strong></p>
-<pre tabindex="0"><code class="language-ts">type InvoiceShow = &#123; invoiceId: number, totalCents: number, paidAt: string | null, note?: string | null, &#125;;
+<pre><code class="language-ts">type InvoiceShow = &#123; invoiceId: number, totalCents: number, paidAt: string | null, note?: string | null, &#125;;
 </code></pre>
 <p><strong>Example 1-3. The props on the wire</strong></p>
-<pre tabindex="0"><code class="language-json">&#123;&quot;invoiceId&quot;:7,&quot;totalCents&quot;:1200,&quot;paidAt&quot;:null&#125;
+<pre><code class="language-json">&#123;&quot;invoiceId&quot;:7,&quot;totalCents&quot;:1200,&quot;paidAt&quot;:null&#125;
 </code></pre>
 <p>As you can see, <code>note</code> is absent from the JSON and optional in the type. That agreement depends on <code>#[serde(default)]</code> sitting beside <code>skip_serializing_if</code>. Without <code>default</code>, <code>serde</code> still omits the field, and <code>ts-rs</code> writes <code>note: string | null</code>, which says the key is always there.</p>
 <p>You can also change the integer mapping for the whole crate. <code>ts-rs</code> reads <code>TS_RS_LARGE_INT</code> when you build its configuration with <code>Config::from_env()</code>, and <code>Config::default().with_large_int("number")</code> does the same in code.</p>
@@ -131,7 +131,7 @@ pub async fn show(inertia: Inertia) -&gt; inertia::Response &#123;
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Example 1-4 fails if the JSON gains or loses a key the type doesn't describe.</p>
 <p><strong>Example 1-4. Asserting the wire shape</strong></p>
-<pre tabindex="0"><code class="language-rust">AssertablePage::from_body(&amp;reply.body)
+<pre><code class="language-rust">AssertablePage::from_body(&amp;reply.body)
     .component(&quot;Invoices/Show&quot;)
     .equals(&quot;invoiceId&quot;, 7)
     .equals(&quot;paidAt&quot;, ())
@@ -144,7 +144,7 @@ pub async fn show(inertia: Inertia) -&gt; inertia::Response &#123;
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">

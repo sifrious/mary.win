@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,7 +96,7 @@
 <p>The handler believed every prop was wanted. It loaded the audit trail on each visit and handed it over with the invoices. The component put the audit trail behind a tab. Most visits ended without the tab being opened.</p>
 <p>Sometimes a prop is slow to compute and seldom looked at. Thankfully, a prop can be a callback that runs only when the response includes it. Take a look at Example 6-1.</p>
 <p><strong>Example 6-1. Four props, four schedules</strong></p>
-<pre tabindex="0"><code class="language-rust">pub async fn index(inertia: Inertia) -&gt; inertia::Response &#123;
+<pre><code class="language-rust">pub async fn index(inertia: Inertia) -&gt; inertia::Response &#123;
     inertia.render(
         &quot;Invoices/Index&quot;,
         props! &#123;
@@ -111,7 +111,7 @@
 <p>Let's walk through the four. <code>invoices</code> is a plain value and is sent on every full visit. <code>optional</code> wraps a callback that is sent only when a partial reload asks for it. <code>defer</code> leaves the prop out of the first render and tells the client to fetch it right after. <code>once</code> is resolved once, and the client remembers it on later visits.</p>
 <p>Example 6-2 is the first visit.</p>
 <p><strong>Example 6-2. The first visit</strong></p>
-<pre tabindex="0"><code class="language-json">&#123;&quot;component&quot;:&quot;Invoices/Index&quot;,
+<pre><code class="language-json">&#123;&quot;component&quot;:&quot;Invoices/Index&quot;,
  &quot;props&quot;:&#123;&quot;errors&quot;:&#123;&#125;,&quot;app_name&quot;:&quot;Ledger&quot;,&quot;auth&quot;:&#123;&quot;user&quot;:&quot;Mary&quot;&#125;,
           &quot;invoices&quot;:[&quot;INV-7&quot;,&quot;INV-8&quot;],&quot;plans&quot;:[&quot;basic&quot;,&quot;pro&quot;]&#125;,
  &quot;url&quot;:&quot;/invoices&quot;,&quot;version&quot;:&quot;1&quot;,
@@ -123,7 +123,7 @@
 <h2 class="wr-display ri-h2">Partial reloads</h2>
 <p>A partial reload is an ordinary Inertia visit with two more headers: one naming the component and one naming the props it wants (see Example 6-3).</p>
 <p><strong>Example 6-3. Asking for one prop</strong></p>
-<pre tabindex="0"><code class="language-rust">let request = visit(&quot;GET&quot;, &quot;/invoices&quot;)
+<pre><code class="language-rust">let request = visit(&quot;GET&quot;, &quot;/invoices&quot;)
     .header(&quot;x-inertia-partial-component&quot;, &quot;Invoices/Index&quot;)
     .header(&quot;x-inertia-partial-data&quot;, &quot;audit&quot;)
     .body(Body::empty())
@@ -137,7 +137,7 @@
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Example 6-4 fails if an optional or deferred prop leaks into a first visit.</p>
 <p><strong>Example 6-4. What a first visit must not carry</strong></p>
-<pre tabindex="0"><code class="language-rust">AssertablePage::from_body(&amp;reply.body)
+<pre><code class="language-rust">AssertablePage::from_body(&amp;reply.body)
     .has_count(&quot;invoices&quot;, 2)
     .missing(&quot;audit&quot;)
     .missing(&quot;totals&quot;)
@@ -150,7 +150,7 @@
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">

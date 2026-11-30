@@ -900,7 +900,7 @@
 
             {{-- ============ CITATIONS ============ --}}
             <section class="wr-wrap wr-section">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
 
                 <p class="np-note">Every row below is a claim from the talk.
                     <span class="np-tag np-tag--doc">Documented</span> rows quote the NativePHP v4 docs verbatim — the
@@ -1204,7 +1204,7 @@
 
             {{-- ============ SOURCES ============ --}}
             <section class="wr-wrap" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">bibliography.</span></h2>
                 <div class="wr-plate" style="margin-bottom: 26px;">
                     <div class="wr-plate__head">
                         <span class="wr-label">EXTERNAL LINKS — S1–S10</span>

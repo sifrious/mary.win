@@ -43,8 +43,8 @@
         .ri-prose strong { font-weight: 600; color: var(--ink); }
         .ri-prose .ri-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.1; margin: 44px 0 18px; }
         .ri-prose code, .ri-claims code, .ri-note code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
-        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; tab-size: 4; }
-        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+        .ri-prose pre { background: var(--plate); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; tab-size: 4; }
+        .ri-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: anywhere; white-space: pre-wrap; }
         .ri-scroll { overflow-x: auto; margin: 0 0 22px; }
         .ri-prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
         .ri-prose th, .ri-prose td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); }
@@ -96,7 +96,7 @@
 <p>The struct carried <code>current_page</code> and <code>last_page</code> and serialized neither. They were for the server's use. The client still learned that page 2 came next, from a field the struct never mentioned.</p>
 <p>Sometimes you have one page of items and need the client to know where it sits among the others. Thankfully, the page can say so itself. Take a look at Example 10-1.</p>
 <p><strong>Example 10-1. A page of invoices</strong></p>
-<pre tabindex="0"><code class="language-rust">#[derive(Serialize)]
+<pre><code class="language-rust">#[derive(Serialize)]
 pub struct InvoicePage &#123;
     pub data: Vec&lt;&amp;'static str&gt;,
     #[serde(skip)]
@@ -120,7 +120,7 @@ pub async fn feed(inertia: Inertia) -&gt; inertia::Response &#123;
 <p>There are three new pieces here. <code>ProvidesScrollMetadata</code> is a trait with one method, which returns the paging state. <code>ScrollMetadata::pages</code> builds that state from a query parameter's name, the current page and the last page. <code>inertia::scroll</code> turns the page into a prop.</p>
 <p>Example 10-2 is the part of the page object that concerns the list.</p>
 <p><strong>Example 10-2. The scroll prop on the wire</strong></p>
-<pre tabindex="0"><code class="language-json">&#123;&quot;props&quot;:&#123;&quot;invoices&quot;:&#123;&quot;data&quot;:[&quot;INV-7&quot;,&quot;INV-8&quot;]&#125;&#125;,
+<pre><code class="language-json">&#123;&quot;props&quot;:&#123;&quot;invoices&quot;:&#123;&quot;data&quot;:[&quot;INV-7&quot;,&quot;INV-8&quot;]&#125;&#125;,
  &quot;mergeProps&quot;:[&quot;invoices.data&quot;],
  &quot;scrollProps&quot;:&#123;&quot;invoices&quot;:&#123;&quot;pageName&quot;:&quot;page&quot;,&quot;previousPage&quot;:null,&quot;nextPage&quot;:2,&quot;currentPage&quot;:1,&quot;reset&quot;:false&#125;&#125;&#125;
 </code></pre>
@@ -132,7 +132,7 @@ pub async fn feed(inertia: Inertia) -&gt; inertia::Response &#123;
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Example 10-3 fails if the items stop arriving under <code>data</code>.</p>
 <p><strong>Example 10-3. Items under data</strong></p>
-<pre tabindex="0"><code class="language-rust">AssertablePage::from_body(&amp;reply.body).has_count(&quot;invoices.data&quot;, 2);
+<pre><code class="language-rust">AssertablePage::from_body(&amp;reply.body).has_count(&quot;invoices.data&quot;, 2);
 </code></pre>
 <h2 class="wr-display ri-h2">TL;DR</h2>
 <p>A scroll prop is a page of items plus metadata. Implement <code>ProvidesScrollMetadata</code> on the page, build the metadata with <code>ScrollMetadata::pages</code> or <code>ScrollMetadata::cursors</code>, and pass the page to <code>inertia::scroll</code>. The crate puts the items' path in <code>mergeProps</code> and the paging state in <code>scrollProps</code>.</p>
@@ -140,7 +140,7 @@ pub async fn feed(inertia: Inertia) -&gt; inertia::Response &#123;
             </section>
 
             <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Check my <span class="wr-em">work.</span></h2>
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">sources.</span></h2>
                 <p class="ri-note">Each line is a claim this chapter makes and where to look. Checked on 2026-11-29 against inertia-laravel-rust at commit 3ccc126.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">
