@@ -42,6 +42,19 @@ Route::get('/sitemap.xml', SitemapController::class)
 // TALKS — GIVEN: a static page per talk, summary + verified citations.
 Route::view('/talks/nativephp-patterns', 'talks.nativephp-patterns')->name('talks.nativephp-patterns');
 
+// RUSTY: draft chapters. Unlisted: noindex, and nothing on the site links here.
+Route::view('/rusty/inertia', 'rusty.inertia.index')->name('rusty.inertia');
+Route::view('/rusty/inertia/one-struct-two-languages', 'rusty.inertia.one-struct-two-languages')->name('rusty.inertia.one-struct-two-languages');
+Route::view('/rusty/inertia/shared-props', 'rusty.inertia.shared-props')->name('rusty.inertia.shared-props');
+Route::view('/rusty/inertia/flash-data', 'rusty.inertia.flash-data')->name('rusty.inertia.flash-data');
+Route::view('/rusty/inertia/validation-errors', 'rusty.inertia.validation-errors')->name('rusty.inertia.validation-errors');
+Route::view('/rusty/inertia/testing-pages', 'rusty.inertia.testing-pages')->name('rusty.inertia.testing-pages');
+Route::view('/rusty/inertia/when-a-prop-is-sent', 'rusty.inertia.when-a-prop-is-sent')->name('rusty.inertia.when-a-prop-is-sent');
+Route::view('/rusty/inertia/redirects-and-versions', 'rusty.inertia.redirects-and-versions')->name('rusty.inertia.redirects-and-versions');
+Route::view('/rusty/inertia/the-root-document', 'rusty.inertia.the-root-document')->name('rusty.inertia.the-root-document');
+Route::view('/rusty/inertia/error-pages', 'rusty.inertia.error-pages')->name('rusty.inertia.error-pages');
+Route::view('/rusty/inertia/infinite-scroll', 'rusty.inertia.infinite-scroll')->name('rusty.inertia.infinite-scroll');
+
 // TALKS — LOVED: the whole list, not just the three the home page deals out.
 Route::get('/talks/loved', function () {
     $talksLoved = ResearchSource::query()
