@@ -11,6 +11,7 @@ test('the rusty-inertia index lists every chapter', function () {
     $response = $this->get('/rusty/inertia')->assertOk();
 
     collect([
+        'Introduction',
         'One Struct, Two Languages',
         'Shared Props',
         'Flash Data',
@@ -34,6 +35,7 @@ test('a rusty-inertia chapter renders and keeps the public-page promises', funct
         ->and($html)->not->toContain('blocked on the release')
         ->and($html)->not->toContain('⚑');
 })->with([
+    'introduction' => ['/rusty/inertia/introduction', 'Introduction'],
     'one-struct-two-languages' => ['/rusty/inertia/one-struct-two-languages', 'One Struct, Two Languages'],
     'shared-props' => ['/rusty/inertia/shared-props', 'Shared Props'],
     'flash-data' => ['/rusty/inertia/flash-data', 'Flash Data'],
@@ -47,7 +49,7 @@ test('a rusty-inertia chapter renders and keeps the public-page promises', funct
 ]);
 
 test('the rusty-inertia pages are unlisted', function () {
-    foreach (['/rusty/inertia', '/rusty/inertia/one-struct-two-languages', '/rusty/inertia/shared-props', '/rusty/inertia/flash-data', '/rusty/inertia/validation-errors', '/rusty/inertia/testing-pages', '/rusty/inertia/when-a-prop-is-sent', '/rusty/inertia/redirects-and-versions', '/rusty/inertia/the-root-document', '/rusty/inertia/error-pages', '/rusty/inertia/infinite-scroll'] as $uri) {
+    foreach (['/rusty/inertia', '/rusty/inertia/introduction', '/rusty/inertia/one-struct-two-languages', '/rusty/inertia/shared-props', '/rusty/inertia/flash-data', '/rusty/inertia/validation-errors', '/rusty/inertia/testing-pages', '/rusty/inertia/when-a-prop-is-sent', '/rusty/inertia/redirects-and-versions', '/rusty/inertia/the-root-document', '/rusty/inertia/error-pages', '/rusty/inertia/infinite-scroll'] as $uri) {
         expect($this->get($uri)->assertOk()->getContent())->toContain('<meta name="robots" content="noindex, nofollow" />');
     }
 

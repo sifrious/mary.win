@@ -44,6 +44,7 @@ Route::view('/talks/nativephp-patterns', 'talks.nativephp-patterns')->name('talk
 
 // RUSTY: draft chapters. Unlisted: noindex, and nothing on the site links here.
 Route::view('/rusty/inertia', 'rusty.inertia.index')->name('rusty.inertia');
+Route::view('/rusty/inertia/introduction', 'rusty.inertia.introduction')->name('rusty.inertia.introduction');
 Route::view('/rusty/inertia/one-struct-two-languages', 'rusty.inertia.one-struct-two-languages')->name('rusty.inertia.one-struct-two-languages');
 Route::view('/rusty/inertia/shared-props', 'rusty.inertia.shared-props')->name('rusty.inertia.shared-props');
 Route::view('/rusty/inertia/flash-data', 'rusty.inertia.flash-data')->name('rusty.inertia.flash-data');
