@@ -48,8 +48,20 @@ test('a rusty-inertia chapter renders and keeps the public-page promises', funct
     'infinite-scroll' => ['/rusty/inertia/infinite-scroll', 'Infinite Scroll'],
 ]);
 
+test('the rusty-inertia glossary has an entry for every term a chapter defines', function () {
+    $glossary = $this->get('/rusty/inertia/glossary')->assertOk()->assertSee('data-back', false)->getContent();
+
+    foreach (['inertia', 'page-component', 'props', 'page-object', 'adapter', 'crate', 'struct', 'handler'] as $id) {
+        expect($glossary)->toContain('<section class="ri-term" id="'.$id.'">');
+    }
+
+    $this->get('/rusty/inertia/introduction')->assertOk()
+        ->assertSee('id="def-inertia"', false)
+        ->assertSee('/rusty/inertia/glossary#inertia', false);
+});
+
 test('the rusty-inertia pages are unlisted', function () {
-    foreach (['/rusty/inertia', '/rusty/inertia/introduction', '/rusty/inertia/one-struct-two-languages', '/rusty/inertia/shared-props', '/rusty/inertia/flash-data', '/rusty/inertia/validation-errors', '/rusty/inertia/testing-pages', '/rusty/inertia/when-a-prop-is-sent', '/rusty/inertia/redirects-and-versions', '/rusty/inertia/the-root-document', '/rusty/inertia/error-pages', '/rusty/inertia/infinite-scroll'] as $uri) {
+    foreach (['/rusty/inertia', '/rusty/inertia/introduction', '/rusty/inertia/one-struct-two-languages', '/rusty/inertia/shared-props', '/rusty/inertia/flash-data', '/rusty/inertia/validation-errors', '/rusty/inertia/testing-pages', '/rusty/inertia/when-a-prop-is-sent', '/rusty/inertia/redirects-and-versions', '/rusty/inertia/the-root-document', '/rusty/inertia/error-pages', '/rusty/inertia/infinite-scroll', '/rusty/inertia/glossary'] as $uri) {
         expect($this->get($uri)->assertOk()->getContent())->toContain('<meta name="robots" content="noindex, nofollow" />');
     }
 
