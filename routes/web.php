@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Games\BrowserGameController;
+use App\Http\Controllers\GlossaryController;
 use App\Http\Controllers\RepositoryController;
 use App\Http\Controllers\RepositoryFilesController;
 use App\Http\Controllers\SitemapController;
@@ -55,7 +56,11 @@ Route::view('/rusty/inertia/redirects-and-versions', 'rusty.inertia.redirects-an
 Route::view('/rusty/inertia/the-root-document', 'rusty.inertia.the-root-document')->name('rusty.inertia.the-root-document');
 Route::view('/rusty/inertia/error-pages', 'rusty.inertia.error-pages')->name('rusty.inertia.error-pages');
 Route::view('/rusty/inertia/infinite-scroll', 'rusty.inertia.infinite-scroll')->name('rusty.inertia.infinite-scroll');
-Route::view('/rusty/inertia/glossary', 'rusty.inertia.glossary')->name('rusty.inertia.glossary');
+Route::redirect('/rusty/inertia/glossary', '/glossary?tag=inertia')->name('rusty.inertia.glossary');
+
+// REFERENCE: the central glossary and the bibliography its definitions cite. Unlisted for now.
+Route::get('/glossary', [GlossaryController::class, 'index'])->name('glossary');
+Route::get('/bibliography', [GlossaryController::class, 'bibliography'])->name('bibliography');
 
 // TALKS — LOVED: the whole list, not just the three the home page deals out.
 Route::get('/talks/loved', function () {

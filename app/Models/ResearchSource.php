@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Adopted from the clever/landing research library. Same table shape; only the
@@ -75,6 +76,16 @@ class ResearchSource extends Model
         return $this->belongsToMany(Person::class)
             ->withPivot('role', 'position')
             ->withTimestamps();
+    }
+
+    /**
+     * Where this source is cited: the glossary's definition statements today.
+     *
+     * @return HasMany<Citation, $this>
+     */
+    public function citations(): HasMany
+    {
+        return $this->hasMany(Citation::class);
     }
 
     /**

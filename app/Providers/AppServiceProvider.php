@@ -5,6 +5,9 @@ namespace App\Providers;
 use App\Analysis\HttpCodeAnalyzer;
 use App\Analysis\NullCodeAnalyzer;
 use App\Contracts\CodeAnalyzer;
+use App\Models\Concept;
+use App\Models\DefinitionStatement;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Client\Factory as Http;
 use Illuminate\Support\ServiceProvider;
 
@@ -39,6 +42,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Stored morph types stay stable if a model class is ever moved.
+        Relation::morphMap([
+            'concept' => Concept::class,
+            'definition_statement' => DefinitionStatement::class,
+        ]);
     }
 }

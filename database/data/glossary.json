@@ -1,0 +1,8094 @@
+{
+ "schema": "central-glossary/1",
+ "built_by": "rustvibes/site-pages/bin/build_glossary_data.py",
+ "sources": [
+  {
+   "key": "g-9192128d1e1d",
+   "title": "axum 0.8.9 docs",
+   "url": "https://docs.rs/axum/0.8.9/axum/",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-83d2c9f4e6fb",
+   "title": "axum 0.8.9 docs: extract",
+   "url": "https://docs.rs/axum/0.8.9/axum/extract/index.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-06f084150d98",
+   "title": "axum 0.8.9 docs: handler",
+   "url": "https://docs.rs/axum/0.8.9/axum/handler/index.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-90303c2b833e",
+   "title": "axum 0.8.9 docs: Router",
+   "url": "https://docs.rs/axum/0.8.9/axum/struct.Router.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-b37a60b21235",
+   "title": "axum 0.8.9 docs: State",
+   "url": "https://docs.rs/axum/0.8.9/axum/extract/struct.State.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-74847b67375c",
+   "title": "https://doc.rust-lang.org/error_codes/E0382.html",
+   "url": "https://doc.rust-lang.org/error_codes/E0382.html",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-c99c721c9060",
+   "title": "https://doc.rust-lang.org/error_codes/E0502.html",
+   "url": "https://doc.rust-lang.org/error_codes/E0502.html",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-e4aa6337762e",
+   "title": "https://doc.rust-lang.org/error_codes/E0515.html",
+   "url": "https://doc.rust-lang.org/error_codes/E0515.html",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-5bd51617f77c",
+   "title": "https://doc.rust-lang.org/rust-by-example/generics/new_types.html",
+   "url": "https://doc.rust-lang.org/rust-by-example/generics/new_types.html",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-4372cb92634e",
+   "title": "https://doc.rust-lang.org/std/iter/index.html",
+   "url": "https://doc.rust-lang.org/std/iter/index.html",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-439ab7449441",
+   "title": "https://laravel.com/docs/13.x/validation",
+   "url": "https://laravel.com/docs/13.x/validation",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-11c416d1c3f5",
+   "title": "https://www.php.net/manual/en/language.oop5.references.php",
+   "url": "https://www.php.net/manual/en/language.oop5.references.php",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-458a91248a86",
+   "title": "https://www.php.net/manual/en/language.oop5.traits.php",
+   "url": "https://www.php.net/manual/en/language.oop5.traits.php",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-61b7afd86b37",
+   "title": "Inertia.js v3 documentation, How It Works",
+   "url": "https://inertiajs.com/docs/v3/core-concepts/how-it-works",
+   "type": "doc",
+   "origins": [
+    "omega-inertia/glossary.json"
+   ]
+  },
+  {
+   "key": "g-9ecb74d77212",
+   "title": "Inertia.js v3 documentation, The Protocol",
+   "url": "https://inertiajs.com/docs/v3/core-concepts/the-protocol",
+   "type": "doc",
+   "origins": [
+    "omega-inertia/glossary.json"
+   ]
+  },
+  {
+   "key": "g-72ab75ad6416",
+   "title": "inertiajs/inertia-laravel-rust @3ccc126a24c8fb5bddb140876a1825292c0d216c",
+   "url": null,
+   "type": "doc",
+   "origins": [
+    "omega-inertia/glossary.json"
+   ]
+  },
+  {
+   "key": "g-a891601dac59",
+   "title": "Laravel 13.x: Artisan Console",
+   "url": "https://laravel.com/docs/13.x/artisan",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-780f1adaaf2c",
+   "title": "Laravel 13.x: Collections",
+   "url": "https://laravel.com/docs/13.x/collections",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-61b3c3798307",
+   "title": "Laravel 13.x: Database",
+   "url": "https://laravel.com/docs/13.x/database",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-25aca346b7f5",
+   "title": "Laravel 13.x: Eloquent",
+   "url": "https://laravel.com/docs/13.x/eloquent",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-40bbb233a781",
+   "title": "Laravel 13.x: Queues",
+   "url": "https://laravel.com/docs/13.x/queues",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json",
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-d261ab467bda",
+   "title": "Laravel 13.x: Service Container",
+   "url": "https://laravel.com/docs/13.x/container",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-b5cd1c97bcb5",
+   "title": "Laravel 13.x: Service Providers",
+   "url": "https://laravel.com/docs/13.x/providers",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-c209d787c284",
+   "title": "Martin Fowler: Active Record",
+   "url": "https://martinfowler.com/eaaCatalog/activeRecord.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-e329002e839b",
+   "title": "Martin Fowler: Data Mapper",
+   "url": "https://martinfowler.com/eaaCatalog/dataMapper.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-5af360e0dc3b",
+   "title": "Martin Fowler: Inversion of Control Containers and the Dependency Injection pattern",
+   "url": "https://martinfowler.com/articles/injection.html",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json",
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-0c32edcd696d",
+   "title": "RFC 8259: The JSON Data Interchange Format",
+   "url": "https://www.rfc-editor.org/rfc/rfc8259",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-252cd58d17cf",
+   "title": "RFC 9110: HTTP Semantics, Status Codes",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-cfa8ed191a4a",
+   "title": "Rust API Guidelines",
+   "url": "https://rust-lang.github.io/api-guidelines/",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json",
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-459648345f50",
+   "title": "Rust Compiler Error Index",
+   "url": "https://doc.rust-lang.org/error_codes/error-index.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-eabf7e2be400",
+   "title": "Rust std docs: Arc",
+   "url": "https://doc.rust-lang.org/std/sync/struct.Arc.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-37c5decd7ca7",
+   "title": "Rust std docs: array",
+   "url": "https://doc.rust-lang.org/std/primitive.array.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-0b52d23ae3d8",
+   "title": "Rust std docs: assert_eq!",
+   "url": "https://doc.rust-lang.org/std/macro.assert_eq.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-d5ead02e4876",
+   "title": "Rust std docs: Box",
+   "url": "https://doc.rust-lang.org/std/boxed/struct.Box.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-f3304f09e6a1",
+   "title": "Rust std docs: BTreeMap",
+   "url": "https://doc.rust-lang.org/std/collections/struct.BTreeMap.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-8acb4e0d2f2e",
+   "title": "Rust std docs: char",
+   "url": "https://doc.rust-lang.org/std/primitive.char.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-ef5597096303",
+   "title": "Rust std docs: Clone",
+   "url": "https://doc.rust-lang.org/std/clone/trait.Clone.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-d05a78386938",
+   "title": "Rust std docs: Copy",
+   "url": "https://doc.rust-lang.org/std/marker/trait.Copy.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-5c97101a1e1d",
+   "title": "Rust std docs: Debug",
+   "url": "https://doc.rust-lang.org/std/fmt/trait.Debug.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-773ce79007cd",
+   "title": "Rust std docs: Default",
+   "url": "https://doc.rust-lang.org/std/default/trait.Default.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-dfbf507d2bdf",
+   "title": "Rust std docs: eprintln!",
+   "url": "https://doc.rust-lang.org/std/macro.eprintln.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-4ea1518e38bb",
+   "title": "Rust std docs: ExitCode",
+   "url": "https://doc.rust-lang.org/std/process/struct.ExitCode.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-c5eef21a82c0",
+   "title": "Rust std docs: format!",
+   "url": "https://doc.rust-lang.org/std/macro.format.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-92813a7c7949",
+   "title": "Rust std docs: Into",
+   "url": "https://doc.rust-lang.org/std/convert/trait.Into.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-689eb12f7952",
+   "title": "Rust std docs: Mutex",
+   "url": "https://doc.rust-lang.org/std/sync/struct.Mutex.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-db85b68077c3",
+   "title": "Rust std docs: Option",
+   "url": "https://doc.rust-lang.org/std/option/enum.Option.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-6ef59e5ae10e",
+   "title": "Rust std docs: println!",
+   "url": "https://doc.rust-lang.org/std/macro.println.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-69430a36a7dc",
+   "title": "Rust std docs: Result",
+   "url": "https://doc.rust-lang.org/std/result/enum.Result.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-5e8acd6eff3c",
+   "title": "Rust std docs: std::env::args",
+   "url": "https://doc.rust-lang.org/std/env/fn.args.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-e180c565cb4d",
+   "title": "Rust std docs: std::error::Error",
+   "url": "https://doc.rust-lang.org/std/error/trait.Error.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-ef6a71444f62",
+   "title": "Rust std docs: std::prelude",
+   "url": "https://doc.rust-lang.org/std/prelude/index.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-e396dfe7350f",
+   "title": "Rust std docs: str",
+   "url": "https://doc.rust-lang.org/std/primitive.str.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-98740a6858a4",
+   "title": "Rust std docs: String",
+   "url": "https://doc.rust-lang.org/std/string/struct.String.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-cf9b25112da5",
+   "title": "Rust std docs: The Rust Standard Library",
+   "url": "https://doc.rust-lang.org/std/index.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-c5ae55f3a8b5",
+   "title": "Serde",
+   "url": "https://serde.rs/",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-5ab4aef4154c",
+   "title": "Serde: Using derive",
+   "url": "https://serde.rs/derive.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-438dd03b3f05",
+   "title": "The Cargo Book: cargo build",
+   "url": "https://doc.rust-lang.org/cargo/commands/cargo-build.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-301b9c16208f",
+   "title": "The Cargo Book: cargo check",
+   "url": "https://doc.rust-lang.org/cargo/commands/cargo-check.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-02a2a78c2d7d",
+   "title": "The Cargo Book: cargo run",
+   "url": "https://doc.rust-lang.org/cargo/commands/cargo-run.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-4ace7beb3129",
+   "title": "The Cargo Book: cargo test",
+   "url": "https://doc.rust-lang.org/cargo/commands/cargo-test.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-9e520b5cc0cd",
+   "title": "The Cargo Book: Cargo.toml vs Cargo.lock",
+   "url": "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-5241e08b68b7",
+   "title": "The Cargo Book: Specifying Dependencies",
+   "url": "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-1b91cf09f03c",
+   "title": "The Cargo Book: The Manifest Format",
+   "url": "https://doc.rust-lang.org/cargo/reference/manifest.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-5c61f4d62eb9",
+   "title": "The Rust Programming Language, Appendix C: Derivable Traits",
+   "url": "https://doc.rust-lang.org/book/appendix-03-derivable-traits.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-3b02fa394e64",
+   "title": "The Rust Programming Language, Appendix E: Editions",
+   "url": "https://doc.rust-lang.org/book/appendix-05-editions.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-99728909f34f",
+   "title": "The Rust Programming Language, ch. 1.2 Hello, World!",
+   "url": "https://doc.rust-lang.org/book/ch01-02-hello-world.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-b6375b3b7257",
+   "title": "The Rust Programming Language, ch. 1.3 Hello, Cargo!",
+   "url": "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-33fb34b0fd04",
+   "title": "The Rust Programming Language, ch. 10.1 Generic Data Types",
+   "url": "https://doc.rust-lang.org/book/ch10-01-syntax.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-cb56c8de64ba",
+   "title": "The Rust Programming Language, ch. 10.2 Traits",
+   "url": "https://doc.rust-lang.org/book/ch10-02-traits.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-a3429c070c3c",
+   "title": "The Rust Programming Language, ch. 10.3 Validating References with Lifetimes",
+   "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-96e1370cf1e0",
+   "title": "The Rust Programming Language, ch. 11.1 How to Write Tests",
+   "url": "https://doc.rust-lang.org/book/ch11-01-writing-tests.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-52204634ddc4",
+   "title": "The Rust Programming Language, ch. 13.1 Closures",
+   "url": "https://doc.rust-lang.org/book/ch13-01-closures.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-83b7ec589968",
+   "title": "The Rust Programming Language, ch. 13.2 Iterators",
+   "url": "https://doc.rust-lang.org/book/ch13-02-iterators.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-a6740218ef3c",
+   "title": "The Rust Programming Language, ch. 14.1 Release Profiles",
+   "url": "https://doc.rust-lang.org/book/ch14-01-release-profiles.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-881c1ce7b56c",
+   "title": "The Rust Programming Language, ch. 14.2 Publishing to Crates.io",
+   "url": "https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-40845c06b6f1",
+   "title": "The Rust Programming Language, ch. 15.3 The Drop Trait",
+   "url": "https://doc.rust-lang.org/book/ch15-03-drop.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-821645575ea6",
+   "title": "The Rust Programming Language, ch. 16.2 Message Passing",
+   "url": "https://doc.rust-lang.org/book/ch16-02-message-passing.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-22dc9078a2d8",
+   "title": "The Rust Programming Language, ch. 16.3 Shared-State Concurrency",
+   "url": "https://doc.rust-lang.org/book/ch16-03-shared-state.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-1a38edf603db",
+   "title": "The Rust Programming Language, ch. 17 Async and Await",
+   "url": "https://doc.rust-lang.org/book/ch17-00-async-await.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-6b41475906a1",
+   "title": "The Rust Programming Language, ch. 18.2 Trait Objects",
+   "url": "https://doc.rust-lang.org/book/ch18-02-trait-objects.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-b16345b6dd0b",
+   "title": "The Rust Programming Language, ch. 19 Patterns and Matching",
+   "url": "https://doc.rust-lang.org/book/ch19-00-patterns.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-1be6b532975d",
+   "title": "The Rust Programming Language, ch. 20.5 Macros",
+   "url": "https://doc.rust-lang.org/book/ch20-05-macros.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-2cf1c2c9540e",
+   "title": "The Rust Programming Language, ch. 3.1 Variables and Mutability",
+   "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-045b2c3465dd",
+   "title": "The Rust Programming Language, ch. 3.2 Data Types",
+   "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-1ccefa1501ba",
+   "title": "The Rust Programming Language, ch. 3.3 Functions",
+   "url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-97e022f6e597",
+   "title": "The Rust Programming Language, ch. 3.5 Control Flow",
+   "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-efa420a190fa",
+   "title": "The Rust Programming Language, ch. 4.1 What Is Ownership?",
+   "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-0cde3fff3206",
+   "title": "The Rust Programming Language, ch. 4.2 References and Borrowing",
+   "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-15c1cd576947",
+   "title": "The Rust Programming Language, ch. 4.3 The Slice Type",
+   "url": "https://doc.rust-lang.org/book/ch04-03-slices.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-3b184e029b51",
+   "title": "The Rust Programming Language, ch. 5.1 Defining Structs",
+   "url": "https://doc.rust-lang.org/book/ch05-01-defining-structs.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "curation/terms.json",
+    "omega-inertia/glossary.json"
+   ]
+  },
+  {
+   "key": "g-3ddf65e335ec",
+   "title": "The Rust Programming Language, ch. 5.3 Method Syntax",
+   "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-455bfb57c61c",
+   "title": "The Rust Programming Language, ch. 6.1 Defining an Enum",
+   "url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-f8f112588ec7",
+   "title": "The Rust Programming Language, ch. 6.2 The match Control Flow Construct",
+   "url": "https://doc.rust-lang.org/book/ch06-02-match.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-3c8b868b180d",
+   "title": "The Rust Programming Language, ch. 6.3 Concise Control Flow with if let",
+   "url": "https://doc.rust-lang.org/book/ch06-03-if-let.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-73e261c1a2b6",
+   "title": "The Rust Programming Language, ch. 7.1 Packages and Crates",
+   "url": "https://doc.rust-lang.org/book/ch07-01-packages-and-crates.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "omega-inertia/glossary.json"
+   ]
+  },
+  {
+   "key": "g-524a54e076b3",
+   "title": "The Rust Programming Language, ch. 7.2 Defining Modules",
+   "url": "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-2be05d723d93",
+   "title": "The Rust Programming Language, ch. 7.3 Paths",
+   "url": "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-b64919896bbb",
+   "title": "The Rust Programming Language, ch. 7.4 The use Keyword",
+   "url": "https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-818bba1117c1",
+   "title": "The Rust Programming Language, ch. 7.5 Separating Modules into Files",
+   "url": "https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-aa53bf802c71",
+   "title": "The Rust Programming Language, ch. 8.1 Vectors",
+   "url": "https://doc.rust-lang.org/book/ch08-01-vectors.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json",
+    "curation/terms.json"
+   ]
+  },
+  {
+   "key": "g-9ba47a1b1979",
+   "title": "The Rust Programming Language, ch. 8.2 Strings",
+   "url": "https://doc.rust-lang.org/book/ch08-02-strings.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-2da6c6efaa32",
+   "title": "The Rust Programming Language, ch. 8.3 Hash Maps",
+   "url": "https://doc.rust-lang.org/book/ch08-03-hash-maps.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-0fda8668ec9d",
+   "title": "The Rust Programming Language, ch. 9.1 Unrecoverable Errors with panic!",
+   "url": "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-c6713e2e8e36",
+   "title": "The Rust Programming Language, ch. 9.2 Recoverable Errors with Result",
+   "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json",
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-d510982f31a6",
+   "title": "The Rust Reference: Lifetime elision",
+   "url": "https://doc.rust-lang.org/reference/lifetime-elision.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-1e6bd4125d55",
+   "title": "The Rust Reference: Traits, dyn compatibility",
+   "url": "https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-acceb321b126",
+   "title": "The rustc Book: What is rustc?",
+   "url": "https://doc.rust-lang.org/rustc/what-is-rustc.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-24f8e5844644",
+   "title": "The Rustonomicon: Data Races and Race Conditions",
+   "url": "https://doc.rust-lang.org/nomicon/races.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-0c32e5efa5dc",
+   "title": "tokio docs: JoinHandle",
+   "url": "https://docs.rs/tokio/latest/tokio/task/struct.JoinHandle.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-2f47b54236c4",
+   "title": "tokio docs: runtime",
+   "url": "https://docs.rs/tokio/latest/tokio/runtime/index.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-944a19e02b54",
+   "title": "tokio docs: spawn_blocking",
+   "url": "https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-923c22311676",
+   "title": "tokio docs: sync::mpsc",
+   "url": "https://docs.rs/tokio/latest/tokio/sync/mpsc/index.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-94b04985d12d",
+   "title": "tokio docs: sync::oneshot",
+   "url": "https://docs.rs/tokio/latest/tokio/sync/oneshot/index.html",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json",
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-a9aa66b749e2",
+   "title": "tokio docs: task",
+   "url": "https://docs.rs/tokio/latest/tokio/task/index.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-127972e49b8a",
+   "title": "Tokio tutorial",
+   "url": "https://tokio.rs/tokio/tutorial",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-05ca5e93b468",
+   "title": "Tokio tutorial: Channels",
+   "url": "https://tokio.rs/tokio/tutorial/channels",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-04b02ce586b8",
+   "title": "Tokio tutorial: Spawning",
+   "url": "https://tokio.rs/tokio/tutorial/spawning",
+   "type": "doc",
+   "origins": [
+    "curation/terms.json",
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-2fb368b6571c",
+   "title": "Tokio: Graceful shutdown",
+   "url": "https://tokio.rs/tokio/topics/shutdown",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  },
+  {
+   "key": "g-911382b27552",
+   "title": "tower docs: ServiceExt",
+   "url": "https://docs.rs/tower/latest/tower/trait.ServiceExt.html",
+   "type": "doc",
+   "origins": [
+    "rust-series/glossary.json"
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "slug": "str-slice",
+   "term": "&str",
+   "summary": "Borrowed text: a view of characters stored somewhere else",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "string"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "&str, a string slice, is a reference to text. A string literal in your code is a &str. It does not own the characters it points at.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-9ba47a1b1979"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP string is one type for both; Rust splits 'view of text' (&str) from 'text I own' (String).",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "static-lifetime",
+   "term": "'static",
+   "summary": "A borrow that can last the whole program",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "lifetime"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "'static is a lifetime that can last for the entire run of the program, as for string literals. A 'static bound on a type does not mean the value is kept forever.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-a3429c070c3c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A constant defined in code, such as a string literal.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "http-422",
+   "term": "422 Unprocessable Content",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An HTTP status for a well-formed request whose data fails validation.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-439ab7449441"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The status Laravel returns for a failed validation on a JSON request.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "question-mark",
+   "term": "? operator",
+   "summary": "On Err, return early; on Ok, unwrap the value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "result"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Placing ? after an expression that returns a Result gives you the Ok value, or returns the Err from the current function right away. The function must return a compatible Result or Option. It does not undo earlier work.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-c6713e2e8e36"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like letting an exception propagate, but visible at each call and without unwinding side effects.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "question-mark-operator",
+   "term": "? operator",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Returns early with the error if a Result is Err (converting it with From when needed), otherwise continues with the Ok value. It does not undo side effects.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-c6713e2e8e36"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Not try/catch and not a transaction rollback.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "active-record",
+   "term": "Active Record",
+   "summary": "A pattern where an object wraps a row and saves itself",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "data-mapper",
+    "eloquent"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Martin Fowler's Active Record pattern is an object that wraps a row in a database table, encapsulates the database access, and adds domain logic to that data. Eloquent follows this pattern.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-c209d787c284"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The opposite arrangement is Data Mapper.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "adapter",
+   "term": "Adapter",
+   "summary": null,
+   "origins": [
+    "omega-inertia/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "kind",
+     "body": "A server-side library that implements the Inertia protocol.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "behavior",
+     "body": "Decides whether a request gets an HTML document or JSON, builds the page object, and applies the protocol's rules for redirects and versions.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "boundary",
+     "body": "Not the Inertia client. The client runs in the browser; the adapter runs on the server.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "instance",
+     "body": "`inertia-laravel-rust` for Rust. The Laravel adapter is the reference implementation.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "arc",
+   "term": "Arc",
+   "summary": "A shared owner count for data used by several tasks or threads",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "mutex"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Arc is an atomically reference-counted pointer. Cloning an Arc creates another owner of the same value; the value is dropped when the last Arc goes away.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-eabf7e2be400"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Several variables holding the same object, with PHP's reference counting made explicit and safe across threads.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "array",
+   "term": "Array",
+   "summary": "Fixed-length list of one type: [u32; 3]",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "vec",
+    "slice"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A Rust array has a length fixed at compile time and a single element type. Growable lists use Vec.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-37c5decd7ca7"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Not a PHP array. A PHP array is closer to Vec or HashMap.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "artisan",
+   "term": "Artisan",
+   "summary": "Laravel's command-line tool",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "cargo"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Artisan is the command-line interface included with Laravel, with commands for tasks such as migrations, queue workers and your own console commands.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-a891601dac59"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Cargo is the toolchain command; a custom command in a Rust app is just another binary or subcommand you write.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "assert-macro",
+   "term": "assert!",
+   "summary": "Panics if a condition is false: assert!, assert_eq!",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "unit-test",
+    "panic"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "assert! panics when its condition is false. assert_eq! compares two values and prints both when they differ.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-0b52d23ae3d8"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "assertTrue() and assertSame().",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "associated-function",
+   "term": "Associated function",
+   "summary": "A function on a type with no self, called as Type::name()",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "method"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An associated function belongs to a type but does not take self. Task::new is the usual way to build a value, so it plays the role of a constructor.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3ddf65e335ec"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A static method, such as a named constructor.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "async-fn",
+   "term": "async",
+   "summary": "Marks code that can pause and wait without blocking a thread",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "future",
+    "await"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An async fn returns a future instead of running to completion at once. The work happens when the future is awaited or driven by a runtime.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1a38edf603db"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "No direct PHP equivalent in a normal request. The nearest ideas are Fibers or ReactPHP-style event loops.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "async-await",
+   "term": "async / await",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An async function returns a future. await waits for that future to finish inside an async context and does not by itself start background work.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-04b02ce586b8"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Not the same as dispatching a queued job.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "async-runtime",
+   "term": "Async runtime",
+   "summary": "The engine that runs async tasks and drives their futures",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "tokio",
+    "task"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Async Rust needs a runtime to poll futures and schedule tasks. #[tokio::main] sets one up around main.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2f47b54236c4"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP-FPM gives each request its own process; an async runtime keeps many tasks inside one process.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "await",
+   "term": "await",
+   "summary": "Wait for a future's result while other tasks keep running",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "future"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Putting .await after a future waits for it to finish. While it waits, the runtime can run other tasks on the same thread. An await point is where a task can be paused or cancelled.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1a38edf603db"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like calling a function and waiting for its return value, except the thread is free to do other work meanwhile.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "axum",
+   "term": "axum",
+   "summary": "A web framework built on Tokio",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "router",
+    "handler"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "axum is a Rust web application framework. You build a Router, attach handlers to routes, and use extractors to read requests.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-9192128d1e1d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The routes/web.php and controller layer, as a library you assemble.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "axum-router",
+   "term": "Axum Router",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Axum's mapping from HTTP method and path to async handler functions.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-9192128d1e1d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Comparable to routes/web.php or routes/api.php.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "backpressure",
+   "term": "Backpressure",
+   "summary": "A full channel slows the producer instead of growing forever",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "mpsc"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A bounded channel has limited room. When it is full, send waits until the receiver makes space. That waiting is backpressure.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-923c22311676"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A queue with a size limit that makes dispatchers wait.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "binary-crate",
+   "term": "Binary crate",
+   "summary": "A crate that builds into a program; it has a main function",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "library-crate",
+    "main-function"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A binary crate compiles to an executable. Its root file is src/main.rs by default, and it must define a main function.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "public/index.php or an Artisan entry script: the thing you actually run.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "variable-binding",
+   "term": "Binding",
+   "summary": "A name tied to a value with let",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "immutable",
+    "mut"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A let statement binds a name to a value. Bindings are immutable unless declared with mut, and each binding has one type.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2cf1c2c9540e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A $variable, except it cannot be reassigned by default and cannot change type.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "blocking",
+   "term": "Blocking",
+   "summary": "Work that holds a thread: don't run it inside async tasks",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Blocking code, such as a long calculation or a synchronous call, holds the thread it runs on, so other tasks on that thread cannot make progress. tokio::task::spawn_blocking moves it to a separate thread pool.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-944a19e02b54"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A slow PHP call is only slow for its own request. In an async runtime it can slow other tasks that share the thread.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "bool",
+   "term": "bool",
+   "summary": "true or false",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "bool has two values, true and false. Conditions in if and while must be bool; there is no truthy or falsy value.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-045b2c3465dd"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP bool, without truthy and falsy coercion: if (0) or if ('') do not compile.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "borrow",
+   "term": "Borrow",
+   "summary": "Using a value through a reference without taking ownership",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "reference",
+    "mutable-reference"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Borrowing means creating a reference to a value. The owner keeps ownership, and the reference may only be used while the value is still valid.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-0cde3fff3206"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Passing something to a function for reading, without giving it away.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "borrow-checker",
+   "term": "Borrow checker",
+   "summary": "The compiler's check that borrows follow the rules",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "borrow"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The borrow checker is the part of the compiler that compares scopes and references to make sure every borrow is valid. Errors such as E0382, E0502 and E0515 come from it.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-a3429c070c3c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like a static analyzer you cannot disable.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "borrow-scope",
+   "term": "Borrow ends at last use",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A reference is considered live until its last use, not until the closing brace, so later mutation can be allowed once the reference is no longer used.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-0cde3fff3206"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "No PHP equivalent; PHP does not track access duration.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "box",
+   "term": "Box",
+   "summary": "A pointer that owns a value stored on the heap",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "trait-object"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Box<T> stores a value on the heap and owns it. Box<dyn Trait> is a common way to hold a trait object.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-d5ead02e4876"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "No direct PHP equivalent; objects are always on the heap.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "btreemap",
+   "term": "BTreeMap",
+   "summary": "Lookup table that keeps its keys sorted",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "hashmap"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "BTreeMap is an ordered map: it stores entries in key order and iterates in that order.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-f3304f09e6a1"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP array after ksort().",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "builder",
+   "term": "Builder",
+   "summary": "Build a value step by step, then finish it",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The builder pattern collects settings through chained method calls and finishes with a call that produces the value, like Request::builder() in the http crate.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-cfa8ed191a4a"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A fluent query builder such as DB::table()->where()->get().",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "cancellation",
+   "term": "Cancellation",
+   "summary": "A future that is dropped stops at its next await",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A future is cancelled when it is dropped before completing. It stops at an await point and the code after it never runs, so anything that must happen needs to be planned for.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-a9aa66b749e2"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like a request being aborted halfway: later lines never run.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "cargo",
+   "term": "Cargo",
+   "summary": "Rust's build tool and package manager",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "cargo-toml",
+    "cargo-lock"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Cargo is the command-line tool most Rust projects use to create a project, fetch dependencies, build, run and test it. It reads Cargo.toml and writes Cargo.lock.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-b6375b3b7257"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Composer plus php plus PHPUnit in one command. Artisan is different: it is your app's own command list, not the toolchain.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "cargo-build",
+   "term": "cargo build",
+   "summary": "Compile the project into target/debug (or target/release)",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "debug-build",
+    "release-build"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "cargo build compiles the package and its dependencies. The default dev profile compiles quickly and keeps debug information; --release optimizes.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-438dd03b3f05"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "There is no PHP build step. The nearest idea is running a bundler such as Vite for your front end.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "cargo-check",
+   "term": "cargo check",
+   "summary": "Check the code compiles, without making a program",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "cargo check runs the compiler up to, but not including, final code generation. It reports compile errors and is faster than a full build, so people run it often while editing.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-301b9c16208f"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Closest to running a linter plus type checker on every file, before anything is deployed.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "cargo-run",
+   "term": "cargo run",
+   "summary": "Build if needed, then run the program",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "cargo run compiles the binary if it is out of date and then starts it.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-02a2a78c2d7d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "php artisan serve or php script.php, with the build step included.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "cargo-test",
+   "term": "cargo test",
+   "summary": "Build and run the project's tests",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "unit-test"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "cargo test compiles the test code and runs every function marked #[test], plus documentation examples and tests under tests/.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-4ace7beb3129"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "vendor/bin/phpunit or php artisan test.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "cargo-lock",
+   "term": "Cargo.lock",
+   "summary": "Exact dependency versions that Cargo chose; Cargo writes it",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "cargo-toml"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Cargo.lock records the exact version of every dependency Cargo resolved, so a later build uses the same ones. It is maintained by Cargo and not edited by hand. The Cargo Book's advice is to commit it when in doubt.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-9e520b5cc0cd"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "composer.lock.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "cargo-toml",
+   "term": "Cargo.toml",
+   "summary": "The project manifest: name, version, edition and dependencies",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "cargo-lock",
+    "dependency"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Cargo.toml is the manifest you write by hand. [package] gives the name, version and edition; [dependencies] lists the crates you use.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1b91cf09f03c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "composer.json.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "channel",
+   "term": "Channel",
+   "summary": "A pipe for passing messages between tasks",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "mpsc",
+    "sender-receiver"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A channel has a sending end and a receiving end. One part of the program sends messages and another receives them. Channels pass ownership of each message.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-821645575ea6"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Close to a queue inside one process.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "char",
+   "term": "char",
+   "summary": "One Unicode scalar value, written in single quotes",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A char is a single Unicode scalar value and takes four bytes. Single quotes make a char; double quotes make a string.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-8acb4e0d2f2e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "No PHP equivalent. A PHP single-character string is still a string.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "clone",
+   "term": "Clone",
+   "summary": "Make an independent copy on purpose, with .clone()",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "copy-trait"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Clone is the trait for explicit duplication. Calling .clone() creates a new, independent value. Use it when two independent values are what you need.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-ef5597096303"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "clone $object, but one that is explicit about being a real copy.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "closure",
+   "term": "Closure",
+   "summary": "An inline function, written |x| x + 1",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A closure is an anonymous function written with vertical bars around its parameters. It can use variables from the place it was created.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-52204634ddc4"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP closure or arrow function, fn ($x) => $x + 1.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "collect",
+   "term": "collect",
+   "summary": "Turn an iterator into a Vec, HashMap or other collection",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "iterator"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "collect consumes an iterator and builds a collection. The target type, from an annotation or turbofish, says which collection.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-83b7ec589968"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "->all() or ->toArray() at the end of a Laravel collection chain.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "laravel-collection",
+   "term": "Collection",
+   "summary": "Laravel's fluent wrapper for working with arrays",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "iterator"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Illuminate\\Support\\Collection is a fluent wrapper for arrays of data, with chainable methods such as map, filter and reduce.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-780f1adaaf2c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The Rust counterpart is an iterator chain ending in collect().",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "args",
+   "term": "Command-line arguments",
+   "summary": "The words typed after a program's name",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "std::env::args yields the program's command-line arguments; the first is traditionally the program's own path. Parsing and validating them is your job or a library's.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-5e8acd6eff3c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "$argv in a PHP script, or Artisan's argument parser.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "compiler-error",
+   "term": "Compiler error",
+   "summary": "A message that stops the build until the code is fixed",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "error-code"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A compiler error means the code breaks a rule and no program is produced. The message shows the location, the reason, and often a suggested fix.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-459648345f50"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A parse or type error from PHPStan, but one you cannot skip.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "composition",
+   "term": "Composition",
+   "summary": "Build a type out of other types instead of inheriting",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Rust has no inheritance between structs. You share data by putting one type inside another and behavior by using traits and functions.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-cb56c8de64ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Prefer injecting a collaborator over extending a base class.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "composition-root",
+   "term": "Composition root",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The one place, often main, where an application constructs its concrete collaborators and wires them together.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-5af360e0dc3b"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Similar in purpose to a service provider's register method.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "constant",
+   "term": "const",
+   "summary": "A fixed value known at compile time, always typed",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A const is a named value that never changes. It needs a type annotation, cannot be mut, and by convention is written in capital letters.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2cf1c2c9540e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP const or a class constant.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "copy-trait",
+   "term": "Copy",
+   "summary": "Cheap types that are duplicated instead of moved",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "move"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Types that implement Copy, such as integers and bool, are duplicated on assignment, so the original stays usable. A type that owns heap data, such as String, does not implement Copy.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-d05a78386938"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Scalar PHP values, which are copied on assignment.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "crate",
+   "term": "Crate",
+   "summary": "A unit of Rust code the compiler builds: a library or a program",
+   "origins": [
+    "rust-series/glossary.json",
+    "omega-inertia/glossary.json"
+   ],
+   "see_also": [
+    "package",
+    "binary-crate",
+    "library-crate"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A crate is the smallest amount of code the Rust compiler considers at a time. It is either a binary crate with a main function or a library crate. In everyday talk, a crate is also a package you pull from crates.io.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Composer package, or the app itself, depending on context.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    },
+    {
+     "role": "kind",
+     "body": "Rust's compilation unit: the smallest amount of code the compiler considers at a time.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "parts",
+     "body": "Two forms: a binary crate, which is a program, and a library crate, which other code depends on.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "behavior",
+     "body": "Compiles as one unit.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "boundary",
+     "body": "Not a package. A package is a bundle of one or more crates that Cargo builds and shares.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "instance",
+     "body": "`inertia-laravel-rust` is a library crate that your code imports as `inertia`.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Composer package, loosely. This comparison is the author's.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "crate-root",
+   "term": "Crate root",
+   "summary": "The first file the compiler reads: main.rs or lib.rs",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "module"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The crate root is the source file the compiler starts from, and it forms the root module of the crate. Paths that start with crate:: begin there.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-524a54e076b3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like the entry file that everything else is loaded from, except that Rust only loads files that a mod line names.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "crates-io",
+   "term": "crates.io",
+   "summary": "The public registry where Rust crates are published",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "dependency"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "crates.io is the Rust community's package registry. Cargo downloads dependencies from it by default.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-881c1ce7b56c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Packagist.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "critical-section",
+   "term": "Critical section",
+   "summary": "Code that holds a lock; keep it short",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "mutex"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A critical section is the stretch of code during which a lock is held. Keeping it short matters, and holding a synchronous lock across an .await can stall other tasks.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-22dc9078a2d8"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Everything between lockForUpdate() and the end of the transaction.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "data-mapper",
+   "term": "Data Mapper",
+   "summary": "A layer that moves data between objects and the database",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "active-record"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Martin Fowler's Data Mapper pattern keeps domain objects and the database independent of each other by putting a mapper layer between them.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-e329002e839b"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Closer to how a plain Rust struct plus a repository function works.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "database-transaction",
+   "term": "Database transaction",
+   "summary": "Several database changes that succeed or roll back together",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A database transaction groups several operations so that they are committed together or undone together. In Laravel, DB::transaction wraps a closure and rolls back if it throws.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-61b3c3798307"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Rust ? does not undo anything on its own; a transaction is what makes earlier writes revertible.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "debug-trait",
+   "term": "Debug",
+   "summary": "Lets a value print for developers: {:?} and {:#?}",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "derive"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The Debug trait provides a developer-facing text form of a value, used by {:?} and {:#?}. Add it with #[derive(Debug)].",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-5c97101a1e1d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "print_r() or var_dump(); Laravel's dump().",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "debug-build",
+   "term": "Debug build",
+   "summary": "Fast to compile, not optimized, has debug info",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "release-build"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The dev profile is the default for cargo build. It compiles quickly and includes debug information; the program runs slower than an optimized build.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-a6740218ef3c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The local development build, as opposed to the one you ship.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "default-trait",
+   "term": "Default",
+   "summary": "A type's standard starting value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The Default trait provides a standard starting value for a type. #[derive(Default)] builds it from the defaults of the fields.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-773ce79007cd"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A constructor with no arguments, or default property values.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "dependency",
+   "term": "Dependency",
+   "summary": "A crate your project uses, listed under [dependencies]",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "cargo-toml"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A dependency is another crate your package uses. You name it and a version requirement in Cargo.toml; Cargo fetches it and pins the exact version in Cargo.lock.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-5241e08b68b7"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A package in composer.json's require section. (A Laravel service the container hands you is also called a dependency; context tells you which.)",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "dependency-injection",
+   "term": "Dependency injection",
+   "summary": "Pass an object the things it needs instead of letting it create them",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "service-container"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Dependency injection means a class receives its collaborators, usually through its constructor, rather than constructing them itself. Martin Fowler's article describes how containers and service locators support it.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-5af360e0dc3b"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Rust does this with constructor arguments and generics or trait objects, with no container required.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "derive",
+   "term": "derive",
+   "summary": "Ask the compiler to write a standard trait for you",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "trait",
+    "debug-trait"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "#[derive(Debug, Clone)] generates the usual implementation of those traits for a struct or enum.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-5c61f4d62eb9"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A code generator for boilerplate, run by the compiler.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "drop",
+   "term": "Drop",
+   "summary": "Run cleanup and free the value when its owner is done",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "ownership"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A value is dropped when its owner goes out of scope. Types can define extra cleanup by implementing the Drop trait, and std::mem::drop lets you end a value early.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-40845c06b6f1"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A destructor (__destruct), with a precise, compile-time-known moment.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "dyn-compatible",
+   "term": "dyn compatible",
+   "summary": "A trait that can be used as dyn Trait",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Only dyn-compatible traits can be made into trait objects. A trait with a generic method or a method returning Self, for example, is not.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1e6bd4125d55"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "No PHP counterpart; every PHP interface can be used as a type.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "e0382",
+   "term": "E0382",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Compiler error for using or borrowing a value after it was moved.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-74847b67375c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP would allow the second use because the variable still holds the object identifier.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "e0502",
+   "term": "E0502",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Compiler error for taking an exclusive borrow while a shared borrow of the same value is still used later, or the reverse.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-c99c721c9060"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP arrays are copy-on-write values, so this conflict does not appear in the same form.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "e0515",
+   "term": "E0515",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Compiler error for returning a reference to data owned by the current function, which is dropped when the function returns.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-e4aa6337762e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP returns values or object identifiers, so there is no dangling local reference to report.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "edition",
+   "term": "Edition",
+   "summary": "A named set of language rules, picked in Cargo.toml (e.g. 2024)",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An edition is a way of introducing changes to the language without breaking existing code. A package chooses an edition in Cargo.toml, and crates on different editions can still be used together.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3b02fa394e64"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Roughly like choosing a PHP language level for a project, except old and new code mix freely.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "eloquent",
+   "term": "Eloquent",
+   "summary": "Laravel's ORM: a model class per database table",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "active-record"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Eloquent is Laravel's object-relational mapper. Each table has a model, and the model is used to query and write rows.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-25aca346b7f5"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Rust struct is only data; Episode 13 shows how persistence stays separate.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "enum",
+   "term": "Enum",
+   "summary": "A type that is exactly one of several variants",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "variant",
+    "match"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An enum defines a type that is one of a fixed set of variants. Each variant can carry its own data.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-455bfb57c61c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP 8.1 enums, with the extra power that a case can hold data.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "err",
+   "term": "Err",
+   "summary": "The Result variant for failure",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Err(error) is the Result variant that holds the error.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-69430a36a7dc"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A thrown exception, as a value.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "error-code",
+   "term": "Error code",
+   "summary": "A short id like E0382 you can look up with rustc --explain",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "rustc"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Many compiler errors carry a code such as E0308. rustc --explain E0308 prints a longer explanation with examples, and the Error Index lists them all.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-459648345f50"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A static-analysis rule id.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "error-enum",
+   "term": "Error enum",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An enum listing the distinct ways an operation can fail, so callers can respond to each case and only format a message at the display boundary.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-c6713e2e8e36"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like separate exception classes, checked by match instead of catch blocks.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "std-error",
+   "term": "Error trait",
+   "summary": "The standard trait for error types",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "result"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "std::error::Error is the trait that marks a type as an error. It lets code treat different error types uniformly.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-e180c565cb4d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Throwable.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "exclusive-access",
+   "term": "Exclusive access",
+   "summary": "While you can change a value, nobody else can use it",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A &mut reference is an exclusive one: Rust does not let other references to the same value be used at the same time. That rule removes data races at compile time.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-0cde3fff3206"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A write lock, checked by the compiler rather than at run time.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "exhaustive-match",
+   "term": "Exhaustive match",
+   "summary": "match must cover every case, or the code will not compile",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "match"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A match on an enum must handle every variant. If one is missing, the compiler reports an error that names the uncovered case.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-f8f112588ec7"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP discovers the gap at run time with UnhandledMatchError.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "exit-code",
+   "term": "Exit code",
+   "summary": "A number a program returns to its caller; 0 means success",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A process ends with an exit code. By convention 0 means success and other values mean failure. A Rust main can return std::process::ExitCode.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-4ea1518e38bb"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The status a shell script or CI job reads after php artisan exits.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "expect",
+   "term": "expect",
+   "summary": "Unwrap, or panic with your message",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "unwrap",
+    "panic"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "expect works like unwrap on an Option or Result but lets you supply the panic message. Use it for conditions you have already established.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-db85b68077c3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like assert-style code that throws when a value you promised is missing.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "expression",
+   "term": "Expression",
+   "summary": "Code that evaluates to a value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "statement"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An expression produces a value. Calls, arithmetic, blocks, if and match are all expressions. A block's value is its last expression.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1ccefa1501ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP's match and ternary are expressions. In Rust nearly everything is.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "extractor",
+   "term": "Extractor",
+   "summary": "A handler parameter that pulls data out of the request",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "handler"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An extractor is a type such as State, Json or Path in a handler's parameters. axum builds each one from the request before calling the handler.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-83d2c9f4e6fb"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Type-hinted controller arguments: Request, route parameters and form requests.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "f64",
+   "term": "f64",
+   "summary": "A 64-bit decimal number (the default float)",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "f64 is the double-precision floating-point type. An unsuffixed decimal literal like 19.99 is an f64.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-045b2c3465dd"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP float.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "field",
+   "term": "Field",
+   "summary": "One named, typed piece of a struct",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A field is a named value inside a struct. Fields are private to their module unless marked pub.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3b184e029b51"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP property.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "filter",
+   "term": "filter",
+   "summary": "Keep the items a closure approves",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "iterator"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "On an iterator, filter yields only the items for which a closure returns true. It is lazy.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-83b7ec589968"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "array_filter or ->filter() on a collection.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "for-loop",
+   "term": "for loop",
+   "summary": "Repeat for each item of a range or a collection",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "for takes anything that can be turned into an iterator and runs its body once per item.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-97e022f6e597"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "foreach.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "format-macro",
+   "term": "format!",
+   "summary": "Builds a String from a template, filling each {} in",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "macro",
+    "println-macro",
+    "debug-trait"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "format! takes a format string with {} placeholders and returns a String. Format specifiers such as {:02} pad numbers and {:?} prints a value in debug form.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-c5eef21a82c0"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "sprintf().",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "function",
+   "term": "Function",
+   "summary": "Reusable code declared with fn; parameters and result are typed",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "function-signature"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A function is declared with fn, a name, typed parameters, and an optional return type after ->. Names use snake_case by convention.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1ccefa1501ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A typed PHP function, where types are optional in PHP and required for parameters in Rust.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "future",
+   "term": "Future",
+   "summary": "Work that finishes later; does nothing until awaited",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "await",
+    "async-fn"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A future is a value that may not be ready yet and will produce a result later. Rust futures are lazy: creating one does not start the work.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1a38edf603db"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A promise, except a Rust future does not start on its own.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "generic",
+   "term": "Generic",
+   "summary": "Code written for any type that meets stated requirements",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "trait-bound"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Generics let a function, struct or enum work with many types. A parameter such as T stands for the type, and bounds say what it must be able to do.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-33fb34b0fd04"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Closer to PHPStan templates (@template T) than to anything at run time, with real enforcement.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "generics",
+   "term": "Generics and trait bounds",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Code written over a type parameter such as E: Executor. The compiler generates code for each concrete type used (static dispatch).",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-33fb34b0fd04"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP resolves interface calls at runtime; generic Rust code is checked and specialized at compile time.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "graceful-shutdown",
+   "term": "Graceful shutdown",
+   "summary": "Stop accepting work, then let current work finish",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Tokio describes shutdown as three parts: deciding when to shut down, telling every part of the program, and waiting for them to finish.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2fb368b6571c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "queue:restart, which lets workers finish their current job.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "handler",
+   "term": "Handler",
+   "summary": "An async function that answers one request",
+   "origins": [
+    "rust-series/glossary.json",
+    "omega-inertia/glossary.json"
+   ],
+   "see_also": [
+    "extractor"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An axum handler is an async function that takes extractors as parameters and returns something that can become a response.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-06f084150d98"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A controller method.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    },
+    {
+     "role": "kind",
+     "body": "A function that a route calls.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "behavior",
+     "body": "Returns the response for one request.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "boundary",
+     "body": "Not middleware. Middleware runs around a handler; Chapter 2 shares props from one.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "instance",
+     "body": "`home` in the crate's quick start, which returns `inertia.render(\"Home\", ...)`.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Laravel controller method. This comparison is the author's.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "hashmap",
+   "term": "HashMap",
+   "summary": "Lookup table from keys to values; order is not promised",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "btreemap"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "HashMap<K, V> stores values by key. Keys share one type and values share one type. Iterating visits entries in arbitrary order.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2da6c6efaa32"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP associative array, except PHP preserves insertion order.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "http-status",
+   "term": "HTTP status code",
+   "summary": "A number that tells the client the result: 201 created, 422 invalid",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An HTTP status code is a three-digit number in a response that says how the request went. The http crate's StatusCode type has a constant for each, such as StatusCode::CREATED.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-252cd58d17cf"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "response()->json($data, 201).",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "if-let",
+   "term": "if let",
+   "summary": "Handle one pattern; ignore the rest",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "if let runs a block only when a value fits one pattern, a shorter form of a match with a do-nothing catch-all.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3c8b868b180d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "if ($x !== null) { ... } with the value unpacked for you.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "immutable",
+   "term": "Immutable",
+   "summary": "Cannot be changed after it is set",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "mut"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "By default a variable in Rust cannot be reassigned or changed in place. Assigning twice to an immutable variable is compile error E0384.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2cf1c2c9540e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like a PHP readonly property or a final value, but applied to ordinary local variables.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "impl-block",
+   "term": "impl block",
+   "summary": "Where a type's methods and constructors live",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "method",
+    "associated-function"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An impl block attaches functions to a type. impl Type { ... } adds its own methods; impl Trait for Type { ... } provides a trait's methods for it.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3ddf65e335ec"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The body of a class, kept separate from the data definition.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "inertia",
+   "term": "Inertia",
+   "summary": null,
+   "origins": [
+    "omega-inertia/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "kind",
+     "body": "A client-side routing library, and the protocol it speaks with a server.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "parts",
+     "body": "Two parts. The client library runs in the browser. An adapter implements the protocol on the server.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "behavior",
+     "body": "Answers a page visit with the name of a page component and its props, in place of a server-rendered view.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "boundary",
+     "body": "Not a JSON API that you design. The server keeps its routes, handlers and middleware, and the protocol fixes the shape of the response.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "instance",
+     "body": "A visit to `/invoices/7` carrying `X-Inertia: true` gets back a page object whose `component` is `Invoices/Show`.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Returning a Blade view from a controller, except the view is a JavaScript component and its data arrives as JSON. This comparison is the author's.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "integer-type",
+   "term": "Integer types",
+   "summary": "Whole numbers: i32 is signed, u32 is unsigned, both 32 bits",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "usize"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Rust integer types are named for sign and size: i8 to i128 are signed, u8 to u128 are unsigned, and isize/usize match the machine's pointer width. An unsuffixed integer defaults to i32.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-045b2c3465dd"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP has one int type (platform-sized, signed).",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "into-conversion",
+   "term": "into",
+   "summary": "Convert one type into another with .into()",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "From and Into are traits for conversions. .into() converts a value into the type the context asks for, such as &str into String.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-92813a7c7949"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A named constructor or a cast, chosen by the target type.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "invariant",
+   "term": "Invariant",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A rule that must always hold for a value, such as a finished task always having output. Types and constructors can enforce some invariants.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-3b184e029b51"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Often enforced in PHP by validation rules or model events.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "iter-modes",
+   "term": "iter / iter_mut / into_iter",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Three ways to walk a collection: shared references, exclusive references, or taking ownership of the items.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-4372cb92634e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "foreach by value or by &reference only covers part of this distinction.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "iterator",
+   "term": "Iterator",
+   "summary": "Something that yields items one at a time",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "lazy-evaluation",
+    "collect"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An iterator produces a sequence of items by repeatedly calling next. Methods like map and filter wrap one iterator in another.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-83b7ec589968"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A generator, or the chain behind a Laravel collection.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "join-handle",
+   "term": "JoinHandle",
+   "summary": "A handle to wait for a spawned task's result",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "spawn returns a JoinHandle. Awaiting it gives a Result containing the task's output, or an error if the task panicked or was cancelled. Dropping the handle does not stop the task.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-0c32e5efa5dc"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The handle you could hold to wait on a dispatched job, if jobs gave you one.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "json",
+   "term": "JSON",
+   "summary": "A text format for structured data",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "JSON is a text data format built from objects, arrays, strings, numbers, true, false and null, defined in RFC 8259.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-0c32edcd696d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "What json_encode produces and Laravel returns from an API route.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "laravel-queue",
+   "term": "Laravel queue",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Laravel's job system that stores jobs in a driver such as a database or Redis and runs them in worker processes with retries and failure records.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-40bbb233a781"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The sync driver runs jobs immediately, so dispatch does not always mean durable.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "lazy-evaluation",
+   "term": "Lazy",
+   "summary": "Nothing runs until something consumes the chain",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Iterator adapters such as map and filter do nothing until a consuming method like collect or a for loop asks for items.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-83b7ec589968"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Laravel's LazyCollection, or a PHP generator.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "library-crate",
+   "term": "Library crate",
+   "summary": "A crate other code uses; no main function",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A library crate defines functionality for other crates to share. Its root file is src/lib.rs by default and it does not become a program by itself.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Composer package you require.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "lifetime",
+   "term": "Lifetime",
+   "summary": "How long a reference stays valid",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "lifetime-annotation",
+    "lifetime-elision"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A lifetime is the span of the program during which a reference is valid. Most are inferred. A lifetime does not extend how long a value lives; it describes a relationship the code must already satisfy.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-a3429c070c3c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "No PHP equivalent: PHP keeps an object alive as long as any variable refers to it.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "lifetime-annotation",
+   "term": "Lifetime annotation",
+   "summary": "Names a relationship: 'a ties a returned borrow to an input",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "lifetime"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A lifetime parameter such as 'a labels how the lifetimes of references in a signature relate. It does not change how long anything lives.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-a3429c070c3c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Closer to a docblock claim the compiler verifies.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "lifetime-elision",
+   "term": "Lifetime elision",
+   "summary": "Rules that let you leave out obvious lifetime annotations",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "lifetime"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Elision is a set of rules the compiler uses to fill in lifetimes in common function signatures so you do not write them. The relationship still exists.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-d510982f31a6"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like omitting a default value that is implied by convention.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "loop",
+   "term": "loop",
+   "summary": "Repeat until break; break can return a value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "loop repeats forever until a break. break can carry a value out, so a loop can be used as an expression.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-97e022f6e597"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "while (true) with a break.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "macro",
+   "term": "Macro",
+   "summary": "Code that expands before compiling; its name ends with !",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "format-macro"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A macro is code that writes other code at compile time. Calls look like functions but end in an exclamation mark: println!, vec!, assert_eq!.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1be6b532975d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "No direct PHP equivalent. It is closer to a compile-time template than to a function call.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "main-function",
+   "term": "main",
+   "summary": "Where a Rust program starts",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "binary-crate"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Every binary crate has a function named main. The program begins running there.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-99728909f34f"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "public/index.php, for a Laravel request.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "map",
+   "term": "map",
+   "summary": "Transform each item with a closure",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "iterator"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "On an iterator, map applies a closure to each item and yields the results. It is lazy.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-83b7ec589968"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "array_map or ->map() on a collection.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "map-err",
+   "term": "map_err",
+   "summary": "Change the error inside an Err, leave Ok alone",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "result",
+    "question-mark"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "map_err on a Result applies a function to the Err value and leaves an Ok untouched. It is often used to turn a library error into your own error type.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-69430a36a7dc"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Catching an exception and rethrowing it as your own exception class.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "match",
+   "term": "match",
+   "summary": "Compare a value to patterns; run the first arm that fits",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "pattern",
+    "exhaustive-match"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "match checks a value against patterns in order and runs the arm for the first one that fits. It is an expression, and the compiler requires the arms to cover every possible value.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-f8f112588ec7"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP's match, which also returns a value but fails at run time when nothing matches.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "method",
+   "term": "Method",
+   "summary": "A function whose first parameter is self",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "associated-function"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A method is a function defined in an impl block whose first parameter is self, &self or &mut self. You call it with a dot: task.is_long().",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3ddf65e335ec"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP instance method.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "mod-declaration",
+   "term": "mod",
+   "summary": "mod name; registers a module and loads its file",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "module"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "mod billing; tells the compiler that a module named billing exists and, when no body is given, loads it from billing.rs or billing/mod.rs. A file that no mod line names is not part of the crate.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-818bba1117c1"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "What Composer's PSR-4 autoloader does for you in PHP, except you write it.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "module",
+   "term": "Module",
+   "summary": "A named group of items that controls scope and privacy",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "mod-declaration",
+    "pub"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A module groups functions, types and other modules. Modules are private by default and form a tree below the crate root.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-524a54e076b3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP namespace.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "move",
+   "term": "Move",
+   "summary": "Handing a value to a new owner; the old name is no longer usable",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "copy-trait",
+    "clone"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Assigning or passing a value that does not implement Copy moves it. The new place owns it, and using the old binding is compile error E0382.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-efa420a190fa"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP assignment copies an object handle and both names keep working. A Rust move ends the old name's access.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "move-closure",
+   "term": "move closure / async move",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A closure or async block that takes ownership of the values it captures, which a spawned task usually needs.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-52204634ddc4"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like serializing a job's payload: the task must own what it uses.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "mpsc",
+   "term": "mpsc",
+   "summary": "Many senders, one receiver",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "channel"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "mpsc stands for multi-producer, single-consumer. Tokio's mpsc::channel is bounded, so sends wait when the buffer is full.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-923c22311676"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A queue with many dispatchers and one worker.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "mut",
+   "term": "mut",
+   "summary": "Allows a binding to be changed (let mut)",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "immutable",
+    "mutable-reference"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Writing mut after let makes the binding changeable. In a reference type, &mut means a reference that may change what it points at.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2cf1c2c9540e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "An ordinary PHP $variable is always changeable. mut is Rust's explicit opt-in.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "mutable-reference",
+   "term": "Mutable reference",
+   "summary": "&mut T: access that may change the value; only one at a time",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "exclusive-access"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A mutable reference lets you change the value it points at. While one exists, no other reference to that value may be used.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-0cde3fff3206"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "An object you hold exclusively while you edit it.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "mutex",
+   "term": "Mutex",
+   "summary": "Lets one thread at a time change data by locking it",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "arc",
+    "critical-section"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A Mutex guards a value so only one thread or task can use it at a time. Locking returns a guard that unlocks when it is dropped.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-689eb12f7952"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A database lock around a read-modify-write, or Cache::lock().",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "newtype",
+   "term": "Newtype",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A struct with one field, such as TaskId(u64), that gives a plain value its own type so it cannot be mixed up with other numbers.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-5bd51617f77c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like a small value object instead of a bare int.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "none",
+   "term": "None",
+   "summary": "The Option variant with no value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "None is the Option variant that means there is no value.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-db85b68077c3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "null.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "ok",
+   "term": "Ok",
+   "summary": "The Result variant for success",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Ok(value) is the Result variant that holds the success value.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-69430a36a7dc"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A normal return.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "ok-or",
+   "term": "ok_or",
+   "summary": "Turn an Option into a Result with an error for None",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "option",
+    "result"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "ok_or converts Some(v) into Ok(v) and None into Err(the error you give it). It is how a missing value becomes a failure the caller can handle.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-db85b68077c3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "if ($x === null) { throw new ... }",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "oneshot",
+   "term": "oneshot channel",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A channel that carries exactly one value, often used to send a reply back to the task that asked.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-94b04985d12d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "No direct equivalent.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "oneshot-channel",
+   "term": "oneshot channel",
+   "summary": "A channel that carries exactly one value, one time",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "channel"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "tokio::sync::oneshot sends a single value from one task to another. It is often used to return a reply to a request message.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-94b04985d12d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A callback that can be called once.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "option",
+   "term": "Option",
+   "summary": "A value that may be missing: Some(value) or None",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "some",
+    "none"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Option<T> is the standard enum for a value that may be absent. It has two variants, Some(T) and None. Rust has no null in ordinary types, so absence is always in the type.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-db85b68077c3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "?int and null, except the type forces you to handle the missing case.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "coherence",
+   "term": "Orphan rule",
+   "summary": "You can't implement a foreign trait for a foreign type",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Rust's coherence rules say a trait implementation must live where either the trait or the type is local to your crate, so two crates cannot give conflicting implementations.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-cb56c8de64ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "You cannot make a vendor class implement a vendor interface by editing neither.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "owner",
+   "term": "Owner",
+   "summary": "The one binding responsible for a value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The owner of a value is the variable, field or collection that is responsible for it. When the owner goes out of scope, the value is dropped.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-efa420a190fa"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The place that holds the only reference you expect to be responsible for an object.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "ownership",
+   "term": "Ownership",
+   "summary": "Each value has one owner; when it goes away, so does the value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "move",
+    "borrow",
+    "drop"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Ownership is Rust's way of managing memory without a garbage collector. Each value has one owner at a time, and when the owner goes out of scope the value is dropped.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-efa420a190fa"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP counts references and frees an object when none remain. Rust decides at compile time who is responsible for each value.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "package",
+   "term": "Package",
+   "summary": "What one Cargo.toml describes: one or more crates",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "crate"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A package is a bundle of one or more crates described by a single Cargo.toml. It can contain any number of binary crates and at most one library crate.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-73e261c1a2b6"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Composer project (the thing with a composer.json).",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "page-component",
+   "term": "Page component",
+   "summary": null,
+   "origins": [
+    "omega-inertia/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "kind",
+     "body": "A React, Vue or Svelte component.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      }
+     ]
+    },
+    {
+     "role": "behavior",
+     "body": "Renders one whole page from the props it is given.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      }
+     ]
+    },
+    {
+     "role": "boundary",
+     "body": "Not a layout or a partial. A page object names exactly one page component.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      }
+     ]
+    },
+    {
+     "role": "instance",
+     "body": "`Invoices/Show`.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Blade view file, except it runs in the browser. This comparison is the author's.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "page-object",
+   "term": "Page object",
+   "summary": null,
+   "origins": [
+    "omega-inertia/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "kind",
+     "body": "A JSON object.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "parts",
+     "body": "Four required fields: `component`, `props`, `url` and `version`. Other fields appear only when they apply.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "behavior",
+     "body": "Tells the client which page component to show and what data to give it.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "boundary",
+     "body": "Not an API resource. It describes a page, not a record.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    },
+    {
+     "role": "instance",
+     "body": "`{\"component\":\"Invoices/Show\",\"props\":{\"invoiceId\":7},\"url\":\"/invoices/7\",\"version\":\"1\"}`, trimmed to the required fields.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-9ecb74d77212"
+      },
+      {
+       "key": "g-72ab75ad6416"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "panic",
+   "term": "Panic",
+   "summary": "A bug-level crash: print a message and stop the thread",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "result",
+    "unwrap"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A panic is Rust's response to an unrecoverable error. By default it prints a message and unwinds the stack. Use Result for failures you expect and panics for broken assumptions.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-0fda8668ec9d"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "An uncaught Error or a fatal error, rather than an Exception you meant to handle.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "parse",
+   "term": "parse",
+   "summary": "Turn text into another type; the result can be an Err",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "result"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "str::parse tries to convert text into the type you ask for and returns a Result, because the text might not be valid.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-e396dfe7350f"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "intval() or (int), except failure is reported, not silently converted to 0.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "partial-eq",
+   "term": "PartialEq",
+   "summary": "Lets two values be compared with ==",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "derive"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "PartialEq is the trait behind == and !=. #[derive(PartialEq)] compares two values of the same type field by field.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-5c61f4d62eb9"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "== on objects, which compares properties.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "path",
+   "term": "Path",
+   "summary": "How you name an item: billing::invoice::Invoice",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A path locates an item in the module tree, with :: between parts. It can start at the crate root with crate:: or at a name already in scope.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2be05d723d93"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A fully qualified class name such as \\App\\Billing\\Invoice.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "pattern",
+   "term": "Pattern",
+   "summary": "A shape a value is compared to, which can bind names",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A pattern describes the shape of a value. It can be a literal, a variant like Some(x), a struct form, or a wildcard, and it can bind parts of the value to names.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-b16345b6dd0b"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like array destructuring ([$a, $b] = ...), but applied to every kind of value and checked by the compiler.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "php-reference",
+   "term": "PHP reference (&$var)",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "In PHP, an ampersand makes two names refer to the same variable storage. Ordinary object assignment does not do this.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-11c416d1c3f5"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Object handles and & references are different PHP features.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "php-trait",
+   "term": "PHP trait",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A PHP language feature that copies method implementations into classes that use it.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-458a91248a86"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Code reuse, not a contract a caller can depend on.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "prelude",
+   "term": "Prelude",
+   "summary": "Standard names that are always in scope without a use line",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "std",
+    "use-declaration"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The prelude is the list of items the standard library brings into every module automatically, such as Vec, String, Option and Result.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-ef6a71444f62"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP's global namespace for built-ins like strlen and Exception.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "println-macro",
+   "term": "println!",
+   "summary": "Prints a line of text to standard output",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "format-macro",
+    "macro"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "println! formats its arguments like format! and writes the result, followed by a newline, to standard output.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-6ef59e5ae10e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "echo $text, PHP_EOL;",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "props",
+   "term": "Props",
+   "summary": null,
+   "origins": [
+    "omega-inertia/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "kind",
+     "body": "A JSON object, held in the page object's `props` field.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "behavior",
+     "body": "Carries data from a handler to a page component.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "boundary",
+     "body": "Not component state. Props come from the server with each visit.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "instance",
+     "body": "`{\"invoiceId\":7}`.",
+     "tags": [
+      "inertia"
+     ],
+     "sources": [
+      {
+       "key": "g-61b7afd86b37"
+      },
+      {
+       "key": "g-9ecb74d77212"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The array passed as the second argument to `view()` in Laravel. This comparison is the author's.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "pub",
+   "term": "pub",
+   "summary": "Makes an item visible outside its module",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "visibility"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Items are private to their module by default. pub makes a function, type, field or module visible to code outside.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-524a54e076b3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "public, with private as the default.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "queued-job",
+   "term": "Queued job",
+   "summary": "Work stored in a queue and run later by a worker",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "task"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A Laravel queued job is a class whose work is stored in a queue backend, such as a database or Redis, and run later by a worker process. A persistent queue can outlive a deploy or a restart.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-40bbb233a781"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A Tokio task is not the same: it lives only inside the running process.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "race-condition",
+   "term": "Race condition",
+   "summary": "Result depends on timing between two operations",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A race condition is a bug where the outcome depends on the order in which concurrent operations happen. Rust's types prevent data races but not every race condition.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-24f8e5844644"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Two requests that each check stock and then decrement it.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "range",
+   "term": "Range",
+   "summary": "1..4 is 1, 2, 3; 1..=4 includes 4",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A range is written with .. (excludes the end) or ..= (includes it). You can loop over one with for.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-97e022f6e597"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "range(1, 3) includes 3. Rust's 1..3 stops before 3, and 1..=3 includes it.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "reallocation",
+   "term": "Reallocation",
+   "summary": "Growing a Vec may move it to new memory",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "When a Vec runs out of room, push can allocate a larger block and move the elements. References into the old memory would then be invalid, which is why Rust refuses to keep one across a push.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-aa53bf802c71"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP arrays hide this; Rust makes the rule visible.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "reference",
+   "term": "Reference",
+   "summary": "A pointer that borrows a value: &T reads it, &mut T may change it",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "borrow",
+    "mutable-reference"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A reference points to a value without owning it. &T is a shared reference and &mut T is a mutable one. References must always point to valid data.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-0cde3fff3206"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP reference made with & aliases a variable. A Rust reference is a checked borrow of a value.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "release-build",
+   "term": "Release build",
+   "summary": "Slow to compile, optimized for speed: cargo build --release",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "debug-build"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A release build uses the release profile, which turns optimizations on (opt-level 3 by default). Compiling takes longer and the program runs faster; time programs in release mode.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-a6740218ef3c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The production deploy build, rather than the local one.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "result",
+   "term": "Result",
+   "summary": "The outcome of something that can fail: Ok(value) or Err(error)",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "ok",
+    "err",
+    "question-mark"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Result<T, E> is the standard enum for an operation that can fail. Ok(T) holds the success value and Err(E) holds the error.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-69430a36a7dc"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A function that might throw, with the possibility written into its return type.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "router",
+   "term": "Router",
+   "summary": "Maps each URL and method to a handler",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "In axum, a Router holds routes and the handler for each. Router::new().route(path, get(handler)) builds one.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-90303c2b833e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Route::get() declarations in routes/web.php.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "api-guidelines",
+   "term": "Rust API Guidelines",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Community recommendations for naming, predictability, and documentation of Rust library interfaces.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-cfa8ed191a4a"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Comparable in spirit to Laravel's naming conventions.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "rustc",
+   "term": "rustc",
+   "summary": "The Rust compiler (Cargo calls it for you)",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "rustc is the Rust compiler. Most of the time Cargo runs it with the right options, but you can call it directly on a single file.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-acceb321b126"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "There is no PHP equivalent, because PHP is interpreted. The nearest comparison is the engine that parses your file.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "scope",
+   "term": "Scope",
+   "summary": "The region of code where a name is valid",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A scope is the part of a program in which a binding is valid. When a binding's scope ends, its value is dropped.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-efa420a190fa"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP function or block scope.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "self-type",
+   "term": "Self / self",
+   "summary": "Self is the current type; self is the current value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Inside an impl block, Self names the type being implemented, and self is the value a method was called on. &self borrows it to read, &mut self borrows it to change.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3ddf65e335ec"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "self and $this, with static::.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "sender-receiver",
+   "term": "Sender / Receiver",
+   "summary": "The two ends of a channel",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "channel"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The Sender puts messages into a channel and the Receiver takes them out. A channel stays open while any Sender exists, so a forgotten Sender can keep a receiving loop waiting.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-05ca5e93b468"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The dispatcher and the worker.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "serde",
+   "term": "Serde",
+   "summary": "A library for turning Rust data into formats like JSON, and back",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "serialize-deserialize"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Serde is a framework for serializing and deserializing Rust data structures. Deriving Serialize or Deserialize lets a type be converted to and from formats such as JSON.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-c5ae55f3a8b5"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "json_encode and json_decode, plus the validation you would have done on the array.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "serialize-deserialize",
+   "term": "Serialize / Deserialize",
+   "summary": "Turn a value into text/bytes, or turn it back into a value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "serde",
+    "json"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Serializing converts a value to a format such as JSON. Deserializing parses that format back into a typed value, and fails when the shape is wrong.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-5ab4aef4154c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "json_encode() and json_decode() into a typed object.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "service-container",
+   "term": "Service container",
+   "summary": "Laravel's tool for building objects and injecting their dependencies",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "dependency-injection",
+    "service-provider"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The Laravel service container is a tool for managing class dependencies and performing dependency injection. You bind interfaces to implementations and it resolves a class and its constructor arguments for you.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-d261ab467bda"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "In Rust you usually assemble the same objects by hand in main. Episode 9 compares the two.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "service-provider",
+   "term": "Service provider",
+   "summary": "Where a Laravel app registers container bindings and boots services",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Service providers are the central place where a Laravel application is bootstrapped. Most register container bindings and may boot other services.",
+     "tags": [
+      "laravel"
+     ],
+     "sources": [
+      {
+       "key": "g-b5cd1c97bcb5"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Rust's nearest equivalent is the wiring code in main or a function that builds the application.",
+     "tags": [
+      "rust"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "service-oneshot",
+   "term": "ServiceExt::oneshot",
+   "summary": "Send one request into a router in a test, with no network",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "router",
+    "unit-test"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "tower's ServiceExt::oneshot calls a service once with a request and returns the response. Tests use it to exercise an axum Router without opening a port.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-911382b27552"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Laravel's $this->postJson(...) feature tests.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "shadowing",
+   "term": "Shadowing",
+   "summary": "A new let with the same name hides the old binding",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Writing let again with an existing name creates a new variable that hides the earlier one. It can have a different type, unlike changing a mut variable.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-2cf1c2c9540e"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like reusing a variable name in a nested function scope, except it happens in the same block.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "shared-reference",
+   "term": "Shared reference (&T)",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Read access that many borrowers may hold at once while no exclusive borrow is live.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-0cde3fff3206"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "There is no PHP keyword for read-only access to an object.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "function-signature",
+   "term": "Signature",
+   "summary": "A function's name, parameter types and return type",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The signature is everything a caller needs to know to use a function: its parameter types and its return type. Rust checks calls against the signature, never against the body.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1ccefa1501ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP method signature plus its docblock, except the compiler enforces all of it.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "slice",
+   "term": "Slice",
+   "summary": "A borrowed view of part of an array or Vec: &[T]",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "array",
+    "vec"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A slice is a reference to a contiguous run of elements. It does not own them. Functions take &[T] so they accept both arrays and Vecs.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-15c1cd576947"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like array_slice(), except nothing is copied.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "some",
+   "term": "Some",
+   "summary": "The Option variant holding a value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Some(value) is the Option variant that holds a value.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-db85b68077c3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A non-null value.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "spawn",
+   "term": "spawn",
+   "summary": "Start a task running alongside the current one",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "join-handle",
+    "task"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "tokio::spawn takes a future, schedules it as a new task, and returns a JoinHandle straight away. The task's future must own what it uses, since it may outlive the function that spawned it.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-04b02ce586b8"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Roughly dispatch(), minus the durable queue.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "stable-identity",
+   "term": "Stable identity",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An identifier that keeps naming the same item after a collection is reordered or edited, unlike a position index.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-aa53bf802c71"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like using a model's primary key instead of its position in a collection.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "stack-heap",
+   "term": "Stack and heap",
+   "summary": "Two places memory lives: fast fixed-size stack, flexible heap",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The stack stores values of known fixed size in order and is fast. The heap holds data whose size can change, found through a pointer. A String keeps its characters on the heap.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-efa420a190fa"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP's engine manages this for you.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "app-state",
+   "term": "State",
+   "summary": "Shared application data given to every handler",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "arc"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "State is data attached to a Router with with_state and read in handlers through the State extractor. The state type must be Clone, so shared data is usually wrapped in an Arc.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-b37a60b21235"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A service resolved from the container and injected into a controller.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "state-machine",
+   "term": "State machine enum",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "An enum whose variants are the allowed states and whose methods only permit the allowed transitions, returning an error otherwise.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-455bfb57c61c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Replaces a status string column checked by convention.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "statement",
+   "term": "Statement",
+   "summary": "An instruction that returns no value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "expression"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A statement performs an action and does not produce a value. A let binding is a statement, and so is an expression followed by a semicolon.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1ccefa1501ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A line of PHP that ends with a semicolon.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "std",
+   "term": "std",
+   "summary": "Rust's standard library crate, always available",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "prelude"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "std is the standard library. It is a crate that every package can use without listing it in Cargo.toml. Items live in modules such as std::collections.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-cf9b25112da5"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "PHP's built-in functions and classes, but organized in modules you import.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "env-args",
+   "term": "std::env::args",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Returns the program's command-line arguments, starting with the program name.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-5e8acd6eff3c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like $argv, without Artisan's signature parsing.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "stderr-stdout",
+   "term": "stdout / stderr",
+   "summary": "Two output streams: normal results, and errors/diagnostics",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "stdout is the normal output stream and stderr is the diagnostics stream. println! writes to stdout and eprintln! writes to stderr.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-dfbf507d2bdf"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "STDOUT and STDERR in PHP's CLI.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "string",
+   "term": "String",
+   "summary": "Text your program owns, and can grow",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "str-slice"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "String is an owned, growable, UTF-8 text type. Create one with String::from or .to_string(). It is the type to use when a struct must keep its own text.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-98740a6858a4"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP string, with the extra fact that exactly one place owns it.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "struct",
+   "term": "Struct",
+   "summary": "A named group of typed fields",
+   "origins": [
+    "rust-series/glossary.json",
+    "omega-inertia/glossary.json"
+   ],
+   "see_also": [
+    "field",
+    "impl-block"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A struct bundles related values, each field with a name and a type. You add behavior with an impl block.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3b184e029b51"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP class used as a data holder, with no inheritance and no hidden state.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    },
+    {
+     "role": "kind",
+     "body": "A Rust type, defined with the keyword `struct`.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3b184e029b51"
+      }
+     ]
+    },
+    {
+     "role": "parts",
+     "body": "Named fields, each with its own type. The definition fixes how many.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3b184e029b51"
+      }
+     ]
+    },
+    {
+     "role": "behavior",
+     "body": "Groups related values under one name.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3b184e029b51"
+      }
+     ]
+    },
+    {
+     "role": "boundary",
+     "body": "Not a tuple. A tuple's values are told apart by position; a struct's values are named.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3b184e029b51"
+      }
+     ]
+    },
+    {
+     "role": "instance",
+     "body": "`Invoice { id: 7, total_cents: 1200 }`.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-3b184e029b51"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP class with typed public properties and no methods. This comparison is the author's.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "tail-expression",
+   "term": "Tail expression",
+   "summary": "The last line without a semicolon is the block's value",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "unit-type"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "If a block ends with an expression and no semicolon, that expression is the block's value. For a function body, it is the return value. Adding a semicolon turns it into a statement and the function returns ().",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1ccefa1501ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like an arrow function's body, where the expression is the result.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "task",
+   "term": "Task",
+   "summary": "A unit of async work the runtime schedules, like a light thread",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "spawn",
+    "join-handle"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A task is a lightweight unit of asynchronous work scheduled by the runtime. tokio::spawn starts one. A task lives inside your process, so unlike a persisted queue job it does not survive a restart.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-a9aa66b749e2"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Not a Laravel queued job. A Laravel job can be stored in a queue and survive a restart; a Tokio task cannot.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "test-double",
+   "term": "Test double (fake)",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A substitute implementation used in a test. It proves the caller works with that substitute, not that the production implementation works.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-5af360e0dc3b"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like Queue::fake() or a mock bound in the container.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "to-owned",
+   "term": "to_owned",
+   "summary": "Make an owned copy of borrowed data",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "string",
+    "str-slice"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "to_owned, to_string and String::from each create an owned value from borrowed data, for example a String from a &str.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-98740a6858a4"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Casting a literal into a new string you can keep.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "tokio",
+   "term": "Tokio",
+   "summary": "A popular async runtime for Rust",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "async-runtime",
+    "task"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Tokio is a library that provides an asynchronous runtime, with a task scheduler, timers, networking, channels and tools such as spawn.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-127972e49b8a"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like a language-level queue worker and event loop in one, living inside your process.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "tokio-spawn",
+   "term": "tokio::spawn",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Starts a task on the Tokio runtime in the same process. The task is not persisted and is lost if the process stops.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-04b02ce586b8"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Unlike dispatch() to a database or Redis queue, nothing records the work outside the process.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "trait",
+   "term": "Trait",
+   "summary": "A named set of abilities that types can implement",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "trait-bound",
+    "trait-object"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A trait defines behavior that several types can share. A type opts in with impl Trait for Type, and generic code can require a trait through a bound. A trait is not a PHP trait: it is nearer to an interface.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-cb56c8de64ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP interface, not a PHP trait. Rust's traits describe a contract; they do not copy code into a class.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "trait-bound",
+   "term": "Trait bound",
+   "summary": "A requirement on a generic type: T: Executor",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "generic",
+    "trait"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A trait bound says a generic type must implement a trait, as in impl<E: Executor> Runner<E>. It restricts what types are allowed and what the generic code may do with them.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-cb56c8de64ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A type hint on an interface, checked when the code compiles.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "trait-object",
+   "term": "Trait object",
+   "summary": "A value used through a trait, not its concrete type: &dyn Trait",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "trait"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A trait object, written dyn Trait behind a pointer, lets code call trait methods on values whose concrete type is decided at run time. It uses dynamic dispatch.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-6b41475906a1"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Typing a parameter as an interface and passing any implementation.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "tuple",
+   "term": "Tuple",
+   "summary": "A fixed group of values, possibly of different types",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A tuple joins a fixed number of values, each with its own type. You read parts by position, such as pair.0.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-045b2c3465dd"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A small positional array, such as [$name, $count].",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "type-inference",
+   "term": "Type inference",
+   "summary": "The compiler works out a type from how the value is used",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "You often leave out types because the compiler infers them. Where more than one type would fit, you must write one.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-045b2c3465dd"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Closer to a static analysis tool like PHPStan inferring types than to PHP's runtime typing.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "unit-type",
+   "term": "Unit ()",
+   "summary": "The empty value (): what a function returns when it returns nothing",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "() is the unit type. It has one value and carries no information. A function with no return type returns ().",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-1ccefa1501ba"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "void.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "unit-test",
+   "term": "Unit test",
+   "summary": "A small test function marked #[test] that runs with cargo test",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "assert-macro"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A unit test is a function marked #[test] that checks one piece of code. Unit tests usually live in the same file, inside a module marked #[cfg(test)].",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-96e1370cf1e0"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHPUnit test method.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "unwrap",
+   "term": "unwrap",
+   "summary": "Take the value out, or panic if it is missing",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "expect",
+    "panic"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "unwrap returns the inside of a Some or Ok. On a None or Err it panics. It is fine in quick experiments and tests, or when you can show the value must exist.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-db85b68077c3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Casting away nullability with an assertion; the PHP version would be a null dereference at run time.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "unwrap-or",
+   "term": "unwrap_or",
+   "summary": "Take the value, or use a default",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "unwrap_or returns the inside of a Some or Ok, or the default you pass. Choosing the default is a design decision.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-db85b68077c3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The ?? operator.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "use-declaration",
+   "term": "use",
+   "summary": "Bring a name into scope so you can type it shorter",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "path"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "use std::collections::HashMap; makes HashMap usable without its full path in that scope. It changes how you refer to an item, not where the item lives.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-b64919896bbb"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "use App\\Billing\\Invoice;",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "usize",
+   "term": "usize",
+   "summary": "Unsigned integer sized for lengths and positions",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "integer-type"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "usize is an unsigned integer as wide as a pointer on the target machine. Collection lengths and indexes use it.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-045b2c3465dd"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The type of count($array) and of array positions, without negatives.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "constructor-validation",
+   "term": "Validating constructor",
+   "summary": null,
+   "origins": [
+    "curation/terms.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A function such as RunRequest::new that returns Result so an invalid value can never be constructed.",
+     "tags": [],
+     "sources": [
+      {
+       "key": "g-cfa8ed191a4a"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "Like validating in a value object's constructor and throwing, but the failure is in the return type.",
+     "tags": [],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "variant",
+   "term": "Variant",
+   "summary": "One of the possible forms of an enum",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A variant is one named case of an enum, such as Pending or Finished(0). It may carry no data, a tuple of data, or named fields.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-455bfb57c61c"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP enum case, except it can carry data.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "vec",
+   "term": "Vec",
+   "summary": "A growable list of one type",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Vec<T> is a growable list that stores elements of one type next to each other in memory. push adds to the end, get returns an Option, and [] panics if the position is out of range.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-aa53bf802c71"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP list-style array.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "visibility",
+   "term": "Visibility",
+   "summary": "Who can see an item: private unless marked pub",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [
+    "pub"
+   ],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "Rust privacy works at the module level: code can use an item if it sits in the same module or a descendant of the module that defines it, or if the item is pub.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-524a54e076b3"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "private, protected and public, but per module, not per class.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "warning",
+   "term": "Warning",
+   "summary": "A compiler note that does not stop the build",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "A warning flags something suspicious, such as an unused variable. The program still builds. Read warnings and fix them.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-459648345f50"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "A PHP warning or notice, but reported at compile time.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "while-loop",
+   "term": "while loop",
+   "summary": "Repeat while a condition is true",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "while checks its condition before each pass and stops when it is false. The condition must be a bool.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-97e022f6e597"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "while.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "slug": "wildcard-pattern",
+   "term": "Wildcard _",
+   "summary": "_ matches anything and ignores it",
+   "origins": [
+    "rust-series/glossary.json"
+   ],
+   "see_also": [],
+   "statements": [
+    {
+     "role": "definition",
+     "body": "The underscore pattern matches any value without binding it. It is how a match gets a catch-all arm.",
+     "tags": [
+      "rust"
+     ],
+     "sources": [
+      {
+       "key": "g-b16345b6dd0b"
+      }
+     ]
+    },
+    {
+     "role": "analogue",
+     "body": "The default arm of a PHP match or switch.",
+     "tags": [
+      "php"
+     ],
+     "sources": []
+    }
+   ]
+  }
+ ]
+}
