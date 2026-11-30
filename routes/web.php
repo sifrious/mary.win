@@ -14,6 +14,7 @@ use App\Models\ArticleVocabulary;
 use App\Models\RepositoryArticle;
 use App\Models\RepositoryToRead;
 use App\Models\ResearchSource;
+use App\Patterns\PatternLibrary;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
@@ -56,6 +57,36 @@ Route::view('/rusty/inertia/the-root-document', 'rusty.inertia.the-root-document
 Route::view('/rusty/inertia/error-pages', 'rusty.inertia.error-pages')->name('rusty.inertia.error-pages');
 Route::view('/rusty/inertia/infinite-scroll', 'rusty.inertia.infinite-scroll')->name('rusty.inertia.infinite-scroll');
 Route::view('/rusty/inertia/glossary', 'rusty.inertia.glossary')->name('rusty.inertia.glossary');
+
+// PATTERNS: an index and one page per design pattern the talks address.
+// Read from resources/patterns/*.php by PatternLibrary. No database, no session.
+Route::get('/patterns', function (PatternLibrary $library) {
+    return view('patterns.index', [
+        'families' => $library->byFamily(),
+        'byTalk' => $library->byTalk(),
+        'talks' => $library->talks(),
+        'cited' => $library->citedSources(),
+    ]);
+})
+    ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, ValidateCsrfToken::class])
+    ->name('patterns.index');
+
+Route::get('/patterns/{slug}', function (PatternLibrary $library, string $slug) {
+    $pattern = $library->find($slug);
+
+    abort_if($pattern === null, 404);
+
+    return view('patterns.show', [
+        'slug' => $slug,
+        'pattern' => $pattern,
+        'patterns' => $library->all(),
+        'talks' => $library->talks(),
+        'sources' => $library->sources(),
+    ]);
+})
+    ->where('slug', '[a-z0-9-]+')
+    ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, ValidateCsrfToken::class])
+    ->name('patterns.show');
 
 // TALKS — LOVED: the whole list, not just the three the home page deals out.
 Route::get('/talks/loved', function () {
