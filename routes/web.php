@@ -58,6 +58,26 @@ Route::view('/rusty/inertia/error-pages', 'rusty.inertia.error-pages')->name('ru
 Route::view('/rusty/inertia/infinite-scroll', 'rusty.inertia.infinite-scroll')->name('rusty.inertia.infinite-scroll');
 Route::view('/rusty/inertia/glossary', 'rusty.inertia.glossary')->name('rusty.inertia.glossary');
 
+// RUSTY: Rust tutorials for Laravel developers. Public and indexed.
+Route::view('/rusty', 'rusty.index')->name('rusty');
+Route::redirect('/rusty/laravel-to-rust', '/rusty');
+Route::view('/rusty/laravel-to-rust/01-why-rust-feels-hard-to-php-developers', 'rusty.laravel-to-rust.01-why-rust-feels-hard-to-php-developers')->name('rusty.laravel-to-rust.01-why-rust-feels-hard-to-php-developers');
+Route::view('/rusty/laravel-to-rust/02-ownership-without-jargon', 'rusty.laravel-to-rust.02-ownership-without-jargon')->name('rusty.laravel-to-rust.02-ownership-without-jargon');
+Route::view('/rusty/laravel-to-rust/03-borrowing-passing-values-without-losing-them', 'rusty.laravel-to-rust.03-borrowing-passing-values-without-losing-them')->name('rusty.laravel-to-rust.03-borrowing-passing-values-without-losing-them');
+Route::view('/rusty/laravel-to-rust/04-the-borrow-checker-as-design-feedback', 'rusty.laravel-to-rust.04-the-borrow-checker-as-design-feedback')->name('rusty.laravel-to-rust.04-the-borrow-checker-as-design-feedback');
+Route::view('/rusty/laravel-to-rust/05-lifetimes-without-mysticism', 'rusty.laravel-to-rust.05-lifetimes-without-mysticism')->name('rusty.laravel-to-rust.05-lifetimes-without-mysticism');
+Route::view('/rusty/laravel-to-rust/06-option-instead-of-null', 'rusty.laravel-to-rust.06-option-instead-of-null')->name('rusty.laravel-to-rust.06-option-instead-of-null');
+Route::view('/rusty/laravel-to-rust/07-result-instead-of-exceptions', 'rusty.laravel-to-rust.07-result-instead-of-exceptions')->name('rusty.laravel-to-rust.07-result-instead-of-exceptions');
+Route::view('/rusty/laravel-to-rust/08-traits-versus-php-interfaces', 'rusty.laravel-to-rust.08-traits-versus-php-interfaces')->name('rusty.laravel-to-rust.08-traits-versus-php-interfaces');
+Route::view('/rusty/laravel-to-rust/09-dependency-assembly-versus-service-container-resolution', 'rusty.laravel-to-rust.09-dependency-assembly-versus-service-container-resolution')->name('rusty.laravel-to-rust.09-dependency-assembly-versus-service-container-resolution');
+Route::view('/rusty/laravel-to-rust/10-collections-and-iterators', 'rusty.laravel-to-rust.10-collections-and-iterators')->name('rusty.laravel-to-rust.10-collections-and-iterators');
+Route::view('/rusty/laravel-to-rust/11-laravel-jobs-versus-async-rust', 'rusty.laravel-to-rust.11-laravel-jobs-versus-async-rust')->name('rusty.laravel-to-rust.11-laravel-jobs-versus-async-rust');
+Route::view('/rusty/laravel-to-rust/12-shared-mutable-state-arc-mutex-and-channels', 'rusty.laravel-to-rust.12-shared-mutable-state-arc-mutex-and-channels')->name('rusty.laravel-to-rust.12-shared-mutable-state-arc-mutex-and-channels');
+Route::view('/rusty/laravel-to-rust/13-eloquent-brain-versus-rust-data-modeling', 'rusty.laravel-to-rust.13-eloquent-brain-versus-rust-data-modeling')->name('rusty.laravel-to-rust.13-eloquent-brain-versus-rust-data-modeling');
+Route::view('/rusty/laravel-to-rust/14-artisan-versus-cargo-and-custom-commands', 'rusty.laravel-to-rust.14-artisan-versus-cargo-and-custom-commands')->name('rusty.laravel-to-rust.14-artisan-versus-cargo-and-custom-commands');
+Route::view('/rusty/laravel-to-rust/15-build-a-laravel-style-application-in-rust', 'rusty.laravel-to-rust.15-build-a-laravel-style-application-in-rust')->name('rusty.laravel-to-rust.15-build-a-laravel-style-application-in-rust');
+Route::view('/rusty/laravel-to-rust/16-what-laravels-developer-experience-can-teach-rust', 'rusty.laravel-to-rust.16-what-laravels-developer-experience-can-teach-rust')->name('rusty.laravel-to-rust.16-what-laravels-developer-experience-can-teach-rust');
+
 // PATTERNS: an index and one page per design pattern the talks address.
 // Read from resources/patterns/*.php by PatternLibrary. No database, no session.
 Route::get('/patterns', function (PatternLibrary $library) {
