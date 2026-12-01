@@ -78,6 +78,21 @@ Route::view('/rusty/laravel-to-rust/14-artisan-versus-cargo-and-custom-commands'
 Route::view('/rusty/laravel-to-rust/15-build-a-laravel-style-application-in-rust', 'rusty.laravel-to-rust.15-build-a-laravel-style-application-in-rust')->name('rusty.laravel-to-rust.15-build-a-laravel-style-application-in-rust');
 Route::view('/rusty/laravel-to-rust/16-what-laravels-developer-experience-can-teach-rust', 'rusty.laravel-to-rust.16-what-laravels-developer-experience-can-teach-rust')->name('rusty.laravel-to-rust.16-what-laravels-developer-experience-can-teach-rust');
 
+// RUSTY: Rust design patterns. Public and indexed.
+Route::view('/rusty/design-patterns', 'rusty.design-patterns.index')->name('rusty.design-patterns');
+Route::view('/rusty/design-patterns/01-composition-root', 'rusty.design-patterns.01-composition-root')->name('rusty.design-patterns.01-composition-root');
+Route::view('/rusty/design-patterns/02-builders', 'rusty.design-patterns.02-builders')->name('rusty.design-patterns.02-builders');
+Route::view('/rusty/design-patterns/03-newtypes', 'rusty.design-patterns.03-newtypes')->name('rusty.design-patterns.03-newtypes');
+Route::view('/rusty/design-patterns/04-typestate', 'rusty.design-patterns.04-typestate')->name('rusty.design-patterns.04-typestate');
+Route::view('/rusty/design-patterns/05-commands', 'rusty.design-patterns.05-commands')->name('rusty.design-patterns.05-commands');
+Route::view('/rusty/design-patterns/06-functional-core', 'rusty.design-patterns.06-functional-core')->name('rusty.design-patterns.06-functional-core');
+Route::view('/rusty/design-patterns/07-strategy', 'rusty.design-patterns.07-strategy')->name('rusty.design-patterns.07-strategy');
+Route::view('/rusty/design-patterns/08-enums', 'rusty.design-patterns.08-enums')->name('rusty.design-patterns.08-enums');
+Route::view('/rusty/design-patterns/09-typed-results', 'rusty.design-patterns.09-typed-results')->name('rusty.design-patterns.09-typed-results');
+Route::view('/rusty/design-patterns/10-actors', 'rusty.design-patterns.10-actors')->name('rusty.design-patterns.10-actors');
+Route::view('/rusty/design-patterns/11-adapters', 'rusty.design-patterns.11-adapters')->name('rusty.design-patterns.11-adapters');
+Route::view('/rusty/design-patterns/12-raii', 'rusty.design-patterns.12-raii')->name('rusty.design-patterns.12-raii');
+
 // PATTERNS: an index and one page per design pattern the talks address.
 // Read from resources/patterns/*.php by PatternLibrary. No database, no session.
 Route::get('/patterns', function (PatternLibrary $library) {
