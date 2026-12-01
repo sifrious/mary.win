@@ -97,6 +97,8 @@ test('the learn page renders and keeps the public-page promises', function () {
         ->assertSee('tuitor_check')
         ->assertSee('tuitor_notes')
         ->assertSee('Met with hints.')
+        ->assertSee('TUITOR, IN ALPHA')
+        ->assertSee('only when you confirm one')
         ->getContent();
 
     foreach (['courses', 'notes', 'start', 'next', 'run', 'answer', 'check', 'hint', 'ask', 'progress'] as $command) {
