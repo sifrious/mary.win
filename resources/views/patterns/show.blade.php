@@ -87,6 +87,7 @@
                 <div class="wr-header__right">
                     <nav class="wr-nav" aria-label="Primary">
                         <a href="{{ route('home') }}#talks">TALKS</a>
+                        <a href="{{ route('rusty') }}">RUST</a>
                         <a href="{{ route('home') }}#games">GAMES</a>
                         <a href="{{ route('home') }}#me">ME</a>
                     </nav>

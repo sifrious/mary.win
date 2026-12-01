@@ -79,6 +79,7 @@
                 <div class="wr-header__right">
                     <nav class="wr-nav" aria-label="Primary">
                         <a href="#talks">TALKS</a>
+                        <a href="{{ route('rusty') }}">RUST</a>
                         <a href="#games">GAMES</a>
                         <a href="#me">ME</a>
                     </nav>
