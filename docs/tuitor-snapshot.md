@@ -34,9 +34,17 @@ The gate is a config flag, not a signed-in check, because mary.win has open regi
 
 ## Install and catalog commands
 
-There is no public download or catalog yet (Linear MME-8169). The pages print the install command and the `export TUITOR_CATALOG=...` line only when both `TUITOR_INSTALL_COMMAND` and `TUITOR_CATALOG` are set. The lesson pages' Try it in tuitor commands follow the same rule, because `tuitor start <pack>` by name needs the catalog. While either is blank, the pages say "There's no install command yet. It comes with tuitor's first public release." (`App\Tuitor\Install::COMING`) and name the lesson's pack instead of printing commands.
+There is no public download yet (Linear MME-8169). The pages print the install command, and the lesson pages print their Try it in tuitor commands, only when `TUITOR_INSTALL_COMMAND` is set. While it is blank, the pages say "There's no install command yet. It comes with tuitor's first public release." (`App\Tuitor\Install::COMING`) and name the lesson's pack instead of printing commands.
 
-`TUITOR_INSTALL_COMMAND` is shown exactly as written, as one block. `TUITOR_CATALOG` is the catalog's base address, the same value a learner puts in their own `TUITOR_CATALOG`.
+tuitor has a built-in catalog address (`https://tuitor.dev/catalog`, `PackStore::DEFAULT_CATALOG` in sifrious/vanilla-php-reference PR #81), so `tuitor start <pack>` finds packs by name with no setting. `TUITOR_CATALOG` here is optional. When set, the pages add an `export TUITOR_CATALOG=...` line that points tuitor at that catalog instead.
+
+`TUITOR_INSTALL_COMMAND` is shown exactly as written, as one block. Once tuitor.dev serves the PHAR (sifrious/vanilla-php-reference, `GET /download/tuitor.phar`), the intended value is Composer-style:
+
+```
+curl -fsSL https://tuitor.dev/download/tuitor.phar -o tuitor && chmod +x tuitor && sudo mv tuitor /usr/local/bin/tuitor
+```
+
+Set it only after that URL returns the PHAR.
 
 ## Refresh the snapshot
 

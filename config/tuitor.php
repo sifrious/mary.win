@@ -5,15 +5,16 @@ return [
     /*
     | The tuitor pages (/tuitor). See docs/tuitor-snapshot.md.
     |
-    | install_command and catalog are blank until tuitor has a public release
-    | (Linear MME-8169). While either is blank the pages say install
-    | instructions are coming instead of printing a command that can't work.
+    | install_command is blank until tuitor has a public release (Linear
+    | MME-8169). While it is blank the pages say install instructions are
+    | coming instead of printing a command that can't work. catalog is
+    | optional: tuitor has a built-in catalog address.
     */
 
     // The one command that installs tuitor, shown as written.
     'install_command' => env('TUITOR_INSTALL_COMMAND'),
 
-    // The public catalog address (a URL), the value a learner puts in TUITOR_CATALOG.
+    // Optional: a catalog address (a URL) to use instead of tuitor's built-in one.
     'catalog' => env('TUITOR_CATALOG'),
 
     // Draft courses (any item not approved) are hidden unless this is on.

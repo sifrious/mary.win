@@ -87,7 +87,7 @@ const TUITOR_DEMO_ITEMS = ['course.json', 'notes/01-first.md', 'notes/02-second.
 test('the learn page renders and keeps the public-page promises', function () {
     $html = $this->get('/tuitor')->assertOk()
         ->assertSee('Lessons that check your work in')
-        ->assertSee('<code>$other = $action</code> looked like a copy.', false)
+        ->assertSee('<code>$other = $action</code> looks like a copy.', false)
         ->assertSee('So the check passes.')
         ->assertSee('A course appears here once every part of it is approved.')
         ->assertDontSee('Drafts appear too')
@@ -153,20 +153,40 @@ test('with no install command or catalog, no page prints an install command', fu
         ->assertDontSee('tuitor answer s1');
 });
 
-test('one of the two settings alone is not enough', function (?string $command, ?string $catalog) {
-    config(['tuitor.install_command' => $command, 'tuitor.catalog' => $catalog]);
+test('without an install command the pages print no commands, even with a catalog set', function (?string $command, ?string $catalog) {
+    config(['tuitor.install_command' => $command, 'tuitor.catalog' => $catalog, 'tuitor.show_drafts' => true]);
 
     $this->get('/tuitor')->assertOk()
         ->assertSee(Install::COMING)
-        ->assertDontSee('brew install example/tap/tuitor')
         ->assertDontSee('export TUITOR_CATALOG');
+
+    $this->get('/tuitor/laravel-to-rust/laravel-to-rust-01')->assertOk()
+        ->assertDontSee('tuitor start laravel-to-rust-01@1');
 })->with([
-    'command only' => ['brew install example/tap/tuitor', null],
     'catalog only' => [null, 'https://catalog.example.test/tuitor'],
     'blank strings' => ['  ', ''],
 ]);
 
-test('with both set, the pages print the install command, the catalog and the lesson commands', function () {
+test('the install command alone is enough, because tuitor has a built-in catalog', function () {
+    config([
+        'tuitor.install_command' => 'brew install example/tap/tuitor',
+        'tuitor.catalog' => null,
+        'tuitor.show_drafts' => true,
+    ]);
+
+    $this->get('/tuitor')->assertOk()
+        ->assertDontSee(Install::COMING)
+        ->assertSee('brew install example/tap/tuitor')
+        ->assertDontSee('export TUITOR_CATALOG')
+        ->assertSee("brew install example/tap/tuitor\nmkdir my-lesson", false);
+
+    $this->get('/tuitor/laravel-to-rust/laravel-to-rust-01')->assertOk()
+        ->assertDontSee(Install::COMING)
+        ->assertSee('tuitor start laravel-to-rust-01@1')
+        ->assertSee('tuitor answer s1');
+});
+
+test('with a catalog set too, the pages add the line that points tuitor at it', function () {
     config([
         'tuitor.install_command' => 'brew install example/tap/tuitor',
         'tuitor.catalog' => 'https://catalog.example.test/tuitor',
@@ -176,7 +196,7 @@ test('with both set, the pages print the install command, the catalog and the le
     $this->get('/tuitor')->assertOk()
         ->assertDontSee(Install::COMING)
         ->assertSee('brew install example/tap/tuitor')
-        ->assertSee('export TUITOR_CATALOG=https://catalog.example.test/tuitor');
+        ->assertSee("brew install example/tap/tuitor\nexport TUITOR_CATALOG=https://catalog.example.test/tuitor\nmkdir my-lesson", false);
 
     $this->get('/tuitor/laravel-to-rust/laravel-to-rust-01')->assertOk()
         ->assertDontSee(Install::COMING)

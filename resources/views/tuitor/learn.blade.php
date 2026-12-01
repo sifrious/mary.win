@@ -16,7 +16,7 @@
         <div class="wr-wrap wr-hero__inner">
             <p class="wr-entry"><span class="wr-dot" aria-hidden="true"></span>TUITOR</p>
             <h1 class="wr-display wr-hero__title tt-title">Lessons that check your work in <span class="wr-grad">your own project.</span></h1>
-            <p class="wr-hero__lede"><code>$other = $action</code> looked like a copy. It was one line with one equals sign, and PHP raised no objection. Then <code>tuitor check</code> reported that both variables held a handle to one object.</p>
+            <p class="wr-hero__lede"><code>$other = $action</code> looks like a copy. It's one line with one equals sign, and PHP raises no objection. Then <code>tuitor check</code> reports that both variables hold a handle to one object.</p>
             <p class="wr-hero__lede">tuitor is a command-line tutor for PHP and Laravel developers. Each lesson sets standards, and you meet them in your own project, with the AI assistant you already use connected on your machine. tuitor uploads nothing.</p>
             <div class="wr-hero__actions">
                 <a href="#install" class="wr-btn wr-btn--cta">{{ $install->ready() ? 'INSTALL TUITOR' : 'GET STARTED' }}</a>
@@ -45,11 +45,11 @@
             </li>
             <li class="tt-feature">
                 <h3>Hints that point back into the lesson</h3>
-                <p>When you're stuck, a failed check, <code>tuitor hint</code> and <code>tuitor ask</code> each quote the passage of the lesson that teaches the standard. Your next move is a passage to reread, not a guess.</p>
+                <p>When you're stuck, a failed check, <code>tuitor hint</code> and <code>tuitor ask</code> each point you to the passage of the lesson that teaches the standard. Your next move is a passage to reread, not a guess.</p>
             </li>
             <li class="tt-feature">
                 <h3>Nothing uploaded</h3>
-                <p>Your code, your answers and every attempt stay in a <code>.tuitor</code> folder inside your project. The only request tuitor sends out is for a pack from the catalog.</p>
+                <p>Your code, your answers and every attempt stay in a <code>.tuitor</code> folder inside your project. The only requests tuitor sends out go to the catalog.</p>
             </li>
             <li class="tt-feature">
                 <h3>Works offline once a lesson is kept</h3>
@@ -102,24 +102,23 @@
         </div>
     </section>
 
-    {{-- ============ CALL TO ACTION: commands only when install and catalog are configured ============ --}}
+    {{-- ============ CALL TO ACTION: commands only when the install command is configured ============ --}}
     <section class="wr-wrap tt-section" id="install">
         <p class="wr-entry tt-slot"><em>[pun slot]</em></p>
         <h2 class="wr-display wr-display--h2">Get <span class="wr-em">started.</span></h2>
         @if ($install->ready())
             <div class="tt-prose">
-                <p>Take a look at the commands below: install tuitor, tell it where the catalog is, then start a lesson in an empty directory. Each lesson's page names its pack.</p>
+                <p>Take a look at the commands below: install tuitor, then start a lesson in an empty directory. Each lesson's page names its pack.</p>
                 <pre><code>{{ $install->command() }}
+@if ($install->hasCatalog())
 {{ $install->catalogLine() }}
+@endif
 mkdir my-lesson &amp;&amp; cd my-lesson
 tuitor start &lt;pack&gt;
 tuitor next</code></pre>
             </div>
         @else
             @include('tuitor.partials.coming')
-            <div class="tt-prose">
-                <p>Starting a lesson by name needs the public catalog too, and its address comes with that release.</p>
-            </div>
         @endif
     </section>
 
@@ -129,7 +128,7 @@ tuitor next</code></pre>
         <div class="tt-prose">
             <p>Start each lesson's pack in an empty directory of its own, because each pack copies its own starting files into it.</p>
             <p>Each lesson names the tools it needs. <code>tuitor start</code> checks for each one and, when one is missing or too old, names it and starts nothing. The Rust lessons need <code>cargo</code>.</p>
-            <p><code>TUITOR_CATALOG</code> tells tuitor where to find packs by name. Run <code>tuitor</code> with no command, in a terminal, for a guided session that offers the same steps.</p>
+            <p><code>tuitor start</code> finds a pack by name in tuitor's catalog. <code>TUITOR_CATALOG</code> points it at a different one. Run <code>tuitor</code> with no command, in a terminal, for a guided session that offers the same steps.</p>
         </div>
     </section>
 
