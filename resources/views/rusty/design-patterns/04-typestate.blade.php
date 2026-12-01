@@ -123,7 +123,7 @@
     .with_no_client_auth();
 </code></pre>
 <p>The chain had four calls and considered itself finished. It had chosen its protocol versions and declined to present a client certificate, and it went straight from the one to the other like a man buttoning his coat over his pyjamas. It did not mention certificate verification. The compiler did.</p>
-<pre><code>error[E0599]: no method named `with_no_client_auth` found for struct `ConfigBuilder&lt;ClientConfig, WantsVerifier&gt;` in the current scope
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0599]: no method named `with_no_client_auth` found for struct `ConfigBuilder&lt;ClientConfig, WantsVerifier&gt;` in the current scope</span>
  --&gt; src/main.rs:9:10
   |
 9 |         .with_no_client_auth();
@@ -131,8 +131,7 @@
   |
   = note: the method was found for
           - `ConfigBuilder&lt;ClientConfig, WantsClientCert&gt;`
-          - `ConfigBuilder&lt;ServerConfig, WantsVerifier&gt;`
-</code></pre>
+          - `ConfigBuilder&lt;ServerConfig, WantsVerifier&gt;`</span></code></pre></div>
 <h2 class="wr-display ri-h2">Predict</h2>
 <p>Read the error's last three lines. Before going on: the method exists, on a type that is almost the one you have. What is the one word that differs, and what do you think has to happen to change it?</p>
 <h2 class="wr-display ri-h2">Name the parts</h2>

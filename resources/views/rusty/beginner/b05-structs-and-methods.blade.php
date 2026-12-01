@@ -152,17 +152,15 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it from the <code>examples</code> folder:</p>
-<pre><code class="language-sh">cargo run --quiet --bin b05_structs
-</code></pre>
-<pre><code class="language-text">Run tests long? true
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin b05_structs</span>
+<span class="wr-terminal__out">Run tests long? true
 done = true
 Task &#123; title: &quot;Run tests&quot;, minutes: 45, done: true &#125;
 Task &#123;
     title: &quot;Clear cache&quot;,
     minutes: 5,
     done: false,
-&#125;
-</code></pre>
+&#125;</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The struct</h2>
 <p>The PHP <code>Task</code> class in <code>php/b05_classes.php</code> has three promoted properties: <code>$title</code>, <code>$minutes</code> and <code>$done</code>. Take its methods away and what remains is a named bundle of typed values. Rust's word for that bundle is <code>struct</code>.</p>
 <p>Lines 3 to 7 of Example 1 declare one. A <em>struct</em> bundles related values, and each <em>field</em> has a name and a type: <code>title</code> is a <code>String</code>, <code>minutes</code> is a <code>u32</code>, and <code>done</code> is a <code>bool</code>. Unlike an Eloquent model, <code>Task</code> carries no database behaviour, and unlike a PHP class, it cannot inherit from another struct.</p>
@@ -193,9 +191,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>It doesn't. From the <code>examples</code> folder:</p>
-<pre><code class="language-sh">rustc --edition=2024 compile-fail/f05_not_mut.rs
-</code></pre>
-<pre><code class="language-text">error[E0596]: cannot borrow `task` as mutable, as it is not declared as mutable
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --edition=2024 compile-fail/f05_not_mut.rs</span>
+<span class="wr-terminal__out"><span class="wr-terminal__err">error[E0596]: cannot borrow `task` as mutable, as it is not declared as mutable</span>
   --&gt; compile-fail/f05_not_mut.rs:13:5
    |
 13 |     task.complete();
@@ -206,10 +203,9 @@ help: consider changing this to be mutable
 12 |     let mut task = Task &#123; done: false &#125;;
    |         +++
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0596`.
-</code></pre>
+For more information about this error, try `rustc --explain E0596`.</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p><code>complete(&amp;mut self)</code> takes a <em>mutable reference</em>, which lets you change the value it points at. While one exists, no other reference to that value may be used. The caller has to allow it too, and <code>let task</code> doesn't, so the compiler reports <code>E0596</code> at the call and suggests <code>let mut task</code>. Example 1 already has that, on line 26. There, line 28's <code>task.complete()</code> <em>borrows</em> the task mutably, and <code>done</code> goes from <code>false</code> to <code>true</code>, which is the second line of output.</p>
 <h2 class="wr-display ri-h2">Printing a struct with <code>Debug</code></h2>
 <p>Line 2 of Example 1 reads <code>#[derive(Debug, Clone)]</code>. A <em>derive</em> generates the usual implementation of the traits it names. A <em>trait</em> defines behaviour that several types can share. I'd read a Rust trait as nearer to a PHP interface than to a PHP trait.²</p>
@@ -287,6 +283,25 @@ For more information about this error, try `rustc --explain E0596`.
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

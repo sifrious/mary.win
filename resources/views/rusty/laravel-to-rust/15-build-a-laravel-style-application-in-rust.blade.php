@@ -236,40 +236,30 @@ serde_json = &quot;1&quot;
 tower = &#123; version = &quot;0.5&quot;, features = [&quot;util&quot;] &#125;
 </code></pre>
 <p>Expected output from the tests, and when the server starts:</p>
-<pre><code class="language-sh">cargo test --bin ep15
-</code></pre>
-<pre><code class="language-text">running 3 tests
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo test --bin ep15</span>
+<span class="wr-terminal__out">running 3 tests
 test tests::creates_then_lists_the_normalized_record ... ok
 test tests::rejects_malformed_json ... ok
 test tests::rejects_blank_and_overlong_titles_without_inserting ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-</code></pre>
-<pre><code class="language-sh">cargo run --locked --bin ep15
-</code></pre>
-<pre><code class="language-text">task registry: http://127.0.0.1:3000/tasks
-</code></pre>
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --locked --bin ep15</span>
+<span class="wr-terminal__out">task registry: http://127.0.0.1:3000/tasks</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The store that forgot</h2>
 <p>The <code>Store</code> kept every accepted task in a <code>BTreeMap</code> and regarded them as kept. It issued ID 1 to a task titled “Run tests” and returned it on request, in key order, like a drawer that gives back exactly what was put in it. The server was stopped with Ctrl-C and started again. <code>GET /tasks</code> returned <code>[]</code>.</p>
-<pre><code class="language-sh">curl -i -X POST http://127.0.0.1:3000/tasks \
-  -H 'content-type: application/json' \
-  -d '&#123;&quot;title&quot;:&quot; Run tests &quot;&#125;'
-</code></pre>
-<pre><code class="language-text">HTTP/1.1 201 Created
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">curl -i -X POST http://127.0.0.1:3000/tasks \</span>
+<span class="wr-terminal__cont">  -H 'content-type: application/json' \</span>
+<span class="wr-terminal__cont">  -d '&#123;&quot;title&quot;:&quot; Run tests &quot;&#125;'</span>
+<span class="wr-terminal__out">HTTP/1.1 201 Created
 content-type: application/json
 content-length: 28
 
-&#123;&quot;id&quot;:1,&quot;title&quot;:&quot;Run tests&quot;&#125;
-</code></pre>
-<pre><code class="language-sh">curl http://127.0.0.1:3000/tasks
-</code></pre>
-<pre><code class="language-text">[&#123;&quot;id&quot;:1,&quot;title&quot;:&quot;Run tests&quot;&#125;]
-</code></pre>
+&#123;&quot;id&quot;:1,&quot;title&quot;:&quot;Run tests&quot;&#125;</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">curl http://127.0.0.1:3000/tasks</span>
+<span class="wr-terminal__out">[&#123;&quot;id&quot;:1,&quot;title&quot;:&quot;Run tests&quot;&#125;]</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>After the restart:</p>
-<pre><code class="language-sh">curl http://127.0.0.1:3000/tasks
-</code></pre>
-<pre><code class="language-text">[]
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">curl http://127.0.0.1:3000/tasks</span>
+<span class="wr-terminal__out">[]</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>Sometimes you want to see ownership, failure types, and shared state survive a real request before any database is involved. Take another look at Example 1 and follow one <code>POST</code> through its four boundaries, in the order the request meets them.</p>
 <p>The route comes first. <code>app()</code> connects <code>GET /tasks</code> to <code>list()</code> and <code>POST /tasks</code> to <code>create()</code>, and <code>State(state)</code> gives each handler the shared store.</p>
 <p>Then the extractor. <code>Json(input)</code> parses the body into <code>CreateTask</code>. It consumes the body, so it comes last in the signature, and malformed JSON is rejected before the title checks in <code>create()</code> run.</p>
@@ -356,6 +346,25 @@ content-length: 28
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

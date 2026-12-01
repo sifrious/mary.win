@@ -160,9 +160,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>From the <code>examples</code> folder, run it with Cargo:</p>
-<pre><code class="language-sh">cargo run --quiet --bin b07_option_result
-</code></pre>
-<pre><code class="language-text">Some(1)
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin b07_option_result</span>
+<span class="wr-terminal__out">Some(1)
 None
 not found
 with a default: 0
@@ -170,8 +169,7 @@ if let found 0
 Ok(45)
 Err(&quot;'soon' is not a minute count: invalid digit found in string&quot;)
 Ok(45)
-Err(&quot;'later' is not a minute count: invalid digit found in string&quot;)
-</code></pre>
+Err(&quot;'later' is not a minute count: invalid digit found in string&quot;)</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">What does <code>Option</code> say that <code>?int</code> doesn't?</h2>
 <p>PHP's <code>positionOf()</code> is declared <code>?int</code>, and the declaration is honest. Nothing makes the caller read it. Rust's version can't be used that way; take a look at <code>position_of()</code> at the top of Example 1.</p>
 <p>Its return type, <code>Option&lt;usize&gt;</code>, is the standard enum for a value that may be absent. It has two variants: <code>Some(T)</code> holds a value, and <code>None</code> holds nothing. Ordinary Rust types have no null, so absence always shows up in the type. <code>Option&lt;usize&gt;</code> sits where <code>?int</code> sits, except that you must handle the missing case. The first two lines of output are the two cases: <code>Some(1)</code> for <code>Clear cache</code>, <code>None</code> for <code>Deploy</code>.</p>
@@ -198,9 +196,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it with <code>cargo run --quiet --bin b07_let_else</code>:</p>
-<pre><code class="language-text">Clear cache is task number 2
-Deploy is not in the list
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">Clear cache is task number 2
+Deploy is not in the list</span></code></pre></div>
 <p>There's one new statement here. <code>let Some(i) = position_of(tasks, name) else &#123; ... &#125;;</code> binds <code>i</code> when the search finds something. When it doesn't, the <code>else</code> block runs, and it must leave the function; this one returns <code>Deploy is not in the list</code>. Every line after the statement uses <code>i</code> directly.</p>
 <p>What if the <code>else</code> block only prints a message and carries on? Example 3 tries it.</p>
 <p><strong>Example 3. An else that keeps going</strong> (<code>examples/compile-fail/f07_let_else_no_return.rs</code>)</p>
@@ -216,7 +213,7 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>The compiler stops with this:</p>
-<pre><code class="language-text">error[E0308]: `else` clause of `let...else` does not diverge
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0308]: `else` clause of `let...else` does not diverge</span>
  --&gt; compile-fail/f07_let_else_no_return.rs:2:62
   |
 2 |       let Some(i) = tasks.iter().position(|t| *t == name) else &#123;
@@ -230,10 +227,9 @@ fn main() &#123;
   = help: try adding a diverging expression, such as `return` or `panic!(..)`
   = help: ...or use `match` instead of `let...else`
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0308`.
-</code></pre>
+For more information about this error, try `rustc --explain E0308`.</span></code></pre></div>
 <p><code>E0308</code>: the <code>else</code> clause does not diverge. It has to return or panic; otherwise <code>i</code> would have no value on the next line. The second <code>help:</code> line offers <code>match</code> as the other way out.</p>
 <h2 class="wr-display ri-h2">Is zero a good default?</h2>
 <p>The call <code>unwrap_or(0)</code> held that a missing task was worth zero. It sat at the end of a <code>println!</code> whose text began <code>with a default:</code>, and when the search for <code>Deploy</code> came back <code>None</code>, it printed <code>0</code> as instructed. On the next line of output, <code>if let</code> found <code>Run tests</code> and printed that task's index. It was <code>0</code> too.</p>
@@ -246,7 +242,7 @@ For more information about this error, try `rustc --explain E0308`.
     println!(&quot;&#123;total&#125;&quot;);
 &#125;
 </code></pre>
-<pre><code class="language-text">error[E0369]: cannot add `&#123;integer&#125;` to `Option&lt;u32&gt;`
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0369]: cannot add `&#123;integer&#125;` to `Option&lt;u32&gt;`</span>
  --&gt; compile-fail/f07_option_math.rs:3:36
   |
 3 |     let total: u32 = maybe_minutes + 15;
@@ -259,10 +255,9 @@ note: `Option&lt;u32&gt;` does not implement `Add&lt;&#123;integer&#125;&gt;`
   |
   = note: `Option&lt;u32&gt;` is defined in another crate
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0369`.
-</code></pre>
+For more information about this error, try `rustc --explain E0369`.</span></code></pre></div>
 <p>No. <code>E0369</code>: you can't add an integer to <code>Option&lt;u32&gt;</code>. The value is a number or nothing, and the addition has to know which.¹</p>
 <h2 class="wr-display ri-h2">A deliberate crash</h2>
 <p>In Lesson 4, reading past the end of a <code>Vec</code> panicked. A panic is Rust's response to an unrecoverable error.² Sometimes you're sure a value is there, and if you're wrong, you want that same loud stop. That's <code>unwrap</code>: it returns the inside of a <code>Some</code> or an <code>Ok</code>, and it panics on <code>None</code> or <code>Err</code>.</p>
@@ -276,12 +271,10 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it with <code>cargo run --quiet --bin b07_unwrap_panic</code>. It prints one line:</p>
-<pre><code class="language-text">looked for Deploy
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">looked for Deploy</span></code></pre></div>
 <p>and then the panic message on standard error, which begins:</p>
-<pre><code class="language-text">thread 'main' (54287855) panicked at src/bin/b07_unwrap_panic.rs:6:26:
-called `Option::unwrap()` on a `None` value
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">thread 'main' (54287855) panicked at src/bin/b07_unwrap_panic.rs:6:26:
+called `Option::unwrap()` on a `None` value</span></code></pre></div>
 <p>Does <code>unwrap</code> panic on <code>Some(0)</code>? No. It returns <code>0</code>. Zero is a value.</p>
 <p>The Rust Book says panicking fits examples, prototype code, tests, and cases where you know more than the compiler. An <code>unwrap</code> right after a search will also get past the type checker, and it is, depending on whether the list was built two lines earlier from literals you can see or arrived from a form or a file, and on whether a stopped program at that line means a bug report or a stopped service, either a fair statement of what you know or a guess, and the line reads the same either way. Elsewhere in this course, a missing value is a case to handle.</p>
 <h2 class="wr-display ri-h2">An operation that might fail</h2>
@@ -366,6 +359,25 @@ called `Option::unwrap()` on a `None` value
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

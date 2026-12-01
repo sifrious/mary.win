@@ -152,10 +152,8 @@ fn main() &#123;
 </code></pre>
 <p>Run it from the <code>examples/</code> directory.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep08
-</code></pre>
-<pre><code class="language-text">both implementations use the same caller
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep08</span>
+<span class="wr-terminal__out">both implementations use the same caller</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The caller that did not choose</h2>
 <p><code>run</code> declined to choose an executor. Its body was one line, <code>executor.execute(title)</code>, and its signature asked only that the type implement <code>Executor</code>. In <code>main</code> it was handed <code>FakeExecutor</code> and the title <code>"tests"</code>, and it returned the string <code>simulated: tests</code> inside <code>Ok</code>. On the next line it was handed <code>BusyExecutor</code> and the same title, and it returned <code>Err(RunError::Busy)</code>. Nothing in <code>run</code> had changed between the two lines. The terminal printed <code>both implementations use the same caller</code>.</p>
 <p>Sometimes one operation has to work with an executor that succeeds and with one that refuses, and writing the operation twice is not the plan. Thankfully, the operation can depend on the capability and leave the choice to its caller. Take another look at Example 1.</p>
@@ -249,6 +247,25 @@ fn main() &#123;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

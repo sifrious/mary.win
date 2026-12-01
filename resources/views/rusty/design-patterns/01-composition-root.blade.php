@@ -176,13 +176,12 @@ Here is the answer to the prediction. <code>search_parallel</code> makes the sam
 <p><strong>Practice tier: judgment.</strong> No compiler rule or lint asks for a composition root. You get one by deciding to.</p>
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>The claim is that <code>SearchWorker</code> constructs none of its three collaborators. A check that would fail if the claim were false is a search of <code>search.rs</code> for their builders:</p>
-<pre><code>$ grep -n 'RegexMatcherBuilder\|SearcherBuilder::new\|StandardBuilder\|std::io::stdout' crates/core/search.rs
-$ grep -n 'RegexMatcherBuilder::new\|SearcherBuilder::new\|StandardBuilder::new' crates/core/flags/hiargs.rs
-432:            let mut builder = grep::pcre2::RegexMatcherBuilder::new();
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">grep -n 'RegexMatcherBuilder\|SearcherBuilder::new\|StandardBuilder\|std::io::stdout' crates/core/search.rs</span>
+<span class="wr-terminal__cmd">grep -n 'RegexMatcherBuilder::new\|SearcherBuilder::new\|StandardBuilder::new' crates/core/flags/hiargs.rs</span>
+<span class="wr-terminal__out">432:            let mut builder = grep::pcre2::RegexMatcherBuilder::new();
 480:        let mut builder = grep::regex::RegexMatcherBuilder::new();
 631:        let mut builder = grep::printer::StandardBuilder::new();
-740:        let mut builder = grep::searcher::SearcherBuilder::new();
-</code></pre>
+740:        let mut builder = grep::searcher::SearcherBuilder::new();</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>The first search prints nothing; the second finds all of them in <code>hiargs.rs</code>. This is a text check on the pinned source, run on 2026-11-29. ripgrep's own test suite was not run for this article.</p>
 <h2 class="wr-display ri-h2">Retrieve</h2>
 <ol>
@@ -253,6 +252,25 @@ $ grep -n 'RegexMatcherBuilder::new\|SearcherBuilder::new\|StandardBuilder::new'
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

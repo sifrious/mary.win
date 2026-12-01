@@ -150,10 +150,8 @@ serde_json = &quot;1&quot;
 tower = &#123; version = &quot;0.5&quot;, features = [&quot;util&quot;] &#125;
 </code></pre>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep11
-</code></pre>
-<pre><code class="language-text">ready: tests; ready: format
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep11</span>
+<span class="wr-terminal__out">ready: tests; ready: format</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The task that was not a job</h2>
 <p>The spawned task held a <code>String</code>, the word <code>tests</code>, and regarded the work as accepted. It existed in the memory of one process, and a <code>JoinHandle</code> bound to the name <code>task</code> in <code>main</code> was the only record of it. No row described it in any database, and no worker elsewhere knew its name. A task like that is not waiting anywhere once its process exits.</p>
 <p>Sometimes an operation is slow and the rest of the program has other things to do while it waits. In Laravel you might dispatch a queued job. Tokio has an answer for the waiting; everything else a queue does, you add deliberately. Take another look at Example 1.</p>
@@ -246,6 +244,25 @@ tower = &#123; version = &quot;0.5&quot;, features = [&quot;util&quot;] &#125;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

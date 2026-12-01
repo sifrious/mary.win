@@ -146,11 +146,9 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Make the two predictions above before you run it, the borrowed list before mutation and the owned title list after the uppercase loop, and then compare them with the two lines it prints:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep10
-</code></pre>
-<pre><code class="language-text">[&quot;tests&quot;]
-[&quot;TESTS&quot;, &quot;DEPLOY&quot;]
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep10</span>
+<span class="wr-terminal__out">[&quot;tests&quot;]
+[&quot;TESTS&quot;, &quot;DEPLOY&quot;]</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The view that was finished in time</h2>
 <p><code>visible</code> owned none of the titles it held. It was a <code>Vec&lt;&amp;str&gt;</code> with one element, <code>tests</code>, and those five letters still belonged to the first <code>Action</code> in <code>actions</code>, which <code>visible</code> pointed into the way a library card points at a book still on the shelf. It was checked by one <code>assert_eq!</code>, printed as <code>["tests"]</code>, and not mentioned again. In the next statement a <code>for</code> loop asked <code>actions</code> for a mutable reference to every action and uppercased both titles, and the compiler allowed it, because the last use of <code>visible</code> was already behind it.</p>
 <p>Sometimes you want three different things from one list, a view of it, an edit to it, and its contents, and the three chains look alike. Thankfully, the first method in each chain says which one you're getting, and the item type says what each step receives. Take another look at Example 1 and read it as three passes.</p>
@@ -240,6 +238,25 @@ fn main() &#123;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

@@ -126,9 +126,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Compile it from the <code>examples</code> folder:</p>
-<pre><code class="language-sh">rustc --edition=2024 compile-fail/f09_string_vs_str.rs
-</code></pre>
-<pre><code class="language-text">error[E0308]: mismatched types
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --edition=2024 compile-fail/f09_string_vs_str.rs</span>
+<span class="wr-terminal__out"><span class="wr-terminal__err">error[E0308]: mismatched types</span>
  --&gt; compile-fail/f09_string_vs_str.rs:6:30
   |
 6 |     let task = Task &#123; title: &quot;Run tests&quot; &#125;;
@@ -139,10 +138,9 @@ help: try using a conversion method
 6 |     let task = Task &#123; title: &quot;Run tests&quot;.to_string() &#125;;
   |                                         ++++++++++++
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0308`.
-</code></pre>
+For more information about this error, try `rustc --explain E0308`.</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>For comparison, the PHP file <code>php/b09_types.php</code> turns on <code>strict_types</code>, declares a <code>string</code> constructor parameter, and passes <code>42</code>. Its recorded run printed <code>TypeError at run time: Task::__construct(): Argument #1 ($title) must be of type string, int given</code>, from inside the running script.</p>
 <h2 class="wr-display ri-h2">How do you read a diagnostic?</h2>
 <p>Read it in four stops, top to bottom.</p>
@@ -166,8 +164,7 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it with <code>cargo run --quiet --bin b09_string_fixed</code>:</p>
-<pre><code class="language-text">Run tests / Clear cache
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">Run tests / Clear cache</span></code></pre></div>
 <p>One <code>Task</code> gets <code>"Run tests".to_string()</code>, and the other gets <code>String::from("Clear cache")</code>. Both create an owned <code>String</code>. Then run <code>cargo check</code> again. Several errors can share one cause, so fix the first one and check again.</p>
 <p>Would adding <code>mut</code> fix this <code>E0308</code>? No. <code>mut</code> lets a binding change; it doesn't turn <code>&amp;str</code> into <code>String</code>. It fixes <code>E0384</code> from Lesson 2, assigning twice to an immutable variable, and <code>E0596</code> from Lesson 5, borrowing as mutable something that isn't declared <code>mut</code>.</p>
 <h2 class="wr-display ri-h2">Errors and warnings</h2>
@@ -180,7 +177,7 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p><code>rustc --edition=2024 compile-warn/w09_unused_variable.rs</code> prints a warning and builds:</p>
-<pre><code class="language-text">warning: unused variable: `draft`
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__warn">warning: unused variable: `draft`</span>
  --&gt; compile-warn/w09_unused_variable.rs:2:9
   |
 2 |     let draft = String::from(&quot;Write notes&quot;);
@@ -188,11 +185,9 @@ fn main() &#123;
   |
   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
-warning: 1 warning emitted
-
-</code></pre>
+<span class="wr-terminal__warn">warning: 1 warning emitted</span></span></code></pre></div>
 <p><code>rustc --edition=2024 -D warnings compile-warn/w09_unused_variable.rs</code> stops:</p>
-<pre><code class="language-text">error: unused variable: `draft`
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error: unused variable: `draft`</span>
  --&gt; compile-warn/w09_unused_variable.rs:2:9
   |
 2 |     let draft = String::from(&quot;Write notes&quot;);
@@ -201,9 +196,7 @@ warning: 1 warning emitted
   = note: `-D unused-variables` implied by `-D warnings`
   = help: to override `-D warnings` add `#[allow(unused_variables)]`
 
-error: aborting due to 1 previous error
-
-</code></pre>
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span></span></code></pre></div>
 <p>A <em>warning</em> flags something suspicious, and the program still builds. An error means there is no program. The source line is the same in both messages; only the lint level changed.</p>
 <p>The build failed, and the last line is a warning. Did the warning stop it? Look for <code>error</code> first. By default, a warning alone doesn't stop the build. If one did, look for <code>deny</code> in the lint settings.</p>
 <h2 class="wr-display ri-h2">Who frees a value?</h2>
@@ -236,11 +229,10 @@ $copy[] = 'Clear cache';
 echo &quot;tasks: &quot;, count($tasks), &quot;, copy: &quot;, count($copy), PHP_EOL;
 </code></pre>
 <p>Run it with <code>php php/b09_memory.php</code>:</p>
-<pre><code class="language-text">after unset($first)
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">after unset($first)
 freed: Run tests
 after unset($second)
-tasks: 1, copy: 2
-</code></pre>
+tasks: 1, copy: 2</span></code></pre></div>
 <p>Unset <code>$first</code>, and nothing is freed. Unset <code>$second</code>, and the destructor prints <code>freed: Run tests</code>. Arrays are different: assignment copies the value, so adding to <code>$copy</code> leaves <code>$tasks</code> with one item. Two values that point at each other never reach zero, so since PHP 5.3 a cycle collector finds them. All of this happens while the script runs.</p>
 <h2 class="wr-display ri-h2">The Rust answer</h2>
 <p>Rust decides before the program runs, with rules called <em>ownership</em>. Ownership is Rust's way of managing memory without a garbage collector. Each value has one owner at a time, and when the owner goes out of scope, the value is dropped. The compiler checks the rules, and they don't slow the running program. Take a look at Example 5, which hands a value from one name to another inside a block.</p>
@@ -265,10 +257,9 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it with <code>cargo run --quiet --bin b09_drop</code>:</p>
-<pre><code class="language-text">owner holds: Run tests
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">owner holds: Run tests
 dropped: Run tests
-after the block
-</code></pre>
+after the block</span></code></pre></div>
 <p><code>let owner = task;</code> hands the <code>Task</code> to a new name. That is a <em>move</em>: the new place owns it. <code>impl Drop for Task</code> is code Rust runs when a <code>Task</code> is freed; traits come in tutorial 8 of the main series. <code>dropped: Run tests</code> prints at the inner block's closing brace, before <code>after the block</code>.</p>
 <p>After the move, can you still print <code>task.title</code>, the way <code>$first</code> kept working in PHP? Example 6 tries.</p>
 <p><strong>Example 6. Using the old name</strong> (<code>examples/compile-fail/f09_use_after_move.rs</code>)</p>
@@ -283,7 +274,7 @@ fn main() &#123;
     println!(&quot;&#123;&#125;&quot;, task.title);
 &#125;
 </code></pre>
-<pre><code class="language-text">error[E0382]: borrow of moved value: `task`
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0382]: borrow of moved value: `task`</span>
  --&gt; compile-fail/f09_use_after_move.rs:9:20
   |
 6 |     let task = Task &#123; title: String::from(&quot;Run tests&quot;) &#125;;
@@ -303,10 +294,9 @@ note: if `Task` implemented `Clone`, you could clone the value
 7 |     let owner = task;
   |                 ---- you could clone this value
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0382`.
-</code></pre>
+For more information about this error, try `rustc --explain E0382`.</span></code></pre></div>
 <p>No. <code>E0382</code>: borrow of moved value <code>task</code>. A move ends the old name's access.</p>
 <h2 class="wr-display ri-h2">Which name should own it?</h2>
 <p>So the repair compiles, the warning builds, and the <code>Drop</code> line prints at the closing brace. The lesson could stop there. But put the two answers side by side. In Example 4, <code>unset($first)</code> freed nothing, because <code>$second</code> still pointed at the same object, and PHP kept it for as long as any name did. In Example 6, the old name lost its access the moment the value moved. Which objects in your own PHP code have two names right now? Did anyone mean both of them to keep the object alive? If each had to have one owner, which would it be?</p>
@@ -381,6 +371,25 @@ For more information about this error, try `rustc --explain E0382`.
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

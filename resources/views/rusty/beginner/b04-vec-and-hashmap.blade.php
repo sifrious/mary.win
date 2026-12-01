@@ -159,9 +159,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it from the <code>examples</code> folder:</p>
-<pre><code class="language-sh">cargo run --quiet --bin b04_collections
-</code></pre>
-<pre><code class="language-text">count = 2
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin b04_collections</span>
+<span class="wr-terminal__out">count = 2
 first = Run tests
 tenth = None
 second = Some(&quot;Clear cache&quot;)
@@ -173,8 +172,7 @@ keyboard = Some(4)
 monitor = None
 keyboard -&gt; 4
 monitor -&gt; 1
-mouse -&gt; 10
-</code></pre>
+mouse -&gt; 10</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">A list in order</h2>
 <p>A PHP array value can be any type. The list job in Example 1 is narrower: titles in the order you added them, all of them text. Rust gives that job its own type, <code>Vec&lt;T&gt;</code>, a growable list that stores elements of one type next to each other in memory.</p>
 <p>Lines 6 to 8 declare <code>tasks</code> as a <code>Vec&lt;String&gt;</code> and <code>push</code> two titles onto the end. Line 10 reads with square brackets, <code>tasks[0]</code>, and gets <code>Run tests</code>. Lines 11 and 12 read with <code>get</code> instead: position 9 gives <code>None</code>, and position 1 gives <code>Some("Clear cache")</code>. Those two come from <code>Option&lt;T&gt;</code>, the standard enum for a value that may be absent.¹</p>
@@ -191,10 +189,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Line 3 uses <code>vec!</code> to build a <code>Vec</code> with one title already in it, and line 6 indexes it with square brackets. Run it:</p>
-<pre><code class="language-sh">cargo run --quiet --bin b04_index_panic
-</code></pre>
-<pre><code class="language-text">about to read position 5
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin b04_index_panic</span>
+<span class="wr-terminal__out">about to read position 5</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>That is all of standard output. Standard error gets the panic: the place, <code>src/bin/b04_index_panic.rs:6:25</code>, and the reason, <code>index out of bounds: the len is 1 but the index is 5</code>. The exit code is 101. A <em>panic</em> is Rust's response to an unrecoverable error: the program prints a message and stops.</p>
 <p>So, a question before you read on. The index comes from a user's query string. Which do you write, <code>tasks[index]</code> or <code>tasks.get(index)</code>? The second, and then you handle <code>None</code>.</p>
 <h2 class="wr-display ri-h2">The iterator chain</h2>
@@ -280,6 +276,25 @@ fn main() &#123;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

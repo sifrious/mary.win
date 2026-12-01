@@ -123,14 +123,13 @@
 &#125;
 </code></pre>
 <p>The vector had two bytes in it, which is all a short name needs. It had been given a name, <code>name</code>, and a type annotation, and it took its place on the line the way a parcel takes its place at a door marked Staff. It understood bytes and strings to be the same kind of thing. The compiler read the annotation and the value and reported that they were not.</p>
-<pre><code>error[E0308]: mismatched types
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0308]: mismatched types</span>
  --&gt; cf03_newtype.rs:2:24
   |
 2 |     let name: String = vec![0x68, 0xFF];
   |               ------   ^^^^^^^^^^^^^^^^ expected `String`, found `Vec&lt;&#123;integer&#125;&gt;`
   |               |
-  |               expected due to this
-</code></pre>
+  |               expected due to this</span></code></pre></div>
 <h2 class="wr-display ri-h2">Predict</h2>
 <p><code>0x68</code> is the letter <code>h</code>. <code>0xFF</code> is not valid anywhere in UTF-8 [RFC 3629, section 1]. Suppose there is a function that turns a <code>Vec&lt;u8&gt;</code> into a <code>String</code>. Before reading on: what should it give back for these two bytes, and what should happen to the vector you passed in?</p>
 <h2 class="wr-display ri-h2">Name the parts</h2>

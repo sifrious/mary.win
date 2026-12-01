@@ -131,20 +131,18 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>The program had one counter and two threads, and it gave the counter to each of them with the word <code>move</code>, as a man might promise the same calf to two neighbours. Each thread added one. The program waited politely for both and then read the total. It compiled. It printed:</p>
-<pre><code>requests seen: 0
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">requests seen: 0</span></code></pre></div>
 <h2 class="wr-display ri-h2">Predict</h2>
 <p>Two increments, and the answer is zero, and the compiler accepted it. Before reading on: <code>u32</code> is a <code>Copy</code> type. What do you think each closure captured?</p>
 <p>The first warning tells you:</p>
-<pre><code>warning: value captured by `counter.seen` is never read
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__warn">warning: value captured by `counter.seen` is never read</span>
   --&gt; cf10_actor.rs:10:35
    |
 10 |     let b = thread::spawn(move || counter.seen += 1);
    |                                   ^^^^^^^^^^^^
    |
    = help: did you mean to capture by reference instead?
-   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
-</code></pre>
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default</span></code></pre></div>
 <p>Each closure captured its own copy of the one field it mentions, incremented the copy, and threw it away.¹ There were three counters. This is the footgun to remember from this article: <code>move</code> plus a <code>Copy</code> field can compile into a program that shares nothing.</p>
 <h2 class="wr-display ri-h2">Name the parts</h2>
 <div class="ri-scroll" tabindex="0"><table>

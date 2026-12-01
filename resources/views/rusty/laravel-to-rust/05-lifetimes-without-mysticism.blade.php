@@ -137,10 +137,8 @@ fn main() &#123;
 </code></pre>
 <p>Run it from the <code>examples/</code> directory.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep05
-</code></pre>
-<pre><code class="language-text">label: Run tests
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep05</span>
+<span class="wr-terminal__out">label: Run tests</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>There are two functions to read. <code>title(action: &amp;Action) -&gt; &amp;str</code> has one input reference, and <em>lifetime elision</em> links the returned reference to that input without our having to name the relationship. The expression <code>&amp;action.title</code> borrows the title stored in the supplied action, so the caller must keep that storage valid while it uses the returned view. <code>choose</code> names the shared relationship <code>'a</code>: both parameters and the return type are <code>&amp;'a str</code>. The <code>if preferred.is_empty()</code> branch selects <code>fallback</code>, and the other branch selects <code>preferred</code>, so the returned view is constrained by both inputs at the call.¹</p>
 <h2 class="wr-display ri-h2">Why does the compiler need the interface?</h2>
 <p>Sometimes a caller keeps a result after one of the inputs is gone, and the function might have returned a reference to exactly that input. The signature has to let the compiler judge the call without assuming a favorable branch in the body. Even when <code>preferred</code> is visibly nonempty at one call site, this signature still permits either input to come back. If you want a function that always returns a view of the first input, express that narrower relationship. Publish what callers can rely on.</p>
@@ -156,18 +154,16 @@ fn main() &#123;
 fn main() &#123; println!(&quot;&#123;&#125;&quot;, make_title()); &#125;
 </code></pre>
 <p>Compile it from the <code>examples/</code> directory and inspect E0515, returning a reference to local data:</p>
-<pre><code class="language-sh">rustc --edition=2024 compile-fail/fail05.rs
-</code></pre>
-<pre><code class="language-text">error[E0515]: cannot return reference to local variable `title`
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --edition=2024 compile-fail/fail05.rs</span>
+<span class="wr-terminal__out"><span class="wr-terminal__err">error[E0515]: cannot return reference to local variable `title`</span>
  --&gt; compile-fail/fail05.rs:3:5
   |
 3 |     &amp;title
   |     ^^^^^^ returns a reference to data owned by the current function
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0515`.
-</code></pre>
+For more information about this error, try `rustc --explain E0515`.</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>The local <code>title</code> owns a newly allocated <code>String</code>, and <code>make_title</code> tries to return <code>&amp;title</code>. Returning from <code>make_title</code> drops that local string, so the caller cannot retain a valid view of its text. E0515 identifies exactly that: the attempted return of a reference to local data.</p>
 <p>There are two repairs, and both are ownership choices. If the caller needs independent text, change <code>make_title</code> to return <code>String</code>; the return transfers ownership to the caller. You can also go the other way: if the caller already owns suitable text, accept that storage by reference and return a view into the supplied storage, as <code>title</code> does in Example 1.</p>
 <h2 class="wr-display ri-h2">When is a borrowed view the right result?</h2>
@@ -248,6 +244,25 @@ For more information about this error, try `rustc --explain E0515`.
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

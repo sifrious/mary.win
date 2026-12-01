@@ -155,10 +155,8 @@ fn main() &#123;
 </code></pre>
 <p>Run it.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep03
-</code></pre>
-<pre><code class="language-text">catalog edited; request preserved
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep03</span>
+<span class="wr-terminal__out">catalog edited; request preserved</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The request that stayed behind</h2>
 <p>The <code>Action</code> in the catalog assumed anything prepared from it would follow its edits. It had a title and an <code>argv</code> of three strings. <code>prepare</code> read it through a shared reference and left with a <code>Request</code> holding its own <code>Vec&lt;String&gt;</code>. Then <code>main</code> renamed the <code>Action</code> and pushed <code>--compact</code> onto its <code>argv</code>, like a cook salting the pot after the plates have gone out. The <code>Request</code> in <code>pending</code> still held three arguments.</p>
 <p>In PHP, a function receiving an ordinary object can mutate the same object without declaring an ampersand parameter. That is familiar and often useful, but it means three functions that do three different things to their input can share one signature. In Rust the signature can say which is which. Read Example 1 one function at a time.</p>
@@ -257,6 +255,25 @@ println!(&quot;before: &#123;title&#125;&quot;);
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

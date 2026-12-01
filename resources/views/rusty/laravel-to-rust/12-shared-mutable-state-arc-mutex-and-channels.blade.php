@@ -156,10 +156,8 @@ async fn main() &#123;
 &#125;
 </code></pre>
 <p>Make the predictions above before you run it. When both acknowledgements match and the registry shuts down, it prints:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep12
-</code></pre>
-<pre><code class="language-text">two acknowledged changes, then clean shutdown
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep12</span>
+<span class="wr-terminal__out">two acknowledged changes, then clean shutdown</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The vector with one owner</h2>
 <p>The vector <code>titles</code> was declared inside <code>registry</code> and let nothing else touch it. It had no <code>Arc</code> around it and no lock. <code>main</code> wanted two titles in it all the same, <code>tests</code> and <code>format</code>, and had no way to reach it. So <code>main</code> put each title into a <code>Message::Add</code> with a <code>oneshot</code> reply sender inside, the way a letter goes out with a return envelope folded into it, sent the message through the one <code>mpsc</code> sender it held, and waited. The registry pushed each title itself and sent back a count: <code>1</code>, then <code>2</code>.</p>
 <p>Sometimes two parts of a program need to change the same thing, and the useful question isn't where the value can be found but who changes it and how the caller knows the change happened. Thankfully, a pair of channels can answer both: one carries each request to a single owner, and one carries the answer back. Take another look at Example 1.</p>
@@ -249,6 +247,25 @@ async fn main() &#123;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

@@ -124,12 +124,11 @@ match tx.try_send(&quot;report&quot;.to_string()) &#123;
 &#125;
 </code></pre>
 <p>The <code>match</code> had two arms and took them to be the whole of the matter. One was for success. The other was for a full channel, and it had even thought to keep the message, which it laid by like a second umbrella. It had no arm for the day the receiver was gone. The compiler had the list of days.</p>
-<pre><code>error[E0004]: non-exhaustive patterns: `Err(TrySendError::Disconnected(_))` not covered
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0004]: non-exhaustive patterns: `Err(TrySendError::Disconnected(_))` not covered</span>
  --&gt; cf09_typed_results.rs:5:11
   |
 5 |     match tx.try_send(&quot;report&quot;.to_string()) &#123;
-  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ pattern `Err(TrySendError::Disconnected(_))` not covered
-</code></pre>
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ pattern `Err(TrySendError::Disconnected(_))` not covered</span></code></pre></div>
 <h2 class="wr-display ri-h2">Predict</h2>
 <p><code>try_send</code> takes the <code>String</code> by value. Before reading on: when the send fails, where is the string? If the answer were "gone", what would retrying require?</p>
 <h2 class="wr-display ri-h2">Name the parts</h2>

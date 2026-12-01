@@ -147,10 +147,8 @@ fn main() &#123;
 </code></pre>
 <p>Run it from the <code>examples/</code> directory. Your three predictions are the three assertions in <code>main</code>: the blank title gives <code>EmptyTitle</code>, the valid title with a busy runner gives <code>Busy</code>, and the padded title gives the normalized success value <code>Run tests</code>.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep07
-</code></pre>
-<pre><code class="language-text">runner busy; nothing started
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep07</span>
+<span class="wr-terminal__out">runner busy; nothing started</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The title that was not the problem</h2>
 <p><code>submit</code> checked the title before it checked anything else. On the last call in <code>main</code> the title was <code>"Run tests"</code>, nine characters with nothing at either end for <code>trim</code> to remove, and <code>normalize</code> handed it back inside <code>Ok</code> as an owned <code>String</code>. <code>submit</code> took the string out with <code>?</code> and considered the title settled. Its next line asked whether the runner was busy. The second argument was <code>true</code>. <code>submit</code> returned <code>Err(SubmitError::Busy)</code>, and the third arm of the <code>match</code> printed <code>runner busy; nothing started</code>.</p>
 <p>Sometimes an operation can fail in more than one way and the callers need to respond differently to each. Thankfully, the return type can keep the failures apart. Take another look at Example 1.</p>
@@ -237,6 +235,25 @@ fn main() &#123;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

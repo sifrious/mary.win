@@ -134,10 +134,8 @@
 </code></pre>
 <p>It is the repair; the refusal it repairs is Example 2, below. Run Example 1 first.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep04
-</code></pre>
-<pre><code class="language-text">selected: Run tests; entries: 2
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep04</span>
+<span class="wr-terminal__out">selected: Run tests; entries: 2</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The reference that stayed too long</h2>
 <p>The reference <code>selected</code> pointed at <code>actions[0]</code> and intended to go on pointing there. It was created on line 3 and used on line 5. Between them, on line 4, <code>actions.push</code> asked for the whole vector, storage included. The compiler reported E0502 and named all three lines.</p>
 <p>Take a look at Example 2, which is that program.</p>
@@ -150,9 +148,8 @@
 &#125;
 </code></pre>
 <p>Compile it from the <code>examples/</code> directory:</p>
-<pre><code class="language-sh">rustc --edition=2024 compile-fail/fail04.rs
-</code></pre>
-<pre><code class="language-text">error[E0502]: cannot borrow `actions` as mutable because it is also borrowed as immutable
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --edition=2024 compile-fail/fail04.rs</span>
+<span class="wr-terminal__out"><span class="wr-terminal__err">error[E0502]: cannot borrow `actions` as mutable because it is also borrowed as immutable</span>
  --&gt; compile-fail/fail04.rs:4:5
   |
 3 |     let selected = &amp;actions[0];
@@ -162,10 +159,9 @@
 5 |     println!(&quot;selected: &#123;selected&#125;&quot;);
   |                          -------- immutable borrow later used here
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0502`.
-</code></pre>
+For more information about this error, try `rustc --explain E0502`.</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>Read the three labels from top to bottom. Line 3 is where the immutable borrow occurs. Line 4 is the mutable borrow, because <code>Vec::push()</code> takes <code>&amp;mut self</code>. Line 5 is where the immutable borrow is used later. No single line is the problem; the problem is the first and third holding a shared borrow open around the second.</p>
 <h2 class="wr-display ri-h2">Replace the long borrow with the fact you need</h2>
 <p>Sometimes an operation has to remember which entry was chosen while the list changes underneath it, and holding a reference for that whole time is what the compiler refuses. Thankfully, the operation rarely needs the reference; it needs to know <em>which entry</em>. Go back to Example 1.</p>
@@ -263,6 +259,25 @@ For more information about this error, try `rustc --explain E0502`.
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

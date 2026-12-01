@@ -151,14 +151,12 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it from the <code>examples</code> folder:</p>
-<pre><code class="language-sh">cargo run --quiet --bin b06_enums
-</code></pre>
-<pre><code class="language-text">Pending =&gt; waiting to start
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin b06_enums</span>
+<span class="wr-terminal__out">Pending =&gt; waiting to start
 Running &#123; started_at: 120 &#125; =&gt; running since t=120
 Finished(0) =&gt; finished cleanly
 Finished(2) =&gt; failed with exit code 2
-only the running case: 120
-</code></pre>
+only the running case: 120</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">A type for each state</h2>
 <p>A queued job can be pending, running, or finished. Only a running job has a start time, and only a finished job has an exit code. In <code>php/b06_enums.php</code> that takes two pieces: an enum <code>Kind</code> with three cases, and a class <code>Status</code> holding a <code>Kind</code> plus two nullable integers. It needs the class because a PHP enum case cannot hold state.</p>
 <p>Rust puts it in one type. Lines 3 to 7 of Example 1 declare an <em>enum</em>, a type that is one of a fixed set of <em>variants</em>, each of which can carry its own data. <code>Pending</code> carries nothing. <code>Running &#123; started_at: u32 &#125;</code> carries a named field. <code>Finished(i32)</code> carries one unnamed value, the exit code. Line 21 builds <code>Status::Running &#123; started_at: 120 &#125;</code>, where <code>Running</code> is the variant and <code>120</code> is its payload.</p>
@@ -188,9 +186,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>From the <code>examples</code> folder:</p>
-<pre><code class="language-sh">rustc --edition=2024 compile-fail/f06_not_exhaustive.rs
-</code></pre>
-<pre><code class="language-text">error[E0004]: non-exhaustive patterns: `Status::Finished` not covered
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --edition=2024 compile-fail/f06_not_exhaustive.rs</span>
+<span class="wr-terminal__out"><span class="wr-terminal__err">error[E0004]: non-exhaustive patterns: `Status::Finished` not covered</span>
   --&gt; compile-fail/f06_not_exhaustive.rs:8:11
    |
  8 |     match status &#123;
@@ -211,10 +208,9 @@ help: ensure that all possible cases are being handled by adding a match arm wit
 11 ~         Status::Finished =&gt; todo!(),
    |
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0004`.
-</code></pre>
+For more information about this error, try `rustc --explain E0004`.</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>The first line is the verdict: <code>E0004</code>, with the missing variant named. The note points back at the enum and marks that variant, and the help section writes the missing arm out for you. Nothing has run. The PHP version of the demo reaches the same kind of failure only by running: it matches <code>5</code> against arms for <code>1</code> and <code>2</code> and prints <code>UnhandledMatchError: Unhandled match case 5</code>.</p>
 <p>Now suppose you add a fourth variant, and the match ends with <code>_ =&gt; ...</code>. Will the compiler ask for a new arm? No. The <code>_</code> wildcard matches anything, so it already covers the new variant. That keeps <code>describe</code> compiling, whatever variant you add to <code>Status</code> next and however different its data is from the others and whether or not whoever adds it has ever opened the file that holds <code>describe</code>, and the new variant gets whatever text the <code>_</code> arm returns.</p>
 <h2 class="wr-display ri-h2">Destructuring beyond enums</h2>
@@ -240,14 +236,12 @@ For more information about this error, try `rustc --explain E0004`.
 &#125;
 </code></pre>
 <p>The arm <code>Point &#123; x: 0, y &#125;</code> matches only points where <code>x</code> is 0, and names the <code>y</code>. Lines 31 to 33 call <code>where_is</code> on three points. Before you run it, predict: which arm does <code>Point &#123; x: 4, y: 0 &#125;</code> reach? The second, which prints <code>on the x axis at x=4</code>. Run the file, and the first five lines of its output are these:</p>
-<pre><code class="language-sh">cargo run --quiet --bin b06_patterns
-</code></pre>
-<pre><code class="language-text">tuple: x=3 y=7
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin b06_patterns</span>
+<span class="wr-terminal__out">tuple: x=3 y=7
 struct: x=0 y=7
 on the y axis at y=7
 on the x axis at x=4
-at (2, 5)
-</code></pre>
+at (2, 5)</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">Handling one case with <code>if let</code></h2>
 <p>Sometimes you care about one variant and nothing else. Lines 29 to 32 of Example 1 handle that: <code>if let Status::Running &#123; started_at &#125; = &amp;all[1]</code> runs its block only when the value is <code>Running</code>, and every other variant skips it.¹ That block gives the last line of output, <code>only the running case: 120</code>. <code>if let</code> handles one pattern and gives up the exhaustiveness check. So if you add a variant that needs its own message, will an <code>if let</code> warn you? No. Use a full <code>match</code> for that.</p>
 <h2 class="wr-display ri-h2">What does the enum promise?</h2>
@@ -320,6 +314,25 @@ at (2, 5)
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

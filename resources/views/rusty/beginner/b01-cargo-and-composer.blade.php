@@ -123,31 +123,25 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Once Rust is installed, run it from the <code>examples</code> folder of the course code.</p>
-<pre><code class="language-sh">cargo run --quiet --bin b01_hello
-</code></pre>
-<pre><code class="language-text">Hello from Cargo
-2 + 3 = 5
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin b01_hello</span>
+<span class="wr-terminal__out">Hello from Cargo
+2 + 3 = 5</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>We'll come back to the exclamation mark in <code>println!</code> at the end.</p>
 <h2 class="wr-display ri-h2">Install the toolchain</h2>
 <p>Before you could run Composer, you needed PHP on the machine, and some way of keeping it current. Rust puts that job in one tool. <code>rustup</code> is a <em>toolchain manager</em>: it installs the compiler, <code>rustc</code>, and Cargo, and it updates both.¹ On Linux and macOS, the Rust Book's Installation page gives a one-line command that runs a script from <code>sh.rustup.rs</code>; copy it from there. On Windows, the Book sends you to the installer on rust-lang.org.</p>
 <p>Then ask both tools for their versions:</p>
-<pre><code class="language-sh">rustc --version
-cargo --version
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --version</span>
+<span class="wr-terminal__cmd">cargo --version</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>This course was checked with this toolchain:</p>
-<pre><code class="language-text">rustc 1.100.0 (0ef1bc386 2026-11-09)
-cargo 1.100.0 (3acc79c0c 2026-11-05)
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)</span></code></pre></div>
 <p>Later, <code>rustup update</code> moves you to the newest stable release.</p>
 <p>Is <code>rustup</code> the compiler? No. <code>rustc</code> is the compiler. <code>rustup</code> manages which <code>rustc</code> you get, and Cargo calls <code>rustc</code> for you, which is why the rest of this lesson is about Cargo.</p>
 <h2 class="wr-display ri-h2">What <code>cargo new</code> writes</h2>
 <p>In PHP, <code>composer init</code> writes a <code>composer.json</code>. In Rust, <code>cargo new palette</code> writes a manifest, a source file and the folder that holds them. This is the recorded run, which added <code>--vcs none</code> for a reason in note ²:</p>
-<pre><code class="language-sh">cargo new --vcs none palette
-</code></pre>
-<pre><code class="language-text">    Creating binary (application) `palette` package
-note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo new --vcs none palette</span>
+<span class="wr-terminal__out">    Creating binary (application) `palette` package
+note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>Take a look at Example 2, the manifest it wrote.</p>
 <p><strong>Example 2. The manifest <code>cargo new</code> wrote</strong> (<code>palette/Cargo.toml</code>)</p>
 <pre><code class="language-toml">[package]
@@ -169,9 +163,8 @@ edition = &quot;2024&quot;
 </ul>
 <p>You can also answer the compile question with <code>cargo build</code>, and it is, depending on how large the package has grown and how often you save and whether you need to run the result at all, either exactly the right command or a slower way of asking what <code>cargo check</code> asks, and only one of the two leaves a program in <code>target/debug</code>.</p>
 <p>One flag finishes the set. <code>cargo build --release</code> builds with optimizations, into <code>target/release</code>. When you time a program, time that one. The last line of <code>cargo check</code>'s recorded output and the last line of <code>cargo build --release</code>'s show the two settings side by side:</p>
-<pre><code class="language-text">    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
-    Finished `release` profile [optimized] target(s) in 0.30s
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+    Finished `release` profile [optimized] target(s) in 0.30s</span></code></pre></div>
 <h2 class="wr-display ri-h2">Where did <code>Cargo.lock</code> come from?</h2>
 <p>The manifest in Example 2 held the view that it described the whole package. It was six lines long. It named the package <code>palette</code>, gave it version 0.1.0 and edition 2024, and kept an empty <code>[dependencies]</code> table the way a new pantry keeps a labelled shelf before there is anything to put on it. It had not been told about any other file. Then Cargo built the package, and a file named <code>Cargo.lock</code> appeared beside it.</p>
 <p>That file is the lockfile, and you already know its PHP twin, <code>composer.lock</code>. <code>Cargo.lock</code> records the exact version of every dependency Cargo chose, so the next build uses the same ones. Cargo writes it, not you. The folder <code>target/</code> arrives with the first build too; it's build output, and it stays out of Git.</p>
@@ -186,9 +179,8 @@ echo &quot;Hello from PHP&quot;, PHP_EOL;
 echo &quot;2 + 3 = &quot;, 2 + 3, PHP_EOL;
 </code></pre>
 <p>Run it with <code>php php/b01_hello.php</code> and it prints the PHP version of the same output:</p>
-<pre><code class="language-text">Hello from PHP
-2 + 3 = 5
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">Hello from PHP
+2 + 3 = 5</span></code></pre></div>
 <p>So the package builds, the program prints, and every file in the folder has one job you can name. I like that; it makes a new project easy to read. But ask the question that tidy picture lets you skip: which of these files belong in your repository? <code>target/</code> doesn't. <code>Cargo.lock</code> is the interesting one. The Cargo Book's advice is to commit it when in doubt, which is advice for the moment before you've decided. Who else will build this package? Should they get exactly the versions your build chose? Is that what you wanted from <code>composer.lock</code>, too?</p>
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>Two checks tell you whether this lesson stuck. First, predict before you answer: which command checks the code without producing a program, <code>cargo check</code> or <code>cargo build</code>? It's <code>cargo check</code>. <code>cargo build</code> produces the program, in <code>target/debug</code>.</p>
@@ -265,6 +257,25 @@ echo &quot;2 + 3 = &quot;, 2 + 3, PHP_EOL;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

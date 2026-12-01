@@ -141,12 +141,10 @@ fn main() &#123;
 </code></pre>
 <p>Before you run it, predict where <code>cleanup: Run tests</code> falls among the three lines it prints. Then run it.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep02
-</code></pre>
-<pre><code class="language-text">pending: Run tests
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep02</span>
+<span class="wr-terminal__out">pending: Run tests
 cleanup: Run tests
-finished
-</code></pre>
+finished</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">Where does the request live?</h2>
 <p>The <code>Request</code> began the program in a local variable named <code>request</code>. It held one field, a <code>String</code> reading “Run tests”, and a five-line <code>impl Drop</code> that printed on the way out. The local understood itself to be where the <code>Request</code> lived. It was passed to <code>stage</code>, and <code>stage</code> passed it to <code>push</code>. By the fourth line of <code>main</code> the only place the <code>Request</code> could be reached was <code>pending[0]</code>.</p>
 <p>Sometimes you read an application and cannot say which variable, field or collection holds a value at a given line. Thankfully, Example 1 is small enough to name the owner at every step, and each move ends ownership at the previous location. Here are the four states, with the labels the rest of this lesson uses.</p>
@@ -264,6 +262,25 @@ finished
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

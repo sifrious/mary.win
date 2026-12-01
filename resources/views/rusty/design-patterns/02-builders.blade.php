@@ -122,7 +122,7 @@ let named = builder.name(&quot;indexer&quot;.to_string());
 let handle = builder.spawn(|| &#123;&#125;).unwrap();
 </code></pre>
 <p>The binding <code>builder</code> was created on the first line and regarded itself as a permanent fixture, like a ladle that expects to go back on its hook. On the second line it was asked for a name and gave one. On the third it was asked to spawn. The compiler reported that it had been moved on the second line and was not there to ask.</p>
-<pre><code>error[E0382]: use of moved value: `builder`
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0382]: use of moved value: `builder`</span>
  --&gt; cf02_builder.rs:6:18
   |
 4 |     let builder = thread::Builder::new();
@@ -130,8 +130,7 @@ let handle = builder.spawn(|| &#123;&#125;).unwrap();
 5 |     let named = builder.name(&quot;indexer&quot;.to_string());
   |                 ------- value moved here
 6 |     let handle = builder.spawn(|| &#123;&#125;).unwrap();
-  |                  ^^^^^^^ value used here after move
-</code></pre>
+  |                  ^^^^^^^ value used here after move</span></code></pre></div>
 <h2 class="wr-display ri-h2">Predict</h2>
 <p>Before reading on: look at the error and guess the signature of <code>name</code>. Does it take <code>&amp;mut self</code> or <code>self</code>? What must it return for the usual chained style to work?</p>
 <h2 class="wr-display ri-h2">Name the parts</h2>

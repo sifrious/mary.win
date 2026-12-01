@@ -123,9 +123,8 @@
 &#125;
 </code></pre>
 <p>It doesn't compile, and that's the point. From the <code>examples</code> folder, hand it to the compiler:</p>
-<pre><code class="language-sh">rustc --edition=2024 compile-fail/f02_immutable.rs
-</code></pre>
-<pre><code class="language-text">error[E0384]: cannot assign twice to immutable variable `attempts`
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --edition=2024 compile-fail/f02_immutable.rs</span>
+<span class="wr-terminal__out"><span class="wr-terminal__err">error[E0384]: cannot assign twice to immutable variable `attempts`</span>
  --&gt; compile-fail/f02_immutable.rs:3:5
   |
 2 |     let attempts = 1;
@@ -138,10 +137,9 @@ help: consider making this binding mutable
 2 |     let mut attempts = 1;
   |         +++
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0384`.
-</code></pre>
+For more information about this error, try `rustc --explain E0384`.</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">What does <code>let</code> promise?</h2>
 <p>The message points at line 2, the first assignment, and line 3, the one it refuses. The <code>+++</code> under the <code>help</code> marks the one word the repair adds.</p>
 <p>In PHP, <code>$attempts = 1</code> can change anywhere later, and the line doesn't say whether you meant that. Rust asks you to say so. <code>let attempts = 1;</code> makes a <em>binding</em>: a name tied to a value. A <code>let</code> binding is immutable by default. It can't be reassigned or changed in place, so <code>attempts += 1</code> is error E0384. <code>mut</code> makes a binding changeable. Take a look at Example 2, the working program for the rest of the lesson.</p>
@@ -188,14 +186,13 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it with <code>cargo run --quiet --bin b02_variables</code>:</p>
-<pre><code class="language-text">title = Run tests
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">title = Run tests
 attempts = 2 of 3
 price = 19.99, in_stock = true, initial = R, age_days = 42
 count + 1 = 4
 wide = 400
 retries = 3
-Clear cache / CLEAR CACHE
-</code></pre>
+Clear cache / CLEAR CACHE</span></code></pre></div>
 <p>Start with <code>attempts</code>. It's declared with <code>let mut attempts = 0;</code>, two increments follow, and the program prints <code>attempts = 2 of 3</code>. Does <code>mut</code> change the value's type? No. It only allows reassignment.</p>
 <h2 class="wr-display ri-h2">Read each type by its name</h2>
 <p>PHP has one <code>int</code> and one <code>float</code>. Rust has families, and the name gives the size. In Example 2, <code>price: f64</code> is a 64-bit float, <code>in_stock: bool</code> is a Boolean, and <code>age_days: u32</code> is an unsigned 32-bit integer: <code>u</code> for unsigned, <code>i</code> for signed, digits for bits. <code>initial: char</code> holds one character, which gets its own section next.</p>
@@ -211,9 +208,8 @@ Clear cache / CLEAR CACHE
     println!(&quot;\&quot;&#123;word&#125;\&quot;: &#123;&#125; chars, &#123;&#125; bytes&quot;, word.chars().count(), word.len());
 </code></pre>
 <p>Run the whole file with <code>cargo run --quiet --bin b02_char_bytes</code>. These are the first two lines it prints; it goes on to print two more, about a topic this track leaves out.</p>
-<pre><code class="language-text">char é: 4 bytes in memory, 2 bytes as UTF-8
-&quot;café&quot;: 4 chars, 5 bytes
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">char é: 4 bytes in memory, 2 bytes as UTF-8
+&quot;café&quot;: 4 chars, 5 bytes</span></code></pre></div>
 <p><code>'é'</code> takes 4 bytes as a <code>char</code>, but its <code>.len_utf8()</code> is 2: the bytes it needs inside a UTF-8 string. For <code>"café"</code>, <code>.chars().count()</code> gives 4 and <code>.len()</code> gives 5. <code>len()</code> counts bytes, as <code>strlen</code> does. The PHP version, <code>php/b02_bytes.php</code>, prints <code>"café": 4 chars, 5 bytes</code>, the same line.</p>
 <p>Is <code>'é'</code> the same as <code>"é"</code>? No. <code>'é'</code> is a <code>char</code>, four bytes in memory. <code>"é"</code> is text, two bytes of UTF-8.¹</p>
 <h2 class="wr-display ri-h2">Why won't Rust turn <code>"3"</code> into 3?</h2>
@@ -225,7 +221,7 @@ Clear cache / CLEAR CACHE
 &#125;
 </code></pre>
 <p>Compile it the same way as Example 1:</p>
-<pre><code class="language-text">error[E0308]: mismatched types
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0308]: mismatched types</span>
  --&gt; compile-fail/f02_types.rs:2:24
   |
 2 |     let retries: u32 = &quot;3&quot;;
@@ -233,10 +229,9 @@ Clear cache / CLEAR CACHE
   |                  |
   |                  expected due to this
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0308`.
-</code></pre>
+For more information about this error, try `rustc --explain E0308`.</span></code></pre></div>
 <p>That's error E0308, mismatched types: <code>u32</code> expected on the left, <code>&amp;str</code> found on the right.</p>
 <p>Example 2 converts on purpose, with <code>count.parse()</code>. Parsing can fail, so <code>.expect("count should be a number")</code> does one of two things: it takes the number out, or it stops the program with that message. Lesson 7 keeps the failure as a value instead.</p>
 <p>Numbers convert with <code>as</code>. <code>small as u32</code> widens a <code>u8</code>, losing nothing, which is how 200 becomes <code>wide = 400</code>. Narrowing goes the other way, and it can cut bits off.</p>
@@ -321,6 +316,25 @@ For more information about this error, try `rustc --explain E0308`.
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

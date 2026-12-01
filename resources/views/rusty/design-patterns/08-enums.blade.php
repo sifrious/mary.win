@@ -123,12 +123,11 @@ if let Entry::Vacant(slot) = seats.entry(&quot;12A&quot;) &#123;
 &#125;
 </code></pre>
 <p>The code had said, one line earlier, that this branch was for a vacant seat. It then asked the vacant seat for its occupant, in the manner of someone knocking on the door of a house he has just been told is empty. It did not regard the two lines as being in any tension. The compiler looked for a <code>get</code> on the thing in hand.</p>
-<pre><code>error[E0599]: no method named `get` found for struct `std::collections::hash_map::VacantEntry&lt;'a, K, V, A&gt;` in the current scope
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0599]: no method named `get` found for struct `std::collections::hash_map::VacantEntry&lt;'a, K, V, A&gt;` in the current scope</span>
  --&gt; cf08_enum_entry.rs:6:29
   |
 6 |         println!(&quot;&#123;&#125;&quot;, slot.get());
-  |                             ^^^ method not found in `std::collections::hash_map::VacantEntry&lt;'_, &amp;str, u32&gt;`
-</code></pre>
+  |                             ^^^ method not found in `std::collections::hash_map::VacantEntry&lt;'_, &amp;str, u32&gt;`</span></code></pre></div>
 <h2 class="wr-display ri-h2">Predict</h2>
 <p>Before reading on: a design with one <code>Entry</code> struct and an <code>is_occupied: bool</code> field would have compiled Example 1. What would <code>get()</code> have had to do at run time when the flag was false?</p>
 <h2 class="wr-display ri-h2">Name the parts</h2>

@@ -130,12 +130,10 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>It is the crate root of a small package in <code>modules-demo/</code>. From that folder, run it:</p>
-<pre><code class="language-sh">cargo run --quiet
-</code></pre>
-<pre><code class="language-text">INV-1 ($25.00)
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet</span>
+<span class="wr-terminal__out">INV-1 ($25.00)
 tax = 500
-full path works too: INV-2 ($1.00)
-</code></pre>
+full path works too: INV-2 ($1.00)</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>The PHP version, <code>php/b08_namespaces.php</code>, prints the same three lines.</p>
 <h2 class="wr-display ri-h2">What are the three containers?</h2>
 <p><code>modules-demo/Cargo.toml</code> is the Rust side of a <code>composer.json</code>, and inside it are three boxes that nest. The outer box is a <em>package</em>: one or more crates described by a single <code>Cargo.toml</code>. The middle box is a <em>crate</em>: the smallest amount of code the compiler considers at a time. A binary crate compiles to an executable from <code>src/main.rs</code>; a library crate is shared code, rooted at <code>src/lib.rs</code>. That first file is the <em>crate root</em>. The inner box is a <em>module</em>: a group of functions, types and other modules, private by default, in a tree below the crate root. It is the nearest thing Rust has to a PHP namespace.</p>
@@ -148,7 +146,7 @@ full path works too: INV-2 ($1.00)
 &#125;
 </code></pre>
 <p>From <code>modules-demo/missing-mod</code>, <code>cargo build --quiet</code> stops with this:</p>
-<pre><code class="language-text">error[E0433]: cannot find module or crate `billing` in this scope
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0433]: cannot find module or crate `billing` in this scope</span>
  --&gt; src/main.rs:2:20
   |
 2 |     println!(&quot;&#123;&#125;&quot;, billing::tax_cents(2500));
@@ -160,8 +158,7 @@ help: to make use of source file src/billing.rs, use `mod billing` in this file 
   |
 
 For more information about this error, try `rustc --explain E0433`.
-error: could not compile `billing-missing-mod` (bin &quot;billing-missing-mod&quot;) due to 1 previous error
-</code></pre>
+<span class="wr-terminal__err">error: could not compile `billing-missing-mod` (bin &quot;billing-missing-mod&quot;) due to 1 previous error</span></span></code></pre></div>
 <p>The <code>help:</code> line names the fix: use <code>mod billing</code> to declare the module. That is a <em><code>mod</code> declaration</em>. <code>mod billing;</code> tells the compiler that a module named <code>billing</code> exists, and loads it from <code>billing.rs</code>. A file that no <code>mod</code> line names is not in the crate. The Rust Book is direct about it: <code>mod</code> is not an include. It adds a module to the tree.</p>
 <p>In Example 1, <code>mod billing;</code> loads <code>src/billing.rs</code>. That file declares its own child, as Example 3 shows.</p>
 <p><strong>Example 3. The billing module</strong> (<code>modules-demo/src/billing.rs</code>)</p>
@@ -190,7 +187,7 @@ fn main() &#123;
     println!(&quot;&#123;&#125;&quot;, billing::internal_rounding_rule());
 &#125;
 </code></pre>
-<pre><code class="language-text">error[E0603]: function `internal_rounding_rule` is private
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0603]: function `internal_rounding_rule` is private</span>
   --&gt; src/main.rs:4:29
    |
  4 |     println!(&quot;&#123;&#125;&quot;, billing::internal_rounding_rule());
@@ -203,8 +200,7 @@ note: the function `internal_rounding_rule` is defined here
    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 For more information about this error, try `rustc --explain E0603`.
-error: could not compile `billing-private-call` (bin &quot;billing-private-call&quot;) due to 1 previous error
-</code></pre>
+<span class="wr-terminal__err">error: could not compile `billing-private-call` (bin &quot;billing-private-call&quot;) due to 1 previous error</span></span></code></pre></div>
 <p>Items are private to their module by default, and <code>pub</code> makes them visible outside it. The rule is called <em>visibility</em>: code can use an item in its own module or a descendant, or any <code>pub</code> item. It is PHP's <code>public</code> and <code>private</code>, decided per module instead of per class. So <code>main()</code> can call <code>tax_cents()</code>, which is <code>pub</code>, and not <code>internal_rounding_rule()</code>, which isn't. <code>Invoice</code>, in <code>src/billing/invoice.rs</code>, is a <code>pub struct</code> whose fields, <code>number</code> and <code>total_cents</code>, stay private; you read them through <code>total_cents()</code> and <code>label()</code>.</p>
 <p>Can code in <code>invoice</code>, a child of <code>billing</code>, call that private function? Yes. Children see their ancestors' items. Parents can't see into children.</p>
 <h2 class="wr-display ri-h2">Shorter names</h2>
@@ -214,11 +210,10 @@ error: could not compile `billing-private-call` (bin &quot;billing-private-call&
 <h2 class="wr-display ri-h2">Adding a crate from crates.io</h2>
 <p>In Laravel, when you want a package, <code>composer require</code> adds it to <code>composer.json</code>. Rust has a public registry, crates.io, and a package published there is called a crate, which gives the word a second use next to the compiler's. <code>std</code> needed no line in <code>Cargo.toml</code>. A crate from crates.io gets one, and the command that writes it is <code>cargo add</code>.</p>
 <p>In a scratch package called <code>slugs</code>, run <code>cargo add heck</code>.² The recorded run printed this:</p>
-<pre><code class="language-text">    Updating crates.io index
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">    Updating crates.io index
       Adding heck v0.5.0 to dependencies
     Updating crates.io index
-     Locking 1 package to highest Rust 1.100.0 compatible version
-</code></pre>
+     Locking 1 package to highest Rust 1.100.0 compatible version</span></code></pre></div>
 <p><strong>Example 5. The manifest after <code>cargo add</code></strong> (<code>b01-crate-demo/Cargo.toml</code>)</p>
 <pre><code class="language-toml">[package]
 name = &quot;slugs&quot;
@@ -239,9 +234,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run from <code>b01-crate-demo/</code>, it prints:</p>
-<pre><code class="language-text">OrderShipped -&gt; order_shipped
-OrderShipped -&gt; order-shipped
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">OrderShipped -&gt; order_shipped
+OrderShipped -&gt; order-shipped</span></code></pre></div>
 <p><code>heck</code> converts text between cases. The first line is the <code>use</code> from the previous section, with a path that starts at <code>heck</code>. After it, <code>event.to_snake_case()</code>, with <code>event</code> set to <code>"OrderShipped"</code>, gives <code>order_shipped</code>, which is <code>Str::snake()</code>'s job in Laravel, and <code>to_kebab_case()</code> gives <code>order-shipped</code>.</p>
 <p>You ran <code>cargo add heck</code>. Is there a <code>vendor/heck</code> folder in your project now? No. Cargo keeps downloaded crates in one cache, Cargo home, usually <code>~/.cargo</code>. Your project has one new line in <code>Cargo.toml</code> and one new entry in <code>Cargo.lock</code>, and <code>target/</code> holds only this project's build output. There is no <code>vendor/</code> unless you run <code>cargo vendor</code>.</p>
 <h2 class="wr-display ri-h2">What should be <code>pub</code>?</h2>
@@ -323,6 +317,25 @@ OrderShipped -&gt; order-shipped
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

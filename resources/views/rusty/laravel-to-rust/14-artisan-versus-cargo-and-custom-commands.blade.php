@@ -155,10 +155,8 @@ mod tests &#123;
 </code></pre>
 <p>With no application arguments, <code>handle()</code> returns its usage line successfully.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep14
-</code></pre>
-<pre><code class="language-text">usage: palette list | preview TITLE
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep14</span>
+<span class="wr-terminal__out">usage: palette list | preview TITLE</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>Before you go further, predict what <code>list</code>, <code>preview " tests "</code>, and an unknown command will produce. The unit test calls <code>handle()</code> directly to check those cases. The exit status needs a separate check against the running process.</p>
 <h2 class="wr-display ri-h2">The parser with two shapes</h2>
 <p>The function <code>handle</code> recognized an empty argument list and two shapes of command: <code>list</code>, and <code>preview</code> followed by one non-blank title. It held that anything else was a mistake. It was given the single word <code>unknown</code>. It returned <code>Err</code>, <code>main</code> wrote one line to stderr, and the process exited with status 2.</p>
@@ -167,35 +165,25 @@ mod tests &#123;
 <p>The program does not execute the supplied title as a shell command. It produces a preview string, and that is part of the example's behavior.¹</p>
 <h2 class="wr-display ri-h2">What to run</h2>
 <p>Run these from the companion package's <code>examples/</code> folder, one at a time. First <code>list</code>, then <code>preview</code> with a quoted two-word title, then an unknown command, followed by its exit status. Then run the tests. Last, build the release binary and run it directly.</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep14 -- list
-</code></pre>
-<pre><code class="language-text">tests
-format
-</code></pre>
-<pre><code class="language-sh">cargo run --quiet --bin ep14 -- preview &quot;run tests&quot;
-</code></pre>
-<pre><code class="language-text">preview: run tests
-</code></pre>
-<pre><code class="language-sh">cargo run --quiet --bin ep14 -- unknown
-echo &quot;exit status: $?&quot;
-</code></pre>
-<pre><code class="language-text">expected list or preview TITLE
-exit status: 2
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep14 -- list</span>
+<span class="wr-terminal__out">tests
+format</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep14 -- preview &quot;run tests&quot;</span>
+<span class="wr-terminal__out">preview: run tests</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep14 -- unknown</span>
+<span class="wr-terminal__cmd">echo &quot;exit status: $?&quot;</span>
+<span class="wr-terminal__out">expected list or preview TITLE
+exit status: 2</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>The unknown-command branch returns <code>expected list or preview TITLE</code>. That line went to stderr, and the 2 beside it is the exit status <code>main</code> chose for an <code>Err</code>.</p>
-<pre><code class="language-sh">cargo test --bin ep14
-</code></pre>
-<pre><code class="language-text">running 1 test
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo test --bin ep14</span>
+<span class="wr-terminal__out">running 1 test
 test tests::parses_commands_and_rejects_extra_arguments ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-</code></pre>
-<pre><code class="language-sh">cargo build --release
-./target/release/ep14 list
-</code></pre>
-<pre><code class="language-text">tests
-format
-</code></pre>
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo build --release</span>
+<span class="wr-terminal__cmd">./target/release/ep14 list</span>
+<span class="wr-terminal__out">tests
+format</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>The last pair is the point of the lesson. In <code>cargo run --quiet --bin ep14 -- list</code>, the <code>--bin ep14</code> argument selects the lesson binary, and the double dash passes <code>list</code> to <code>ep14</code>, which prints <code>tests</code> and <code>format</code> on separate lines. <code>cargo test --bin ep14</code> runs this binary's tests. <code>cargo build --release --bin ep14</code> builds <code>target/release/ep14</code> for a direct invocation; the listing ran the plain <code>cargo build --release</code>, and <code>./target/release/ep14</code> was there afterward. <code>./target/release/ep14 list</code> is the application on its own, and it behaves the same way without Cargo.</p>
 <h2 class="wr-display ri-h2">Which file says what?</h2>
 <p><code>Cargo.toml</code> describes the package and its dependency requirements. <code>Cargo.lock</code> records the resolved dependency graph. Commit the lockfile for an executable project like this one, so another developer can reproduce the resolution.</p>
@@ -278,6 +266,25 @@ format
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

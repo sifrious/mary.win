@@ -49,3 +49,20 @@ test('the Rust pages do not mention videos or episodes', function (string $uri) 
     '/rusty/beginner/b05-structs-and-methods',
     '/rusty/laravel-to-rust/03-borrowing-passing-values-without-losing-them',
 ]);
+
+test('shell commands render as a terminal with a copy button and no prompt in the text', function () {
+    $html = $this->get('/rusty/beginner/b01-cargo-and-composer')->assertOk()->getContent();
+
+    expect($html)->toContain('<div class="wr-terminal" role="group" aria-label="Terminal">')
+        ->and($html)->toContain('<span class="wr-terminal__cmd">cargo run --quiet --bin b01_hello</span>')
+        ->and($html)->toContain('aria-label="Copy the commands">COPY</button>')
+        ->and($html)->toContain('role="status" aria-live="polite"')
+        ->and(substr_count($html, 'navigator.clipboard.writeText'))->toBe(1)
+        ->and($html)->not->toContain('<code class="language-sh">');
+});
+
+test('compiler output renders as an output window with errors marked', function () {
+    $this->get('/rusty/design-patterns/02-builders')->assertOk()
+        ->assertSee('<div class="wr-terminal" role="group" aria-label="Output">', false)
+        ->assertSee('<span class="wr-terminal__err">error[E0382]', false);
+});

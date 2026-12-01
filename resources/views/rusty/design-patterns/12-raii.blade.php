@@ -123,7 +123,7 @@ drop(guard);
 guard.push(4);
 </code></pre>
 <p>The guard was acquired on line 5 and dismissed on line 6. On line 7 it was asked to push a number, as if a night watchman who had handed in his keys could still be sent round to check the doors. The line took the guard's name to be enough. The compiler reported that the name no longer had a value.</p>
-<pre><code>error[E0382]: borrow of moved value: `guard`
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0382]: borrow of moved value: `guard`</span>
  --&gt; cf12_raii.rs:7:5
   |
 5 |     let mut guard = ledger.lock().unwrap();
@@ -131,8 +131,7 @@ guard.push(4);
 6 |     drop(guard);
   |          ----- value moved here
 7 |     guard.push(4);
-  |     ^^^^^ value borrowed here after move
-</code></pre>
+  |     ^^^^^ value borrowed here after move</span></code></pre></div>
 <p>Without this rule, line 7 would be a write to shared data with the lock already released, which is the data race the mutex exists to prevent.</p>
 <h2 class="wr-display ri-h2">Predict</h2>
 <p><code>Mutex</code> has no <code>unlock</code> method you can call. Before reading on: in a version of Example 1 with no <code>drop(guard)</code> line at all, at which character of the source does the mutex become unlocked?</p>

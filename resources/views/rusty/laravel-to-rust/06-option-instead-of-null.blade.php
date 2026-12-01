@@ -140,10 +140,8 @@ fn main() &#123;
 </code></pre>
 <p>Run it from the <code>examples/</code> directory and compare the output with your two predictions.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep06
-</code></pre>
-<pre><code class="language-text">Choose an action
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep06</span>
+<span class="wr-terminal__out">Choose an action</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>The terminal shows one line because the final print uses ID 99. Both of your predictions are checked above it: the first assertion checks that ID 7 produces <code>Run tests</code>, and the second checks that ID 99 produces <code>Choose an action</code>.</p>
 <h2 class="wr-display ri-h2">The successful search that found nothing</h2>
 <p><code>label</code> had been written on the understanding that the catalog would not always have the answer. Of its two arms, one returned a title it borrowed, and the other returned a literal, sixteen characters long, that it kept for the purpose. The catalog in <code>main</code> held one action, ID 7, built on a single line. On its last line <code>main</code> asked <code>find</code> for ID 99. <code>find</code> made one comparison, 7 against 99, and returned <code>None</code>. <code>label</code> took the second arm. The terminal printed <code>Choose an action</code>.</p>
@@ -231,6 +229,25 @@ fn main() &#123;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

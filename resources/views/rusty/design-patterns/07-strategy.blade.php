@@ -122,10 +122,9 @@
 println!(&quot;RandomState:        &#123;:?&#125;&quot;, default.keys().collect::&lt;Vec&lt;_&gt;&gt;());
 </code></pre>
 <p>The map held four keys and printed them in an order. A snapshot test had written that order down and believed in it the way a hen believes in the fence. The map was built again by the same code from the same four pairs. It printed them in a different order, and then, on the third run, in another.</p>
-<pre><code>RandomState:        [&quot;nuts&quot;, &quot;rivets&quot;, &quot;washers&quot;, &quot;bolts&quot;]
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">RandomState:        [&quot;nuts&quot;, &quot;rivets&quot;, &quot;washers&quot;, &quot;bolts&quot;]
 RandomState:        [&quot;washers&quot;, &quot;bolts&quot;, &quot;rivets&quot;, &quot;nuts&quot;]
-RandomState:        [&quot;bolts&quot;, &quot;washers&quot;, &quot;nuts&quot;, &quot;rivets&quot;]
-</code></pre>
+RandomState:        [&quot;bolts&quot;, &quot;washers&quot;, &quot;nuts&quot;, &quot;rivets&quot;]</span></code></pre></div>
 <h2 class="wr-display ri-h2">Predict</h2>
 <p>Nothing in Example 1 is random on its face. Before reading on: the output label is a hint. Where could a per-run difference be coming from, and where would you expect to be able to turn it off?</p>
 <h2 class="wr-display ri-h2">Name the parts</h2>
@@ -179,10 +178,9 @@ The second half of the same program names a different strategy in the map's type
 fixed.extend([(&quot;bolts&quot;, 40), (&quot;nuts&quot;, 12), (&quot;washers&quot;, 7), (&quot;rivets&quot;, 3)]);
 println!(&quot;BuildHasherDefault: &#123;:?&#125;&quot;, fixed.keys().collect::&lt;Vec&lt;_&gt;&gt;());
 </code></pre>
-<pre><code>BuildHasherDefault: [&quot;washers&quot;, &quot;nuts&quot;, &quot;rivets&quot;, &quot;bolts&quot;]
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">BuildHasherDefault: [&quot;washers&quot;, &quot;nuts&quot;, &quot;rivets&quot;, &quot;bolts&quot;]
 BuildHasherDefault: [&quot;washers&quot;, &quot;nuts&quot;, &quot;rivets&quot;, &quot;bolts&quot;]
-BuildHasherDefault: [&quot;washers&quot;, &quot;nuts&quot;, &quot;rivets&quot;, &quot;bolts&quot;]
-</code></pre>
+BuildHasherDefault: [&quot;washers&quot;, &quot;nuts&quot;, &quot;rivets&quot;, &quot;bolts&quot;]</span></code></pre></div>
 <p>The same order three times. The four pairs and the <code>keys()</code> call are the same as in the first half.</p>
 <h2 class="wr-display ri-h2">What transfers, and what does not</h2>
 <p>Passing a comparison callable to <code>usort</code> is the PHP habit closest to this: the manual's signature is <code>usort(array &amp;$array, callable $callback)</code>, a sort whose comparison the caller supplies [S4]. Injecting an interface is the same arrangement with a named type. The roles transfer whole. What does not transfer is <em>when</em> the choice is made. The book's Context holds a reference to a Strategy object and can be given a different one while the program runs [S1]. Here the strategy is a type parameter, so <code>HashMap&lt;&amp;str, u32, RandomState&gt;</code> and <code>HashMap&lt;&amp;str, u32, BuildHasherDefault&lt;DefaultHasher&gt;&gt;</code> are two different types, the compiler generates code for each [S5], and a function that takes one will not accept the other: rustc 1.100.0 reports E0308, mismatched types (<code>evidence/ev07_strategy_type_mismatch.rs</code> and <code>.stderr</code>, beside this article; not yet in <code>compile-fail/</code>). The Rust patterns book describes Strategy in the same terms as the original, a family of interchangeable algorithms each in its own type [S2, ch. 7, "Strategy pattern"].</p>

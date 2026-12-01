@@ -133,11 +133,9 @@ fn main() &#123;
 </code></pre>
 <p>Run it from the <code>examples/</code> directory.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep01
-</code></pre>
-<pre><code class="language-text">preview: Run tests
-still available: Run tests
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep01</span>
+<span class="wr-terminal__out">preview: Run tests
+still available: Run tests</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>Both lines read the same <code>Action</code>, and the second one reads it after <code>preview</code> has been called twice. To see why the signature is written that way, start where this page started, with PHP.</p>
 <h2 class="wr-display ri-h2">Two variables, one object</h2>
 <p>Take a look at Example 2, the PHP comparison described at the top of this page.</p>
@@ -171,9 +169,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Compile it. The diagnostic is E0382, and it reads “borrow of moved value”:</p>
-<pre><code class="language-sh">rustc --edition=2024 compile-fail/fail01.rs
-</code></pre>
-<pre><code class="language-text">error[E0382]: borrow of moved value: `action`
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --edition=2024 compile-fail/fail01.rs</span>
+<span class="wr-terminal__out"><span class="wr-terminal__err">error[E0382]: borrow of moved value: `action`</span>
   --&gt; compile-fail/fail01.rs:10:20
    |
  8 |     let action = Action &#123; title: &quot;Run tests&quot;.into() &#125;;
@@ -199,10 +196,9 @@ note: if `Action` implemented `Clone`, you could clone the value
  9 |     preview(action);
    |             ------ you could clone this value
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0382`.
-</code></pre>
+For more information about this error, try `rustc --explain E0382`.</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>Read <code>preview(action: Action)</code> first. The parameter has type <code>Action</code>, with no <code>&amp;</code>. This <code>Action</code> contains an owned <code>String</code> and does not implement <code>Copy</code>, so the call <code>preview(action)</code> moves ownership into the parameter. The later <code>println!</code> tries to borrow the moved value through <code>action.title</code>, and that borrow is what the compiler reports: “value borrowed here after move”, on line 10.</p>
 <p>The body only prints, and that does not revise the contract. Rust checks the interface we wrote. A caller should not have to read a function's implementation to learn whether passing a value gives it away.</p>
 <h2 class="wr-display ri-h2">Borrowing the action</h2>
@@ -287,6 +283,25 @@ For more information about this error, try `rustc --explain E0382`.
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

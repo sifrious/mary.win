@@ -58,13 +58,14 @@ button {
     --blue: #8dc6d8;
     --peri: #b0bbd4;
 
-    /* Deepened pastels (text-safe on light plates) */
-    --pink-deep: #e26fb4;
-    --peach-deep: #d99a63;
-    --gold-deep: #c9a83c;
-    --teal-mid: #2fa8a0;
-    --blue-deep: #5b9cc2;
-    --peri-deep: #8291c4;
+    /* Deepened pastels: each at least 3.3:1 on the light wash (#b8e9e8),
+       the WCAG AA floor for display-size text such as the hero gradient. */
+    --pink-deep: #d63495;
+    --peach-deep: #ac672a;
+    --gold-deep: #8e7627;
+    --teal-mid: #268680;
+    --blue-deep: #3d7fa5;
+    --peri-deep: #6376b5;
 
     /* Teal inks */
     --ink-900: #165050;
@@ -79,10 +80,10 @@ button {
     --plate-2: #d9f2f1;
     --ink: var(--ink-900);
     --soft: #2a6560;
-    --muted: #4a7a76;
+    --muted: #3f6965; /* 4.6:1 on plate-2 and the wash; small text */
     --accent: var(--ink-800);
-    --accent-2: var(--teal-mid);
-    --pop: #d5569f;
+    --accent-2: #1e6c67; /* labels at 10px need 4.5:1 */
+    --pop: #ae2b76; /* error text and stamps: 4.6:1 */
     --line: var(--ink-800);
     --hair: #cfe9e8;
     --leader: var(--aqua-bright);
@@ -962,4 +963,129 @@ button {
     .wr-card:hover {
         transform: none;
     }
+}
+
+/* ------------------------------------------------------------
+   TERMINAL — shell commands, their output and a copy button.
+   Markup from the course-page generator (terminal_blocks.py). Dark in both themes;
+   every colour on it is at least 4.7:1 on its background.
+   ------------------------------------------------------------ */
+.wr-terminal {
+    position: relative;
+    margin: 0 0 22px;
+    border: 1px solid var(--line);
+    background: var(--night-950);
+    box-shadow: var(--shadow-card);
+    color: #ebf9f9;
+}
+
+.wr-terminal__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 10px 7px 14px;
+    background: var(--night-800);
+    border-bottom: 1px solid #2a5f5c;
+}
+
+.wr-terminal__dots {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.wr-terminal__dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.wr-terminal__dots i:nth-child(2) {
+    background: var(--gold);
+}
+
+.wr-terminal__dots i:nth-child(3) {
+    background: var(--aqua);
+}
+
+.wr-terminal__title {
+    flex: 1;
+    font-size: var(--text-label-size);
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    color: #c6e4e1;
+}
+
+.wr-terminal__copy {
+    font: inherit;
+    font-size: var(--text-label-size);
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    color: #ebf9f9;
+    background: transparent;
+    border: 1px solid var(--aqua-bright);
+    padding: 5px 10px;
+    min-height: 28px;
+    cursor: pointer;
+}
+
+.wr-terminal__copy:hover {
+    background: var(--aqua-bright);
+    color: var(--night-950);
+}
+
+.wr-terminal .wr-terminal__copy:focus-visible {
+    outline: 3px solid var(--aqua-bright);
+    outline-offset: 2px;
+}
+
+.wr-terminal > pre.wr-terminal__body {
+    margin: 0;
+    padding: 14px 18px 16px;
+    background: transparent;
+    color: #ebf9f9;
+    border: 0;
+    box-shadow: none;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.wr-terminal__cmd,
+.wr-terminal__cont {
+    color: #ebf9f9;
+    font-weight: 500;
+}
+
+.wr-terminal__cmd::before {
+    content: '$ ';
+    content: '$ ' / '';
+    color: var(--aqua-bright);
+    user-select: none;
+}
+
+.wr-terminal__comment {
+    color: #7fa9a4;
+}
+
+.wr-terminal__out {
+    color: #c6e4e1;
+}
+
+.wr-terminal__err {
+    color: var(--pink);
+}
+
+.wr-terminal__warn {
+    color: var(--gold);
+}
+
+.wr-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }

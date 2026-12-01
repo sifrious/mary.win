@@ -155,10 +155,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it, and once both assertions pass it prints one line:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep09
-</code></pre>
-<pre><code class="language-text">the caller controls assembly
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep09</span>
+<span class="wr-terminal__out">the caller controls assembly</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The runner that became two types</h2>
 <p><code>Runner&lt;E&gt;</code> had no opinion about executors. It held one field, <code>executor: E</code>, and its constructor was a single line, <code>Self &#123; executor &#125;</code>, which kept whatever it was handed the way a coat hook keeps whatever coat is hung on it. It understood itself to be one struct with one job. <code>main</code> built it twice, once around <code>Preview</code> and once around a <code>RecordingFake</code> carrying the words <code>chosen by test</code>, and the compiler had made two types of it: <code>Runner&lt;Preview&gt;</code> and <code>Runner&lt;RecordingFake&gt;</code>.</p>
 <p>Sometimes a class has an interface, a constructor parameter, and a test double, and you still can't say which implementation a real call ends up using. Thankfully, in this example the answer is a path you can trace in three steps. Take another look at Example 1.</p>
@@ -178,12 +176,11 @@ fn main() &#123;
 <p>So the route works here. The same check belongs at your application's real entry points, and the questions there are about lifecycle, not about whether interfaces are fashionable. Take one feature and its entry point: the HTTP request, the queued job, or the console command. Can it reach the substituted implementation? Was the fake bound before the consumer was resolved, or after? Is a cached driver still holding the old object?</p>
 <h2 class="wr-display ri-h2">Testing</h2>
 <p>The test that matters here is a deliberate break. Change <code>Runner::run()</code> to call <code>Preview.execute(title)</code> directly. <code>probe</code> still stores a <code>RecordingFake</code>, but <code>run()</code> now bypasses that field, so the second assertion receives <code>preview: tests</code> instead of <code>chosen by test: tests</code>. This change was run on rustc 1.100.0 in a copy of the file saved as <code>tmp/ep09_bypass.rs</code>, which is the path in the first line. It exited with status 101:</p>
-<pre><code class="language-text">thread 'main' (32) panicked at tmp/ep09_bypass.rs:34:5:
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">thread 'main' (32) panicked at tmp/ep09_bypass.rs:34:5:
 assertion `left == right` failed
   left: &quot;preview: tests&quot;
  right: &quot;chosen by test: tests&quot;
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-</code></pre>
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</span></code></pre></div>
 <p>Restore <code>self.executor.execute(title)</code> afterward and run again. The break shows that the fake-prefix assertion detects a broken substitution path, rather than restating the implementation.</p>
 <p>You can also extend the path. Add a <code>PrefixExecutor</code> whose prefix comes from a command-line argument. Before you change <code>Runner</code>, decide where argument parsing belongs, and trace the path you expect from input to <code>execute()</code>.</p>
 <p>Once you've made that prediction, compare it with this. <code>main()</code> parses the argument, constructs <code>PrefixExecutor</code>, then passes it to <code>Runner::new()</code>. <code>Runner::run()</code> continues to call the stored executor, and <code>Runner</code> does not need to read process arguments. That leaves two tests: missing configuration at the process boundary, and the configured prefix through <code>Runner</code> as a separate substitution check.</p>
@@ -252,6 +249,25 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

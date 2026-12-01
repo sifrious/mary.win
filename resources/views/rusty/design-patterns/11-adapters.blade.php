@@ -127,10 +127,9 @@ pub fn on_window_close(report: &amp;ShutdownReport) &#123;
 &#125;
 </code></pre>
 <p>The function <code>on_window_close</code> held that telling the dashboard was one statement's work. It carried a comment of three words, a URL written into its body, and a return type of nothing at all, and it finished on <code>.unwrap()</code> the way a man signs a form he has not turned over. It did not expect to be asked how the telling went. It was run on a machine where <code>hooks.example.test</code> did not resolve.</p>
-<pre><code>thread 'tests::closing_needs_the_network' (5374) panicked at src/lib.rs:20:10:
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">thread 'tests::closing_needs_the_network' (5374) panicked at src/lib.rs:20:10:
 called `Result::unwrap()` on an `Err` value: Transport(Transport &#123; kind: Dns,
-message: Some(&quot;resolve dns name 'hooks.example.test:443'&quot;), […] &#125;)
-</code></pre>
+message: Some(&quot;resolve dns name 'hooks.example.test:443'&quot;), […] &#125;)</span></code></pre></div>
 <p>That is the output of <code>cargo test -- --nocapture</code> in <code>before/</code>, shortened where marked [R1]. The other articles in the set show a compiler error at this point. This one cannot: Example 1 compiles. Its failure arrives at run time, and the crate's only test, <code>closing_needs_the_network</code>, is marked <code>#[should_panic]</code>.</p>
 <p>Three things are fixed inside those six lines. The destination is one URL. The outcome is a panic or silence, with no value a caller could inspect. And running the function at all means attempting a DNS lookup.</p>
 <h2 class="wr-display ri-h2">Predict</h2>
@@ -271,7 +270,7 @@ fn command_tool_failure_keeps_its_exit_code() &#123;
 &#125;
 </code></pre>
 <p>Both go through <code>close_window</code>, and each would fail if its adapter lost the number. <code>cargo test --locked</code>, rustc 1.97.0, Linux, exit status 0 [R1]:</p>
-<pre><code>running 7 tests
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">running 7 tests
 test tests::command_tool_failure_keeps_its_exit_code ... ok
 test tests::command_tool_that_is_not_installed_is_named ... ok
 test tests::the_caller_sees_one_interface ... ok
@@ -280,8 +279,7 @@ test tests::command_tool_succeeds ... ok
 test tests::webhook_refusal_keeps_its_status ... ok
 test tests::webhook_with_nothing_listening_is_unreachable ... ok
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-</code></pre>
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s</span></code></pre></div>
 <p>The saved <code>test-output.txt</code> lists the same seven names, all <code>ok</code>. It records no toolchain.</p>
 <p>What the seven do not show. The webhook tests talk to a listener the test starts on <code>127.0.0.1</code> (<code>serve_once</code>, lines 119 to 130), which answers with a fixed status line and checks nothing about the request, so no test confirms the method, the path or the body. The "nothing listening" test assumes port 9 on the local machine is closed. The command tests run <code>true</code> and <code>sh</code>, need a Unix-like <code>PATH</code>, and do not check that the summary reached the child. No test reaches the wildcard at line 79 or the <code>-1</code> at line 84. And <code>the_caller_sees_one_interface</code> is the only test that uses a sink that is neither adapter: a <code>FakeSink</code> in the test module (lines 108 to 117).</p>
 <h2 class="wr-display ri-h2">Retrieve</h2>

@@ -125,9 +125,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Before you compile it, predict the problem. Then, from the <code>examples</code> folder, hand it to the compiler:</p>
-<pre><code class="language-sh">rustc --edition=2024 compile-fail/f03_semicolon.rs
-</code></pre>
-<pre><code class="language-text">error[E0308]: mismatched types
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">rustc --edition=2024 compile-fail/f03_semicolon.rs</span>
+<span class="wr-terminal__out"><span class="wr-terminal__err">error[E0308]: mismatched types</span>
  --&gt; compile-fail/f03_semicolon.rs:1:22
   |
 1 | fn double(n: i32) -&gt; i32 &#123;
@@ -137,10 +136,9 @@ fn main() &#123;
 2 |     n * 2;
   |          - help: remove this semicolon to return this value
 
-error: aborting due to 1 previous error
+<span class="wr-terminal__err">error: aborting due to 1 previous error</span>
 
-For more information about this error, try `rustc --explain E0308`.
-</code></pre>
+For more information about this error, try `rustc --explain E0308`.</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>We'll take that message apart after a function that works.</p>
 <h2 class="wr-display ri-h2">Where is the <code>return</code>?</h2>
 <p>In PHP you'd write <code>function shippingCents(int $weightGrams): int</code>. Rust writes the same promise in nearly the same place. Take a look at Example 2, a small shipping calculator.</p>
@@ -191,7 +189,7 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it with <code>cargo run --quiet --bin b03_functions</code>:</p>
-<pre><code class="language-text">300 g -&gt; $4.99
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">300 g -&gt; $4.99
 500 g -&gt; $4.99
 1000 g -&gt; $6.99
 sum 1..4 = 6
@@ -199,8 +197,7 @@ sum 1..=3 = 6
 countdown 3
 countdown 2
 countdown 1
-first number whose square is over 10: 4
-</code></pre>
+first number whose square is over 10: 4</span></code></pre></div>
 <p>Start with <code>shipping_cents(weight_grams: u32) -&gt; u32</code>. It takes a weight and returns cents. Parameter types are required. The <code>-&gt; u32</code> is the return type; a function with no <code>-&gt;</code> returns <code>()</code>, the empty value. The body is one <code>if</code>. Up to 500 grams it evaluates to <code>499</code>, and above that it evaluates the arithmetic. In Rust, <code>if</code> is an <em>expression</em>: it produces a value. Here that value is the function's return value, so neither branch says <code>return</code>.¹</p>
 <h2 class="wr-display ri-h2">One character decides</h2>
 <p>The function <code>double</code> held the position that it returned an <code>i32</code>. Its signature said so, after the arrow. Its body was one line, <code>n * 2;</code>, which multiplied the argument by two and then, because of the character at the end, set the result down like a cup left on the counter instead of handed across. <code>main</code> asked for <code>double(4)</code>. The compiler reported that <code>double</code> implicitly returns <code>()</code> as its body has no tail or <code>return</code> expression.</p>
@@ -246,13 +243,12 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Run it with <code>cargo run --quiet --bin b03_range_patterns</code>, and run the PHP file with <code>php php/b03_match.php</code>. Both print the same six lines:</p>
-<pre><code class="language-text">-2 -&gt; out of stock
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">-2 -&gt; out of stock
 0 -&gt; out of stock
 1 -&gt; low stock
 9 -&gt; low stock
 10 -&gt; in stock
-250 -&gt; in stock
-</code></pre>
+250 -&gt; in stock</span></code></pre></div>
 <p>Inside <code>match quantity</code>, the arm <code>..=0</code> covers zero and below, <code>1..=9</code> covers one to nine, and <code>_</code> covers everything else. A range pattern is a pattern, a shape the matched value is compared to, with three parts: a lower bound, the <code>..</code> or <code>..=</code>, and an upper bound. Either bound can be left off, and it matches every value between them. Ranges in patterns only work for numbers and <code>char</code>. For now, read each arm as "if the value is in this band".</p>
 <p>Does 9 match the pattern <code>1..9</code>? No. <code>1..9</code> stops before 9, just like the loop range. Write <code>1..=9</code> when the end belongs in the band.</p>
 <p>So the arms say the bands, and the Rust output matches the PHP output line for line. Now ask where the bands came from. Is 9 "low stock" because someone who runs the stockroom said so, or because 9 was the number that came to mind? When the threshold moves, which file changes, and who notices? Should the number live in the arm at all?</p>
@@ -332,6 +328,25 @@ fn main() &#123;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

@@ -167,10 +167,8 @@ fn main() &#123;
 </code></pre>
 <p>Before you run it, predict what <code>finish()</code> returns on a pending task, and what a second call to <code>start()</code> returns after the first one succeeds. Then compare your predictions with the assertions in <code>main()</code>.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep13
-</code></pre>
-<pre><code class="language-text">the allowed transitions are explicit
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep13</span>
+<span class="wr-terminal__out">the allowed transitions are explicit</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The call that came too early</h2>
 <p>The call <code>task.finish("early".into())</code> held that a task could be finished as soon as someone had an output for it. It sat on the fourth line of <code>main</code>, before anything had called <code>start</code>, and it carried the string <code>"early"</code>. <code>finish</code> checked the status, found <code>Status::Pending</code>, and returned <code>Err(TransitionError::NotRunning)</code>. The status stayed <code>Pending</code>.</p>
 <p>Sometimes a record can be saved in a state the product forbids, and the only thing preventing it is that every writer remembers the rule. Thankfully, some rules fit in the type. Take another look at Example 1.</p>
@@ -292,6 +290,25 @@ fn main() &#123;
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>

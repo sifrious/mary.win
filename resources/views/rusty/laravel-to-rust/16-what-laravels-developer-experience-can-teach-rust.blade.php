@@ -154,10 +154,8 @@ fn main() &#123;
 </code></pre>
 <p>Before you run it, predict the preview of <code>" tests "</code>, and then the constructor result for a blank string. The assertions check both.</p>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep16
-</code></pre>
-<pre><code class="language-text">Would run: tests
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep16</span>
+<span class="wr-terminal__out">Would run: tests</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <h2 class="wr-display ri-h2">The blank title</h2>
 <p>The call <code>RunRequest::new(" ")</code> held that a string was a title as long as it had something in it. It had one character, a space, and it sat in the second assertion of <code>main</code>, inside <code>matches!</code>. <code>new</code> turned it into an owned <code>String</code>, trimmed it, and found nothing left. It returned <code>Err(RequestError::EmptyTitle)</code>, and no <code>RunRequest</code> was made.</p>
 <p>Sometimes a signature compiles and still leaves the caller guessing what each parameter means and how to build a valid value. Laravel's emphasis on named operations and runnable examples is a useful standard for that problem. Take another look at Example 1.</p>
@@ -221,10 +219,8 @@ fn main() &#123;
 &#125;
 </code></pre>
 <p>Expected output:</p>
-<pre><code class="language-sh">cargo run --quiet --bin pattern_lab
-</code></pre>
-<pre><code class="language-text">[local] Would run: tests
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin pattern_lab</span>
+<span class="wr-terminal__out">[local] Would run: tests</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p><strong>Example 3. The same wrapper in PHP (<code>pattern-lab.php</code>)</strong></p>
 <pre><code class="language-php">&lt;?php
 declare(strict_types=1);
@@ -289,10 +285,8 @@ assert($rejected);
 echo show($previewer, $request), PHP_EOL;
 </code></pre>
 <p>Expected output:</p>
-<pre><code class="language-sh">php -d zend.assertions=1 -d assert.exception=1 pattern-lab.php
-</code></pre>
-<pre><code class="language-text">[local] Would run: tests
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">php -d zend.assertions=1 -d assert.exception=1 pattern-lab.php</span>
+<span class="wr-terminal__out">[local] Would run: tests</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>In both, <code>show</code> is unchanged. It still asks for a <code>Previewer</code> and receives one.</p>
 <h2 class="wr-display ri-h2">What the series can show</h2>
 <p>Return to the first tutorial's moved value. We can now explain why <code>preview</code> should borrow an action, why a background request might need to own a snapshot, and why a result should distinguish rejection from successful work. The evidence is attached to named examples, so take them one at a time.</p>
@@ -307,7 +301,7 @@ echo show($previewer, $request), PHP_EOL;
 &#125;
 </code></pre>
 <p>The first version is refused where <code>main</code> uses <code>action</code> after the call:</p>
-<pre><code class="language-text">error[E0382]: borrow of moved value: `action`
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out"><span class="wr-terminal__err">error[E0382]: borrow of moved value: `action`</span>
   --&gt; compile-fail/fail01.rs:10:20
    |
  8 |     let action = Action &#123; title: &quot;Run tests&quot;.into() &#125;;
@@ -315,14 +309,11 @@ echo show($previewer, $request), PHP_EOL;
  9 |     preview(action);
    |             ------ value moved here
 10 |     println!(&quot;&#123;&#125;&quot;, action.title);
-   |                    ^^^^^^^^^^^^ value borrowed here after move
-</code></pre>
+   |                    ^^^^^^^^^^^^ value borrowed here after move</span></code></pre></div>
 <p>The borrowed version runs, and its caller still has the action afterward:</p>
-<pre><code class="language-sh">cargo run --quiet --bin ep01
-</code></pre>
-<pre><code class="language-text">preview: Run tests
-still available: Run tests
-</code></pre>
+<div class="wr-terminal" role="group" aria-label="Terminal"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">TERMINAL</span><button type="button" class="wr-terminal__copy" data-copy hidden aria-label="Copy the commands">COPY</button></div><pre class="wr-terminal__body"><code><span class="wr-terminal__cmd">cargo run --quiet --bin ep01</span>
+<span class="wr-terminal__out">preview: Run tests
+still available: Run tests</span></code></pre><span class="wr-sr" role="status" aria-live="polite"></span></div>
 <p>Second, the executor-prefix assertion from Tutorial 9. The caller assembles a <code>Runner</code> around a fake executor and checks that the fake's prefix comes back:</p>
 <pre><code class="language-rust">    let probe = Runner::new(RecordingFake &#123;
         prefix: &quot;chosen by test&quot;.into(),
@@ -330,12 +321,11 @@ still available: Run tests
     assert_eq!(probe.run(&quot;tests&quot;), &quot;chosen by test: tests&quot;);
 </code></pre>
 <p>Third, the capstone's passing HTTP tests from Tutorial 15:</p>
-<pre><code class="language-text">test tests::creates_then_lists_the_normalized_record ... ok
+<div class="wr-terminal" role="group" aria-label="Output"><div class="wr-terminal__bar"><span class="wr-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wr-terminal__title">OUTPUT</span></div><pre class="wr-terminal__body"><code><span class="wr-terminal__out">test tests::creates_then_lists_the_normalized_record ... ok
 test tests::rejects_malformed_json ... ok
 test tests::rejects_blank_and_overlong_titles_without_inserting ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-</code></pre>
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</span></code></pre></div>
 <p>Each check establishes a particular behavior. None establishes the entire application's correctness. We can also say where Rust's guarantees stop. A memory-safe program can have the wrong business rule. A tested fake can conceal a broken adapter. An in-memory task can disappear on restart.</p>
 <p>So the interface is small and its checks pass. Now look at one operation in a Laravel application you work on. Could a new caller tell what it does from its name? Which of its failures would that caller see, and which would they have to find in a log? Is there a check that would fail if it broke?</p>
 <h2 class="wr-display ri-h2">Testing</h2>
@@ -410,6 +400,25 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
             });
 
             sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = false; });
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-copy]');
+                if (!b) return;
+                var t = b.closest('.wr-terminal');
+                var lines = t.querySelectorAll('.wr-terminal__cmd, .wr-terminal__cont');
+                var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+                var status = t.querySelector('[role="status"]');
+                navigator.clipboard.writeText(text).then(function () {
+                    b.textContent = 'COPIED';
+                    if (status) status.textContent = 'Copied the commands.';
+                    setTimeout(function () { b.textContent = 'COPY'; if (status) status.textContent = ''; }, 2000);
+                });
+            });
         })();
     </script>
 </body>
