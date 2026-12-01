@@ -8,9 +8,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    @php
+        // Built from config('app.url'), like the sitemap, so a forged Host header can't change it.
+        $canonical = rtrim((string) config('app.url'), '/').'/'.ltrim(request()->path(), '/');
+    @endphp
     <title>@yield('title') — mary.win</title>
     <meta name="description" content="@yield('description')" />
     <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="canonical" href="{{ $canonical }}" />
+    <meta property="og:type" content="@yield('og_type', 'article')" />
+    <meta property="og:site_name" content="mary.win" />
+    <meta property="og:title" content="@yield('title')" />
+    <meta property="og:description" content="@yield('description')" />
+    <meta property="og:url" content="{{ $canonical }}" />
+    <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -65,6 +77,20 @@
         .tt-status--draft { margin-bottom: 40px; }
         .tt-pager { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 34px; }
         .wr-row { flex-wrap: wrap; }
+        .tt-features { list-style: none; margin: 0; padding: 0; gap: 30px 40px; }
+        .tt-feature { border-top: 1px solid var(--line); padding-top: 16px; }
+        .tt-feature h3 { font-family: var(--font-display); font-weight: 900; color: var(--ink); font-size: var(--display-sm); line-height: 1.2; margin: 0 0 10px; }
+        .tt-feature p { font-size: 13px; line-height: var(--leading-body); color: var(--soft); margin: 0; }
+        .tt-feature code, .tt-steps code { font-family: var(--font-mono); font-size: 0.95em; background: var(--plate-2); border: 1px solid var(--hair); padding: 1px 5px; overflow-wrap: anywhere; }
+        .tt-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; max-width: min(76ch, 100%); }
+        .tt-steps li { display: grid; grid-template-columns: 3ch 1fr; gap: 14px; font-size: 14px; line-height: var(--leading-body); color: var(--soft); }
+        .tt-steps strong { color: var(--ink); font-weight: 600; }
+        .tt-steps .tt-n { font-size: 13px; padding-top: 2px; color: var(--accent-2); font-weight: 600; }
+        .tt-term { max-width: min(86ch, 100%); }
+        .tt-term pre { background: var(--plate); color: var(--soft); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; line-height: 1.65; }
+        .tt-term .tt-cmd { color: var(--ink); font-weight: 600; }
+        .tt-term .tt-omit { color: var(--muted); font-style: italic; }
+        .tt-slot { color: var(--muted); font-style: italic; }
         @media (max-width: 480px) { .tt-title { font-size: clamp(32px, 10.5vw, 44px); } .tt-prose { font-size: 13.5px; } }
     </style>
 </head>

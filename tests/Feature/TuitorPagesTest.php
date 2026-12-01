@@ -86,12 +86,16 @@ const TUITOR_DEMO_ITEMS = ['course.json', 'notes/01-first.md', 'notes/02-second.
 
 test('the learn page renders and keeps the public-page promises', function () {
     $html = $this->get('/tuitor')->assertOk()
-        ->assertSee('Learn with')
+        ->assertSee('Lessons that check')
+        ->assertSeeInOrder(['See it', 'What makes it', 'How it', 'The', 'courses.', 'Get', 'Everyday', 'Connect your'], false)
         ->assertSee('tuitor mcp-config')
+        ->assertSee('--client claude-code')
         ->assertSee('tuitor_check')
+        ->assertSee('tuitor_notes')
+        ->assertSee('Met with hints.')
         ->getContent();
 
-    foreach (['start', 'next', 'run', 'check', 'hint', 'ask', 'progress'] as $command) {
+    foreach (['courses', 'notes', 'start', 'next', 'run', 'answer', 'check', 'hint', 'ask', 'progress'] as $command) {
         expect($html)->toContain('<code>tuitor '.$command);
     }
 
@@ -99,6 +103,34 @@ test('the learn page renders and keeps the public-page promises', function () {
         ->and(substr_count($html, '<h1'))->toBe(1)
         ->and($html)->toContain('<meta name="robots" content="noindex, nofollow" />')
         ->and($html)->not->toContain('csrf-token');
+});
+
+test('the learn page has meta and open graph tags built from the app url', function () {
+    config(['app.url' => 'https://mary.win']);
+
+    $html = $this->get('/tuitor', ['Host' => 'evil.example'])->assertOk()->getContent();
+
+    expect($html)->toContain('<link rel="canonical" href="https://mary.win/tuitor" />')
+        ->and($html)->toContain('<meta property="og:url" content="https://mary.win/tuitor" />')
+        ->and($html)->toContain('<meta property="og:type" content="website" />')
+        ->and($html)->toContain('<meta property="og:title" content="tuitor: lessons that check your own code" />')
+        ->and($html)->toContain('<meta property="og:site_name" content="mary.win" />')
+        ->and($html)->toContain('<meta name="twitter:card" content="summary" />')
+        ->and($html)->toMatch('/<meta property="og:description" content="[^"]{40,}" \/>/')
+        ->and($html)->toMatch('/<meta name="description" content="[^"]{40,}" \/>/')
+        ->and($html)->not->toContain('evil.example');
+});
+
+test('the learn page sells only what is built', function () {
+    $page = $this->get('/tuitor')->assertOk()->getContent();
+    $html = html_entity_decode(strip_tags(substr($page, strpos($page, '<main'), strpos($page, '</main>') - strpos($page, '<main'))));
+
+    // Mary writes the puns; the slot stays a slot.
+    expect($html)->toContain('[pun slot]');
+
+    foreach (['/\$\s?\d/', '/\bpric(e|es|ing)\b/i', '/\bplans?\b/i', '/\bpaid\b/i', '/\bfree\b/i', '/\btestimonial/i', '/\b\d[\d,]*\+? (users|developers|learners)\b/i', '/\b(iphone|android|phone app|tv app|hosted mcp)\b/i', '/!/'] as $banned) {
+        expect(preg_match($banned, $html, $match))->toBe(0, 'found "'.($match[0] ?? '').'" on /tuitor');
+    }
 });
 
 test('with no install command or catalog, no page prints an install command', function () {
@@ -186,6 +218,19 @@ test('a course whose every item is approved is public, with no draft marker', fu
     $this->get('/tuitor/demo')->assertOk()->assertDontSee('Draft, not approved')
         ->assertSeeInOrder(['First lesson', 'Second lesson']);
     $this->get('/tuitor/demo/demo-01')->assertOk()->assertDontSee('Draft, not approved');
+});
+
+test('a course written by tuitor publish passes the gate as it is', function () {
+    // tests/Fixtures/tuitor-published/demo-arrays is the courses/demo-arrays directory that
+    // `tuitor publish` (sifrious/vanilla-php-reference PR #74 at 33bfac2) wrote for tuitor's own
+    // fixture course after `tuitor approve --all`. Its course.json still says "draft": publish
+    // doesn't change status, which is why the gate reads approvals and not status.
+    config(['tuitor.courses_path' => base_path('tests/Fixtures/tuitor-published')]);
+
+    $this->get('/tuitor')->assertOk()->assertSee('A test course about PHP arrays')->assertDontSee('Draft, not approved');
+    $this->get('/tuitor/demo-arrays')->assertOk()->assertDontSee('Draft, not approved');
+    $this->get('/tuitor/demo-arrays/demo-arrays-01')->assertOk()->assertSee('Try it in');
+    $this->get('/tuitor/demo-arrays/demo-arrays-02')->assertOk()->assertDontSee('Try it in');
 });
 
 test('a course with any item not approved stays a draft', function (array $approve) {

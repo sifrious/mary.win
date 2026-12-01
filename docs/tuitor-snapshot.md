@@ -42,22 +42,21 @@ There is no public download or catalog yet (Linear MME-8169). The pages print th
 
 Copy a course only after `tuitor publish` has accepted it. Publishing refuses a course with any unapproved item and names each one (tuitor SPEC R7), so a course that publishes has an `approvals.json` that covers every item.
 
-1. In the tuitor repo, publish the course. Fix and approve whatever it names, then publish again:
+1. In the tuitor repo, publish into a new, empty directory. `publish` writes only the courses whose every item is approved, and for any other course it names each unapproved item and writes nothing of it. It also holds back a course whose files still contain a `linear.app` link or an `MME-<n>` issue id. Fix and approve what it names, then publish again into another new directory:
 
    ```sh
-   php src/Tuitor/bin/tuitor publish <course_id>
+   php src/Tuitor/bin/tuitor approvals seeds/courses/<course_id>
+   php src/Tuitor/bin/tuitor publish seeds /tmp/tuitor-catalog
    ```
 
-2. Replace the course's directory in this repo with the published files, byte for byte. Don't reformat the JSON or the Markdown: approvals are hashes of the exact bytes, and any change turns the course back into a draft.
+2. `publish` writes a catalog: `index.json`, each published pack version, and `courses/<course_id>/` with `course.json`, `approvals.json` and the notes, copied byte for byte. Replace the course's directory in this repo with that one. Don't reformat the JSON or the Markdown: approvals are hashes of the exact bytes, and any change turns the course back into a draft.
 
    ```sh
    rm -rf resources/data/tuitor/courses/<course_id>
-   mkdir -p resources/data/tuitor/courses/<course_id>
-   cp -R <published course dir>/course.json <published course dir>/notes <published course dir>/approvals.json \
-      resources/data/tuitor/courses/<course_id>/
+   cp -R /tmp/tuitor-catalog/courses/<course_id> resources/data/tuitor/courses/<course_id>
    ```
 
-   `<published course dir>` is where `tuitor publish` wrote the course. If it publishes in place, that is `seeds/courses/<course_id>` in the tuitor repo.
+   The packs in the catalog are not copied here. A pack item needs its approval entry, which is in `approvals.json`.
 
 3. Run the tests. The snapshot test checks the course format; the gate tests don't depend on which courses are present.
 
@@ -67,9 +66,13 @@ Copy a course only after `tuitor publish` has accepted it. Publishing refuses a 
 
 4. Open `/tuitor/<course_id>` with `TUITOR_SHOW_DRAFTS` off. A 404 means the copy is not fully approved; turn the flag on to see which items the banner names.
 
-To add a draft for review, copy the course the same way without `approvals.json` and view it with `TUITOR_SHOW_DRAFTS` on.
+To add a draft for review, copy `seeds/courses/<course_id>` from the tuitor repo without its `approvals.json`, and view it with `TUITOR_SHOW_DRAFTS` on.
 
-`tuitor publish` was not built when this page was written; the steps above follow the course and approvals format in the launch contract. If its output differs (another directory layout, or approvals kept somewhere else), update step 2 and `CourseSnapshot`.
+This repo's `.gitattributes` stores text files with LF line endings. tuitor's files are LF, so their bytes, and their hashes, survive the commit. A file with CRLF endings would be rewritten and read as changed since approval.
+
+`tests/Fixtures/tuitor-published/demo-arrays` is real `tuitor publish` output for tuitor's own fixture course. A test checks that it passes the gate unchanged, so a change on either side that breaks the hand-off fails here.
+
+These steps follow `tuitor publish` as built in `sifrious/vanilla-php-reference` PR #74 (branch `claude/tuitor-launch-core`, `src/Tuitor/shell/Publisher.php` at `33bfac2`). If its output layout changes, update step 2 and `CourseSnapshot`.
 
 ## Tonight's snapshot
 

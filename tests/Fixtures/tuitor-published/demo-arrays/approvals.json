@@ -1,0 +1,29 @@
+{
+  "course_id": "demo-arrays",
+  "approvals": [
+    {
+      "item": "course.json",
+      "sha256": "b12afbf0fc2ff4425c4c5a81103297f86bdd2295961cc5d01cbbaeef76f99156",
+      "approved_by": "Test Reviewer",
+      "approved_at": "2026-12-01T04:21:34+00:00"
+    },
+    {
+      "item": "notes/01-arrays-are-copied.md",
+      "sha256": "791fb02645d1a97db4c08582a4ebf38c889b964b5b123b6efdfa3821160b35b3",
+      "approved_by": "Test Reviewer",
+      "approved_at": "2026-12-01T04:21:34+00:00"
+    },
+    {
+      "item": "notes/02-where-the-copy-happens.md",
+      "sha256": "824b87ce3f8fa94eca3c75f570d9c3212db5b932f8ff3d2fd951eea5c805c350",
+      "approved_by": "Test Reviewer",
+      "approved_at": "2026-12-01T04:21:34+00:00"
+    },
+    {
+      "item": "pack:demo-arrays-01@1",
+      "sha256": "7ad2bba9d722f848db8346dc61a53494d8466f17fc1d4dd74b000ccdb3e107d4",
+      "approved_by": "Test Reviewer",
+      "approved_at": "2026-12-01T04:21:34+00:00"
+    }
+  ]
+}

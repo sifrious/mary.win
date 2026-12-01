@@ -1,66 +1,76 @@
-{{-- Learn with tuitor. Every fact here comes from tuitor's README.md and SPEC.md
-     (sifrious/vanilla-php-reference, src/Tuitor, at 8771a80). Describe only what is built:
-     the `notes` command and the course layer are not, so they are not on this page. --}}
+{{-- /tuitor: the page that introduces tuitor to PHP and Laravel developers, then the how-to.
+     Every claim is something tuitor does today, from its README and SPEC on
+     sifrious/vanilla-php-reference branch claude/tuitor-launch-core at 33bfac2 (PR #74),
+     and was checked by running that build. No prices, numbers, testimonials or unbuilt features.
+     Puns are Mary's: the slot below stays a slot. --}}
 @extends('tuitor.layout')
 
-@section('title', 'Learn with tuitor')
-@section('description', 'tuitor is a command-line tutor: you meet checkable standards in your own project, with your own AI assistant connected through a local MCP server.')
+@section('title', 'tuitor: lessons that check your own code')
+@section('description', 'tuitor is a command-line tutor for PHP and Laravel developers. Each lesson sets standards that tuitor checks in your own project, with your own AI assistant connected locally. tuitor uploads nothing.')
+@section('og_type', 'website')
 
 @section('main')
+    {{-- ============ HERO ============ --}}
     <section class="wr-hero">
         <div class="wr-hero__aurora" aria-hidden="true"></div>
         <div class="wr-wrap wr-hero__inner">
             <p class="wr-entry"><span class="wr-dot" aria-hidden="true"></span>TUITOR</p>
-            <h1 class="wr-display wr-hero__title tt-title">Learn with <span class="wr-grad">tuitor</span></h1>
-            <p class="wr-hero__lede">tuitor is a command-line tutor. You meet checkable standards in your own project, with your own AI assistant connected through a local MCP server. tuitor uploads nothing.</p>
+            <h1 class="wr-display wr-hero__title tt-title">Lessons that check <span class="wr-grad">your own code.</span></h1>
+            <p class="wr-hero__lede">tuitor is a command-line tutor for PHP and Laravel developers. Each lesson sets standards, and tuitor checks them against the project on your machine, with the AI assistant you already use connected locally. tuitor uploads nothing.</p>
+            <div class="wr-hero__actions">
+                <a href="#install" class="wr-btn wr-btn--cta">{{ $install->ready() ? 'INSTALL TUITOR' : 'GET STARTED' }}</a>
+                <a href="#how" class="wr-btn wr-btn--quiet">HOW IT WORKS</a>
+            </div>
         </div>
     </section>
 
+    {{-- ============ THE ARTIFACT ============ --}}
     <section class="wr-wrap tt-section">
-        <h2 class="wr-display wr-display--h2">What it <span class="wr-em">is.</span></h2>
-        <div class="tt-prose">
-            <p>A course is a list of lessons. A lesson with a pack gives you standards: goals tuitor can check, such as getting the Rust compiler to refuse a moved value with E0382. You work on them in your own project, in your own editor.</p>
-            <p><code>tuitor run</code> runs your program and keeps its output and exit status as evidence. <code>tuitor check</code> checks a standard against that evidence and names each condition that failed, with the passages of the lesson's video that teach it. A standard counts as met once any attempt passes.</p>
-            <p>Your work stays on your machine. tuitor keeps its workspace and your attempts in a <code>.tuitor</code> folder inside your project. The only thing it fetches is a pack, from the catalog, the first time you start that pack by name. It keeps a copy under <code>~/.tuitor/packs</code>, so later work needs no connection. It sends nothing from your project anywhere.</p>
-        </div>
+        <h2 class="wr-display wr-display--h2">See it <span class="wr-em">work.</span></h2>
+        @include('tuitor.partials.sample')
     </section>
 
-    <section class="wr-wrap tt-section" id="install">
-        <h2 class="wr-display wr-display--h2">Install.</h2>
-        @if ($install->ready())
-            <div class="tt-prose">
-                <pre><code>{{ $install->command() }}</code></pre>
-            </div>
-        @else
-            @include('tuitor.partials.coming')
-        @endif
-        <div class="tt-prose">
-            <p>Each lesson names the tools it needs. <code>tuitor start</code> checks for each one and, when one is missing or too old, names it and starts nothing. The Rust lessons need <code>cargo</code>.</p>
-        </div>
+    {{-- ============ WHAT MAKES IT DIFFERENT ============ --}}
+    <section class="wr-wrap tt-section" id="why">
+        <h2 class="wr-display wr-display--h2">What makes it <span class="wr-em">different.</span></h2>
+        <ul class="wr-grid-2 tt-features">
+            <li class="tt-feature">
+                <h3>Standards you can check</h3>
+                <p>Each lesson states what you should be able to do as standards. <code>tuitor check</code> tests your own project against them and names each condition that isn't met yet.</p>
+            </li>
+            <li class="tt-feature">
+                <h3>Your assistant, on your machine</h3>
+                <p><code>tuitor mcp</code> connects the AI assistant you already use as a local MCP server. The assistant gets the same answers you do, and no tool lets it mark a standard met. Only a passing check does.</p>
+            </li>
+            <li class="tt-feature">
+                <h3>Hints that point back into the lesson</h3>
+                <p>A failed check, <code>tuitor hint</code> and <code>tuitor ask</code> each quote the passage of the lesson that teaches the standard, so the next step is a passage to reread.</p>
+            </li>
+            <li class="tt-feature">
+                <h3>Nothing uploaded</h3>
+                <p>Your code, answers and attempts stay in a <code>.tuitor</code> folder in your project. The only request tuitor makes is to fetch a pack from the catalog.</p>
+            </li>
+            <li class="tt-feature">
+                <h3>Works offline once a lesson is kept</h3>
+                <p>The first time you start a pack by name, tuitor keeps a copy under <code>~/.tuitor/packs</code>. From then on, that lesson needs no connection.</p>
+            </li>
+        </ul>
     </section>
 
-    <section class="wr-wrap tt-section" id="start">
-        <h2 class="wr-display wr-display--h2">Start a <span class="wr-em">course.</span></h2>
-        <div class="tt-prose">
-            <p>Start each lesson's pack in an empty directory of its own, because each pack copies its own starting files into it. A lesson's page names its pack.</p>
-        </div>
-        @if ($install->ready())
-            <div class="tt-prose">
-                <pre><code>mkdir my-lesson &amp;&amp; cd my-lesson
-{{ $install->catalogLine() }}
-tuitor start &lt;pack&gt;
-tuitor next</code></pre>
-                <p>The <code>TUITOR_CATALOG</code> line tells tuitor where to find packs by name.</p>
-            </div>
-        @else
-            <div class="tt-prose">
-                <p>Starting a pack by name needs tuitor's public catalog. Its address comes with the first release.</p>
-            </div>
-        @endif
-        <div class="tt-prose">
-            <p>Run <code>tuitor</code> with no command, in a terminal, for a guided session that offers the same steps.</p>
-        </div>
+    {{-- ============ HOW IT WORKS ============ --}}
+    <section class="wr-wrap tt-section" id="how">
+        <h2 class="wr-display wr-display--h2">How it <span class="wr-em">works.</span></h2>
+        <ol class="tt-steps">
+            <li><span class="tt-n">01</span><span><strong>Start a lesson.</strong> In an empty directory, <code>tuitor start &lt;pack&gt;</code> checks for the tools the lesson needs and copies in its starting files.</span></li>
+            <li><span class="tt-n">02</span><span><strong>See what's next.</strong> <code>tuitor next</code> names the first standard you can work on and quotes the passage that teaches it.</span></li>
+            <li><span class="tt-n">03</span><span><strong>Write code, then check it.</strong> <code>tuitor run</code> runs your program and keeps its output as evidence. <code>tuitor check</code> says met or not met, and why.</span></li>
+            <li><span class="tt-n">04</span><span><strong>Get unstuck.</strong> <code>tuitor hint</code> shows the next hint, and <code>tuitor ask</code> finds the passages that answer a question. Your assistant can call the same tools. <code>tuitor progress</code> shows where you are.</span></li>
+        </ol>
+    </section>
 
+    {{-- ============ COURSES ============ --}}
+    <section class="wr-wrap tt-section" id="courses">
+        <h2 class="wr-display wr-display--h2">The <span class="wr-em">courses.</span></h2>
         <div class="wr-plate">
             <div class="wr-plate__head">
                 <span class="wr-label">COURSES — {{ count($courses) }}</span>
@@ -68,15 +78,51 @@ tuitor next</code></pre>
             </div>
             <ul class="wr-plate__body" style="list-style: none; margin: 0;">
                 @forelse ($courses as $course)
-                    <li class="wr-row">
-                        <a href="{{ route('tuitor.course', $course['course_id']) }}" class="wr-row__name">{{ $course['title'] }}</a>
-                        <span class="wr-leader" aria-hidden="true"></span>
-                        <span class="wr-row__status">{{ trans_choice(':count lesson|:count lessons', count($course['lessons'])) }}{{ $course['published'] ? '' : ' · Draft, not approved' }}</span>
+                    <li>
+                        <div class="wr-row">
+                            <a href="{{ route('tuitor.course', $course['course_id']) }}" class="wr-row__name">{{ $course['title'] }}</a>
+                            <span class="wr-leader" aria-hidden="true"></span>
+                            <span class="wr-row__status">{{ trans_choice(':count lesson|:count lessons', count($course['lessons'])) }}{{ $course['published'] ? '' : ' · Draft, not approved' }}</span>
+                        </div>
+                        @if (is_string($course['summary'] ?? null) && $course['summary'] !== '')
+                            <span class="tt-goal">{{ \App\Patterns\Prose::inline($course['summary']) }}</span>
+                        @endif
                     </li>
                 @empty
                     <li class="wr-row"><span class="wr-row__status">No course is published yet.</span></li>
                 @endforelse
             </ul>
+        </div>
+    </section>
+
+    {{-- ============ CALL TO ACTION: commands only when install and catalog are configured ============ --}}
+    <section class="wr-wrap tt-section" id="install">
+        <p class="wr-entry tt-slot"><em>[pun slot]</em></p>
+        <h2 class="wr-display wr-display--h2">Get <span class="wr-em">started.</span></h2>
+        @if ($install->ready())
+            <div class="tt-prose">
+                <p>Install tuitor, tell it where the catalog is, and start a lesson in an empty directory. Each lesson's page names its pack.</p>
+                <pre><code>{{ $install->command() }}
+{{ $install->catalogLine() }}
+mkdir my-lesson &amp;&amp; cd my-lesson
+tuitor start &lt;pack&gt;
+tuitor next</code></pre>
+            </div>
+        @else
+            @include('tuitor.partials.coming')
+            <div class="tt-prose">
+                <p>Starting a lesson by name also needs tuitor's public catalog, and its address comes with the same release.</p>
+            </div>
+        @endif
+    </section>
+
+    {{-- ============ THE DETAILS ============ --}}
+    <section class="wr-wrap tt-section" id="details">
+        <h2 class="wr-display wr-display--h2">Before you <span class="wr-em">start.</span></h2>
+        <div class="tt-prose">
+            <p>Start each lesson's pack in an empty directory of its own, because each pack copies its own starting files into it.</p>
+            <p>Each lesson names the tools it needs. <code>tuitor start</code> checks for each one and, when one is missing or too old, names it and starts nothing. The Rust lessons need <code>cargo</code>.</p>
+            <p><code>TUITOR_CATALOG</code> tells tuitor where to find packs by name. Run <code>tuitor</code> with no command, in a terminal, for a guided session that offers the same steps.</p>
         </div>
     </section>
 
@@ -88,23 +134,26 @@ tuitor next</code></pre>
                     <tr><th scope="col">Command</th><th scope="col">What it does</th></tr>
                 </thead>
                 <tbody>
+                    <tr><td><code>tuitor courses [dir]</code></td><td>List every course, its lessons, and which lessons have a pack.</td></tr>
+                    <tr><td><code>tuitor notes &lt;lesson&gt;</code></td><td>Read a lesson's notes in the terminal.</td></tr>
                     <tr><td><code>tuitor start &lt;pack&gt;</code></td><td>Start a pack in this project, by name or by directory.</td></tr>
                     <tr><td><code>tuitor next</code></td><td>Name the first standard you haven't met that you can work on now.</td></tr>
                     <tr><td><code>tuitor run [standard]</code></td><td>Run your program and keep its output and exit status as evidence.</td></tr>
                     <tr><td><code>tuitor answer &lt;standard&gt; &lt;text&gt;</code></td><td>Save an answer, for a standard that asks you to say something.</td></tr>
                     <tr><td><code>tuitor check [standard]</code></td><td>Check a standard against your work now. A failed check names each condition that failed.</td></tr>
                     <tr><td><code>tuitor hint [standard]</code></td><td>Show the next hint.</td></tr>
-                    <tr><td><code>tuitor ask &lt;question&gt;</code></td><td>Find the parts of the video that answer a question.</td></tr>
+                    <tr><td><code>tuitor ask &lt;question&gt;</code></td><td>Find the passages of the lesson that answer a question.</td></tr>
                     <tr><td><code>tuitor progress</code></td><td>List every standard as met, met with hints, not met, or not yet reachable.</td></tr>
                 </tbody>
             </table>
         </div>
+        <p class="tt-note"><code>courses</code> and <code>notes</code> read courses from a directory: the one you name, else <code>TUITOR_COURSES</code>, else <code>courses/</code> in a catalog directory. A catalog at a URL doesn't serve courses yet.</p>
     </section>
 
     <section class="wr-wrap tt-section" id="assistant">
         <h2 class="wr-display wr-display--h2">Connect your <span class="wr-em">assistant.</span></h2>
         <div class="tt-prose">
-            <p>Run <code>tuitor mcp-config</code> and add the entry it prints to your assistant's MCP servers. The entry looks like this, with the path to tuitor on your machine:</p>
+            <p>Run <code>tuitor mcp-config</code> in your project and add what it prints to your assistant. With no option it prints the JSON entry most assistants take, with the path to tuitor on your machine:</p>
             <pre><code class="language-json">{
     "mcpServers": {
         "tuitor": {
@@ -113,10 +162,12 @@ tuitor next</code></pre>
         }
     }
 }</code></pre>
-            <p>Your assistant then starts <code>tuitor mcp</code>, a server that talks over stdin and stdout, in your project directory. It gets the same answers you get from <code>next</code>, <code>check</code>, <code>hint</code>, <code>ask</code> and <code>progress</code>.</p>
-            <p>Its tools are <code>tuitor_next</code>, <code>tuitor_run</code>, <code>tuitor_check</code>, <code>tuitor_hint</code>, <code>tuitor_ask</code>, <code>tuitor_answer</code>, <code>tuitor_import</code>, <code>tuitor_progress</code>, <code>tuitor_replay</code> and <code>tuitor_start</code>. None of them marks a standard met; only a passing check does.</p>
+            <p>For a specific client, add <code>--client claude-code</code>, <code>--client claude-desktop</code> or <code>--client codex</code>, and tuitor prints the entry in that client's format.</p>
+            <p>Your assistant then starts <code>tuitor mcp</code>, a server that talks over stdin and stdout and reads your workspace on your machine. It gets the same answers you get from <code>next</code>, <code>check</code>, <code>hint</code>, <code>ask</code> and <code>progress</code>.</p>
+            <p>Its tools are <code>tuitor_next</code>, <code>tuitor_run</code>, <code>tuitor_check</code>, <code>tuitor_hint</code>, <code>tuitor_ask</code>, <code>tuitor_answer</code>, <code>tuitor_import</code>, <code>tuitor_progress</code>, <code>tuitor_replay</code> and <code>tuitor_start</code>, plus <code>tuitor_courses</code> and <code>tuitor_notes</code>, which only read courses. When a course has notes for the pack, <code>tuitor_hint</code> and <code>tuitor_ask</code> also return the related sections of the notes. No tool marks a standard met, records a verdict, approves or publishes.</p>
             <p>tuitor itself sends nothing. What your assistant sends to its own service is up to your assistant.</p>
         </div>
-        <p class="tt-note">Sources: tuitor's <code>README.md</code> and <code>SPEC.md</code>, in <code>src/Tuitor</code> of <code>sifrious/vanilla-php-reference</code> at <code>8771a80</code>.</p>
+        <p class="tt-note">Not verified: the <code>--client</code> entries follow each client's documented format and were tested by scripting the server over stdio, not from inside each client.</p>
+        <p class="tt-note">Sources: tuitor's <code>README.md</code> and <code>SPEC.md</code> in <code>sifrious/vanilla-php-reference</code>, branch <code>claude/tuitor-launch-core</code> at <code>33bfac2</code>, and runs of that build.</p>
     </section>
 @endsection
