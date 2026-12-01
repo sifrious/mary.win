@@ -34,7 +34,7 @@ The gate is a config flag, not a signed-in check, because mary.win has open regi
 
 ## Install and catalog commands
 
-There is no public download or catalog yet (Linear MME-8169). The pages print the install command and the `export TUITOR_CATALOG=...` line only when both `TUITOR_INSTALL_COMMAND` and `TUITOR_CATALOG` are set. The lesson pages' Try it in tuitor commands follow the same rule, because `tuitor start <pack>` by name needs the catalog. While either is blank, the pages say "Install instructions are coming with the first release." and name the lesson's pack instead of printing commands.
+There is no public download or catalog yet (Linear MME-8169). The pages print the install command and the `export TUITOR_CATALOG=...` line only when both `TUITOR_INSTALL_COMMAND` and `TUITOR_CATALOG` are set. The lesson pages' Try it in tuitor commands follow the same rule, because `tuitor start <pack>` by name needs the catalog. While either is blank, the pages say "There's no install command yet. It comes with tuitor's first public release." (`App\Tuitor\Install::COMING`) and name the lesson's pack instead of printing commands.
 
 `TUITOR_INSTALL_COMMAND` is shown exactly as written, as one block. `TUITOR_CATALOG` is the catalog's base address, the same value a learner puts in their own `TUITOR_CATALOG`.
 

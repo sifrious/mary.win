@@ -11,7 +11,7 @@ namespace App\Tuitor;
  */
 class Install
 {
-    public const COMING = 'Install instructions are coming with the first release.';
+    public const COMING = "There's no install command yet. It comes with tuitor's first public release.";
 
     private string $command;
 

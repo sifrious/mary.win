@@ -5,8 +5,8 @@
      Puns are Mary's: the slot below stays a slot. --}}
 @extends('tuitor.layout')
 
-@section('title', 'tuitor: lessons that check your own code')
-@section('description', 'tuitor is a command-line tutor for PHP and Laravel developers. Each lesson sets standards that tuitor checks in your own project, with your own AI assistant connected locally. tuitor uploads nothing.')
+@section('title', 'tuitor: lessons that check your work in your own project')
+@section('description', 'tuitor is a command-line tutor for PHP and Laravel developers. Each lesson sets standards you meet in your own project, with the AI assistant you already use connected on your machine. tuitor uploads nothing.')
 @section('og_type', 'website')
 
 @section('main')
@@ -15,8 +15,9 @@
         <div class="wr-hero__aurora" aria-hidden="true"></div>
         <div class="wr-wrap wr-hero__inner">
             <p class="wr-entry"><span class="wr-dot" aria-hidden="true"></span>TUITOR</p>
-            <h1 class="wr-display wr-hero__title tt-title">Lessons that check <span class="wr-grad">your own code.</span></h1>
-            <p class="wr-hero__lede">tuitor is a command-line tutor for PHP and Laravel developers. Each lesson sets standards, and tuitor checks them against the project on your machine, with the AI assistant you already use connected locally. tuitor uploads nothing.</p>
+            <h1 class="wr-display wr-hero__title tt-title">Lessons that check your work in <span class="wr-grad">your own project.</span></h1>
+            <p class="wr-hero__lede"><code>$other = $action</code> looked like a copy. It was one line with one equals sign, and PHP raised no objection. Then <code>tuitor check</code> reported that both variables held a handle to one object.</p>
+            <p class="wr-hero__lede">tuitor is a command-line tutor for PHP and Laravel developers. Each lesson sets standards, and you meet them in your own project, with the AI assistant you already use connected on your machine. tuitor uploads nothing.</p>
             <div class="wr-hero__actions">
                 <a href="#install" class="wr-btn wr-btn--cta">{{ $install->ready() ? 'INSTALL TUITOR' : 'GET STARTED' }}</a>
                 <a href="#how" class="wr-btn wr-btn--quiet">HOW IT WORKS</a>
@@ -36,23 +37,23 @@
         <ul class="wr-grid-2 tt-features">
             <li class="tt-feature">
                 <h3>Standards you can check</h3>
-                <p>Each lesson states what you should be able to do as standards. <code>tuitor check</code> tests your own project against them and names each condition that isn't met yet.</p>
+                <p>Sometimes you finish an exercise and can't tell whether it's right. Each tuitor lesson states what you should be able to do as standards, and <code>tuitor check</code> tests your own project against them, naming each condition that isn't met yet.</p>
             </li>
             <li class="tt-feature">
                 <h3>Your assistant, on your machine</h3>
-                <p><code>tuitor mcp</code> connects the AI assistant you already use as a local MCP server. The assistant gets the same answers you do, and no tool lets it mark a standard met. Only a passing check does.</p>
+                <p>The AI assistant you already use connects through <code>tuitor mcp</code>, a local MCP server, and gets the same answers you get from <code>next</code>, <code>check</code> and <code>hint</code>, so it can talk a failed check through with you, but none of the tools it's given can mark a standard met. Only a passing check does.</p>
             </li>
             <li class="tt-feature">
                 <h3>Hints that point back into the lesson</h3>
-                <p>A failed check, <code>tuitor hint</code> and <code>tuitor ask</code> each quote the passage of the lesson that teaches the standard, so the next step is a passage to reread.</p>
+                <p>When you're stuck, a failed check, <code>tuitor hint</code> and <code>tuitor ask</code> each quote the passage of the lesson that teaches the standard. Your next move is a passage to reread, not a guess.</p>
             </li>
             <li class="tt-feature">
                 <h3>Nothing uploaded</h3>
-                <p>Your code, answers and attempts stay in a <code>.tuitor</code> folder in your project. The only request tuitor makes is to fetch a pack from the catalog.</p>
+                <p>Your code, your answers and every attempt stay in a <code>.tuitor</code> folder inside your project. The only request tuitor sends out is for a pack from the catalog.</p>
             </li>
             <li class="tt-feature">
                 <h3>Works offline once a lesson is kept</h3>
-                <p>The first time you start a pack by name, tuitor keeps a copy under <code>~/.tuitor/packs</code>. From then on, that lesson needs no connection.</p>
+                <p>The first time you start a pack by name, tuitor keeps a copy under <code>~/.tuitor/packs</code>. After that, the lesson works without a connection.</p>
             </li>
         </ul>
     </section>
@@ -61,16 +62,22 @@
     <section class="wr-wrap tt-section" id="how">
         <h2 class="wr-display wr-display--h2">How it <span class="wr-em">works.</span></h2>
         <ol class="tt-steps">
-            <li><span class="tt-n">01</span><span><strong>Start a lesson.</strong> In an empty directory, <code>tuitor start &lt;pack&gt;</code> checks for the tools the lesson needs and copies in its starting files.</span></li>
-            <li><span class="tt-n">02</span><span><strong>See what's next.</strong> <code>tuitor next</code> names the first standard you can work on and quotes the passage that teaches it.</span></li>
-            <li><span class="tt-n">03</span><span><strong>Write code, then check it.</strong> <code>tuitor run</code> runs your program and keeps its output as evidence. <code>tuitor check</code> says met or not met, and why.</span></li>
-            <li><span class="tt-n">04</span><span><strong>Get unstuck.</strong> <code>tuitor hint</code> shows the next hint, and <code>tuitor ask</code> finds the passages that answer a question. Your assistant can call the same tools. <code>tuitor progress</code> shows where you are.</span></li>
+            <li><span class="tt-n">01</span><span><strong>Start a lesson.</strong> Make an empty directory and run <code>tuitor start &lt;pack&gt;</code> in it. tuitor checks for the tools the lesson needs, names any that are missing, and copies in the starting files.</span></li>
+            <li><span class="tt-n">02</span><span><strong>See what's next.</strong> Run <code>tuitor next</code>. It names the first standard you can work on and quotes the passage that teaches it.</span></li>
+            <li><span class="tt-n">03</span><span><strong>Write code, then check it.</strong> <code>tuitor run</code> runs your program and keeps the output as evidence. <code>tuitor check</code> tells you met or not met, and when it's not met, why.</span></li>
+            <li><span class="tt-n">04</span><span><strong>Get unstuck.</strong> <code>tuitor hint</code> gives you the next hint, and <code>tuitor ask</code> finds the passages that answer your question. Your assistant can call the same tools. <code>tuitor progress</code> shows where you stand.</span></li>
         </ol>
+        <div class="tt-prose" style="margin-top: 28px;">
+            <p>So the check passes. Did you see why, or did a hint carry you there? <code>tuitor progress</code> keeps that difference, listing a passed standard as met or as met with hints.</p>
+        </div>
     </section>
 
     {{-- ============ COURSES ============ --}}
     <section class="wr-wrap tt-section" id="courses">
         <h2 class="wr-display wr-display--h2">The <span class="wr-em">courses.</span></h2>
+        <div class="tt-prose">
+            <p>Each course is a list of lessons. A lesson's page has its notes and, when the lesson has a pack, how to try it in tuitor. A course appears here once every part of it is approved.@if (config('tuitor.show_drafts')) Drafts appear too, marked, because <code>TUITOR_SHOW_DRAFTS</code> is on.@endif</p>
+        </div>
         <div class="wr-plate">
             <div class="wr-plate__head">
                 <span class="wr-label">COURSES — {{ count($courses) }}</span>
@@ -101,7 +108,7 @@
         <h2 class="wr-display wr-display--h2">Get <span class="wr-em">started.</span></h2>
         @if ($install->ready())
             <div class="tt-prose">
-                <p>Install tuitor, tell it where the catalog is, and start a lesson in an empty directory. Each lesson's page names its pack.</p>
+                <p>Take a look at the commands below: install tuitor, tell it where the catalog is, then start a lesson in an empty directory. Each lesson's page names its pack.</p>
                 <pre><code>{{ $install->command() }}
 {{ $install->catalogLine() }}
 mkdir my-lesson &amp;&amp; cd my-lesson
@@ -111,7 +118,7 @@ tuitor next</code></pre>
         @else
             @include('tuitor.partials.coming')
             <div class="tt-prose">
-                <p>Starting a lesson by name also needs tuitor's public catalog, and its address comes with the same release.</p>
+                <p>Starting a lesson by name needs the public catalog too, and its address comes with that release.</p>
             </div>
         @endif
     </section>

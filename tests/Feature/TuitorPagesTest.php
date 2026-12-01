@@ -86,7 +86,11 @@ const TUITOR_DEMO_ITEMS = ['course.json', 'notes/01-first.md', 'notes/02-second.
 
 test('the learn page renders and keeps the public-page promises', function () {
     $html = $this->get('/tuitor')->assertOk()
-        ->assertSee('Lessons that check')
+        ->assertSee('Lessons that check your work in')
+        ->assertSee('<code>$other = $action</code> looked like a copy.', false)
+        ->assertSee('So the check passes.')
+        ->assertSee('A course appears here once every part of it is approved.')
+        ->assertDontSee('Drafts appear too')
         ->assertSeeInOrder(['See it', 'What makes it', 'How it', 'The', 'courses.', 'Get', 'Everyday', 'Connect your'], false)
         ->assertSee('tuitor mcp-config')
         ->assertSee('--client claude-code')
@@ -113,7 +117,7 @@ test('the learn page has meta and open graph tags built from the app url', funct
     expect($html)->toContain('<link rel="canonical" href="https://mary.win/tuitor" />')
         ->and($html)->toContain('<meta property="og:url" content="https://mary.win/tuitor" />')
         ->and($html)->toContain('<meta property="og:type" content="website" />')
-        ->and($html)->toContain('<meta property="og:title" content="tuitor: lessons that check your own code" />')
+        ->and($html)->toContain('<meta property="og:title" content="tuitor: lessons that check your work in your own project" />')
         ->and($html)->toContain('<meta property="og:site_name" content="mary.win" />')
         ->and($html)->toContain('<meta name="twitter:card" content="summary" />')
         ->and($html)->toMatch('/<meta property="og:description" content="[^"]{40,}" \/>/')
@@ -197,7 +201,7 @@ test('a draft course is hidden while drafts are off', function () {
 test('with drafts on, a draft course renders with the marker and names every unapproved item', function () {
     config(['tuitor.show_drafts' => true]);
 
-    $this->get('/tuitor')->assertOk()->assertSee('Laravel to Rust')->assertSee('Draft, not approved');
+    $this->get('/tuitor')->assertOk()->assertSee('Laravel to Rust')->assertSee('Draft, not approved')->assertSee('Drafts appear too, marked');
 
     $course = $this->get('/tuitor/laravel-to-rust')->assertOk()
         ->assertSee('Draft, not approved')
