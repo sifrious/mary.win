@@ -93,6 +93,18 @@ Route::view('/rusty/design-patterns/10-actors', 'rusty.design-patterns.10-actors
 Route::view('/rusty/design-patterns/11-adapters', 'rusty.design-patterns.11-adapters')->name('rusty.design-patterns.11-adapters');
 Route::view('/rusty/design-patterns/12-raii', 'rusty.design-patterns.12-raii')->name('rusty.design-patterns.12-raii');
 
+// RUSTY: the Rust beginner track. Public and indexed.
+Route::view('/rusty/beginner', 'rusty.beginner.index')->name('rusty.beginner');
+Route::view('/rusty/beginner/b01-cargo-and-composer', 'rusty.beginner.b01-cargo-and-composer')->name('rusty.beginner.b01-cargo-and-composer');
+Route::view('/rusty/beginner/b02-variables-and-types', 'rusty.beginner.b02-variables-and-types')->name('rusty.beginner.b02-variables-and-types');
+Route::view('/rusty/beginner/b03-functions-and-control-flow', 'rusty.beginner.b03-functions-and-control-flow')->name('rusty.beginner.b03-functions-and-control-flow');
+Route::view('/rusty/beginner/b04-vec-and-hashmap', 'rusty.beginner.b04-vec-and-hashmap')->name('rusty.beginner.b04-vec-and-hashmap');
+Route::view('/rusty/beginner/b05-structs-and-methods', 'rusty.beginner.b05-structs-and-methods')->name('rusty.beginner.b05-structs-and-methods');
+Route::view('/rusty/beginner/b06-enums-and-match', 'rusty.beginner.b06-enums-and-match')->name('rusty.beginner.b06-enums-and-match');
+Route::view('/rusty/beginner/b07-option-and-result', 'rusty.beginner.b07-option-and-result')->name('rusty.beginner.b07-option-and-result');
+Route::view('/rusty/beginner/b08-modules-and-crates', 'rusty.beginner.b08-modules-and-crates')->name('rusty.beginner.b08-modules-and-crates');
+Route::view('/rusty/beginner/b09-reading-compiler-errors', 'rusty.beginner.b09-reading-compiler-errors')->name('rusty.beginner.b09-reading-compiler-errors');
+
 // PATTERNS: an index and one page per design pattern the talks address.
 // Read from resources/patterns/*.php by PatternLibrary. No database, no session.
 Route::get('/patterns', function (PatternLibrary $library) {
