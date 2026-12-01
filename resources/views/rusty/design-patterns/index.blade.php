@@ -108,35 +108,8 @@
                 </div>
             </section>
 
-            <section class="wr-wrap wr-section" style="padding-top: 22px;">
-                <h2 class="wr-display wr-display--h2">Start with <span class="wr-em">the videos.</span></h2>
-                <div class="wr-plate">
-                    <div class="wr-plate__head">
-                        <span class="wr-label">OVERVIEW — 3 VIDEOS</span>
-                        <span class="wr-plate__bar" aria-hidden="true"></span>
-                    </div>
-                    <ul class="wr-plate__body">
-                        <li class="wr-row">
-                            <span class="wr-row__name">The life of one value</span>
-                            <span class="wr-leader" aria-hidden="true"></span>
-                            <span class="wr-row__status">video · not published yet</span>
-                        </li>
-                        <li class="wr-row">
-                            <span class="wr-row__name">One request, two runtimes</span>
-                            <span class="wr-leader" aria-hidden="true"></span>
-                            <span class="wr-row__status">video · not published yet</span>
-                        </li>
-                        <li class="wr-row">
-                            <span class="wr-row__name">Through the compiler</span>
-                            <span class="wr-leader" aria-hidden="true"></span>
-                            <span class="wr-row__status">video · not published yet</span>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
-            <section class="wr-wrap wr-section" style="padding-bottom: 80px;">
-                <h2 class="wr-display wr-display--h2">Then <span class="wr-em">the patterns.</span></h2>
+            <section class="wr-wrap wr-section" style="padding-top: 22px; padding-bottom: 80px;">
+                <h2 class="wr-display wr-display--h2">The <span class="wr-em">patterns.</span></h2>
                 <p class="ri-note">Each pattern follows one stop in The life of one value. Every article starts with a learning question, shows code that does not compile or does not work, and ends with a test, two questions to answer from memory, and a summary.</p>
                 <div class="wr-plate">
                     <div class="wr-plate__head">
