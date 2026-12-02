@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Livewire\Games;
 
 use App\Games\LicensePlates\SeedSource;
-use App\Games\LicensePlates\StateFormatList;
-use App\Games\LicensePlates\WordList;
 use LicensePlates\Core\Plate;
 use LicensePlates\Core\Round;
 use LicensePlates\Core\Rules;
 use LicensePlates\Core\Settings;
 use LicensePlates\Core\SettingsResult;
+use LicensePlates\StateFormatList;
+use LicensePlates\WordList;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
