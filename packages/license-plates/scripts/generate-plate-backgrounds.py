@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "resources" / "plates"
-FONT = "Arial, Helvetica, sans-serif"
+FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
 def name_style(name: str) -> tuple[int, int]:
@@ -128,10 +128,18 @@ def wave(y: int, color: str) -> str:
     )
 
 
+# The game's letters sit in this band. Motifs must stay outside it, or behind
+# a calm solid backing of the field color (see render()).
+LETTER_BAND_TOP = 170
+LETTER_BAND_BOTTOM = 470
+
+
 def rainbow_stripes() -> str:
+    # Thin stripes at the very top, ending well above the state name (baseline y=96,
+    # cap tops around y=45 for a 68px name). Leave at least 10 units of clear field.
     colors = ["#c41e3a", "#e07a2f", "#f0c14d", "#2d6a4f", "#1d4e89", "#5b2c6f"]
-    h = 9
-    return "".join(band(4 + i * h, h, c) for i, c in enumerate(colors))
+    h = 4
+    return "".join(band(i * h, h, c) for i, c in enumerate(colors))
 
 
 def diamond(cx: int, cy: int, s: int, color: str) -> str:
@@ -156,11 +164,11 @@ add(
 )
 add(
     code="AK", name="Alaska", ink="dark", field="#c9a227", text="#1b3a4b",
-    motifs=mountains("0,600 0,520 180,470 320,530 480,440 640,520 820,450 980,530 1200,480 1200,600", "#1b3a4b"),
+    motifs=mountains("0,600 0,545 180,505 320,550 480,500 640,545 820,508 980,550 1200,520 1200,600", "#1b3a4b"),
 )
 add(
     code="AZ", name="Arizona", ink="dark", field="#f3e3c5", text="#7a1f2a",
-    motifs=band(0, 28, "#2a9d8f") + cactus(70, 560, "#2d6a4f") + cactus(1100, 560, "#2d6a4f"),
+    motifs=band(0, 28, "#2a9d8f") + cactus(70, 595, "#2d6a4f") + cactus(1100, 595, "#2d6a4f"),
 )
 add(
     code="AR", name="Arkansas", ink="dark", field="#f7f4ef", text="#1e3a5f",
@@ -173,8 +181,8 @@ add(
 )
 add(
     code="CO", name="Colorado", ink="dark", field="#eef6f0", text="#1b4332",
-    motifs=mountains("0,600 0,500 200,430 360,510 520,400 700,490 880,410 1040,500 1200,440 1200,600", "#2d6a4f")
-    + mountains("200,600 360,455 520,600", "#dce8e0"),
+    motifs=mountains("0,600 0,545 200,505 360,550 520,500 700,545 880,508 1040,550 1200,520 1200,600", "#2d6a4f")
+    + mountains("200,600 360,520 520,600", "#dce8e0"),
 )
 add(
     code="CT", name="Connecticut", ink="dark", field="#f6f3ec", text="#0b1f3a",
@@ -202,7 +210,7 @@ add(
 add(
     code="ID", name="Idaho", ink="dark", field="#f7f4ef", text="#1b4332",
     motifs=band(0, 32, "#b22222")
-    + mountains("0,600 0,530 220,470 400,540 620,460 860,530 1200,480 1200,600", "#1b4332"),
+    + mountains("0,600 0,545 220,510 400,550 620,500 860,545 1200,520 1200,600", "#1b4332"),
 )
 add(
     code="IL", name="Illinois", ink="dark", field="#ffffff", text="#0b1f3a",
@@ -214,7 +222,7 @@ add(
 )
 add(
     code="IA", name="Iowa", ink="dark", field="#f7fbff", text="#0b1f3a",
-    motifs=band(530, 14, "#2d6a4f") + band(544, 56, "#c4ddb7"),
+    motifs=band(520, 14, "#2d6a4f") + band(534, 66, "#c4ddb7"),
 )
 add(
     code="KS", name="Kansas", ink="dark", field="#fffaf0", text="#0b1f3a",
@@ -230,7 +238,7 @@ add(
 )
 add(
     code="ME", name="Maine", ink="dark", field="#f7fbff", text="#0b1f3a",
-    motifs=pine(70, 540, "#1b4332") + band(574, 26, "#1b4332"),
+    motifs=pine(70, 592, "#1b4332", 0.75) + band(574, 26, "#1b4332"),
 )
 add(
     code="MD", name="Maryland", ink="dark", field="#f2d44a", text="#1a1a1a",
@@ -261,12 +269,12 @@ add(
     defs='<linearGradient id="mt-bg" x1="0" y1="0" x2="0" y2="1">'
          '<stop offset="0" stop-color="#8ec6e8"/><stop offset="1" stop-color="#d5eaf6"/></linearGradient>',
     field_fill="url(#mt-bg)",
-    motifs=mountains("0,600 0,500 160,440 300,510 480,400 660,500 840,420 1020,510 1200,450 1200,600", "#3d5a73"),
+    motifs=mountains("0,600 0,545 160,510 300,550 480,500 660,545 840,508 1020,550 1200,520 1200,600", "#3d5a73"),
 )
 add(
     code="NE", name="Nebraska", ink="dark", field="#f7f4ef", text="#0b1f3a",
     motifs=band(118, 6, "#c9a227")
-    + '<path fill="#c4ddb7" d="M0 600 L0 540 C 300 500, 700 560, 1200 520 L 1200 600 Z"/>',
+    + '<path fill="#c4ddb7" d="M0 600 L0 555 C 300 530, 700 560, 1200 540 L 1200 600 Z"/>',
 )
 add(
     code="NV", name="Nevada", ink="light", field="#1a2f5a", text="#e8eef6",
@@ -298,7 +306,7 @@ add(
 add(
     code="ND", name="North Dakota", ink="dark", field="#e8f2fa", text="#0b1f3a",
     motifs=band(0, 16, "#0b1f3a")
-    + '<path fill="#c4ddb7" d="M0 600 L0 545 C 400 510, 800 560, 1200 530 L 1200 600 Z"/>',
+    + '<path fill="#c4ddb7" d="M0 600 L0 555 C 400 535, 800 565, 1200 545 L 1200 600 Z"/>',
 )
 add(
     code="OH", name="Ohio", ink="dark", field="#fff8f4", text="#0b1f3a",
@@ -312,7 +320,7 @@ add(
 )
 add(
     code="OR", name="Oregon", ink="dark", field="#e8d48b", text="#1b4332",
-    motifs=pine(70, 545, "#1b4332", 1.15) + band(580, 20, "#1b4332"),
+    motifs=pine(70, 592, "#1b4332", 0.8) + band(580, 20, "#1b4332"),
 )
 add(
     code="PA", name="Pennsylvania", ink="dark", field="#f0c14d", text="#0b1f3a",
@@ -328,7 +336,7 @@ add(
 )
 add(
     code="SD", name="South Dakota", ink="dark", field="#f6edd4", text="#0b1f3a",
-    motifs='<path fill="#cbb98a" d="M0 600 L0 530 C 260 500, 520 560, 780 510 C 960 480, 1100 530, 1200 520 L 1200 600 Z"/>',
+    motifs='<path fill="#cbb98a" d="M0 600 L0 550 C 260 530, 520 565, 780 540 C 960 525, 1100 555, 1200 545 L 1200 600 Z"/>',
 )
 add(
     code="TN", name="Tennessee", ink="dark", field="#ffffff", text="#0b1f3a",
@@ -340,12 +348,12 @@ add(
 )
 add(
     code="UT", name="Utah", ink="dark", field="#f4d3b0", text="#4a2c12",
-    motifs=mesa(40, 600, 220, 70, "#c26a3a") + mesa(200, 600, 260, 90, "#a85a2e")
-    + mesa(900, 600, 280, 80, "#c26a3a"),
+    motifs=mesa(40, 600, 220, 50, "#c26a3a") + mesa(200, 600, 260, 62, "#a85a2e")
+    + mesa(900, 600, 280, 55, "#c26a3a"),
 )
 add(
     code="VT", name="Vermont", ink="dark", field="#f4f7f4", text="#1b4332",
-    motifs=band(0, 28, "#1b4332") + band(572, 28, "#1b4332") + pine(1130, 545, "#1b4332", 0.9),
+    motifs=band(0, 28, "#1b4332") + band(572, 28, "#1b4332") + pine(1130, 592, "#1b4332", 0.75),
 )
 add(
     code="VA", name="Virginia", ink="dark", field="#ffffff", text="#0b1f3a",
@@ -353,13 +361,13 @@ add(
 )
 add(
     code="WA", name="Washington", ink="dark", field="#eef6fb", text="#1b4332",
-    motifs=mountains("80,600 300,470 520,600", "#c5d6e4")
-    + mountains("700,600 900,460 1100,600", "#b7cdda"),
+    motifs=mountains("80,600 300,515 520,600", "#c5d6e4")
+    + mountains("700,600 900,510 1100,600", "#b7cdda"),
 )
 add(
     code="WV", name="West Virginia", ink="dark", field="#f7f4ef", text="#0b1f3a",
     motifs=band(118, 6, "#c9a227")
-    + mountains("0,600 0,530 200,470 400,540 600,460 800,530 1000,470 1200,530 1200,600", "#5a6a4a"),
+    + mountains("0,600 0,545 200,510 400,550 600,500 800,545 1000,515 1200,545 1200,600", "#5a6a4a"),
 )
 add(
     code="WI", name="Wisconsin", ink="dark", field="#ffffff", text="#b22222",
@@ -367,7 +375,7 @@ add(
 )
 add(
     code="WY", name="Wyoming", ink="dark", field="#e8c547", text="#0b1f3a",
-    motifs=mountains("0,600 0,510 180,440 340,520 500,420 700,510 900,430 1100,520 1200,470 1200,600", "#0b1f3a"),
+    motifs=mountains("0,600 0,545 180,510 340,550 500,500 700,545 900,508 1100,550 1200,525 1200,600", "#0b1f3a"),
 )
 add(
     code="DC", name="District of Columbia", ink="dark", field="#ffffff", text="#b22222",
@@ -395,6 +403,7 @@ def render(plate: dict) -> str:
   <g clip-path="url(#{clip})">
     <rect x="0" y="0" width="1200" height="600" fill="{fill}"/>
     {motifs}
+    <rect x="0" y="{LETTER_BAND_TOP}" width="1200" height="{LETTER_BAND_BOTTOM - LETTER_BAND_TOP}" fill="{field}" data-letter-band="true"/>
     <text x="600" y="96" text-anchor="middle" font-family="{FONT}" font-size="{fs}" font-weight="700" letter-spacing="{ls}" fill="{text}">{name.upper()}</text>
   </g>
   <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
@@ -408,6 +417,7 @@ def generic_svg() -> str:
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Plain license plate background">
   <title>License plate</title>
   <rect x="0" y="0" width="1200" height="600" rx="48" ry="48" fill="#d9d4c8"/>
+  <rect x="0" y="170" width="1200" height="300" fill="#d9d4c8" data-letter-band="true"/>
   <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
   <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
 </svg>

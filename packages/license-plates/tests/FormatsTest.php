@@ -8,12 +8,13 @@ function lpRawFormats(): array
     return require __DIR__.'/../resources/state-formats.php';
 }
 
-// C8: exactly the 50 states, unique codes.
-test('C8 exactly fifty states with unique codes', function () {
+// C8: the 50 states plus D.C., unique codes.
+test('C8 fifty states plus DC with unique codes', function () {
     $codes = array_column(lpRawFormats(), 'code');
 
-    expect(count($codes))->toBe(50)
-        ->and(count(array_unique($codes)))->toBe(50);
+    expect(count($codes))->toBe(51)
+        ->and(count(array_unique($codes)))->toBe(51)
+        ->and($codes)->toContain('DC');
 });
 
 // C9: every pattern carries at least one letter slot.

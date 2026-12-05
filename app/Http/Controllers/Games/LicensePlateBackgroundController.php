@@ -57,6 +57,11 @@ class LicensePlateBackgroundController extends Controller
             $zip->addFile($resolved['path'], $resolved['filename']);
         }
 
+        $generic = Backgrounds::resolve('generic');
+        if ($generic !== null) {
+            $zip->addFile($generic['path'], $generic['filename']);
+        }
+
         $zip->close();
 
         return response()->download($zipPath, 'state-plates.zip', [

@@ -10,6 +10,18 @@ namespace LicensePlates\Art;
  */
 final class Backgrounds
 {
+    /** Game letter ink on a light field. */
+    public const LETTER_INK_DARK = '#1a1a1a';
+
+    /** Game letter ink on a dark field. */
+    public const LETTER_INK_LIGHT = '#ffffff';
+
+    /** Inclusive top of the central letter band in the 1200×600 viewBox. */
+    public const LETTER_BAND_TOP = 170;
+
+    /** Exclusive bottom of the central letter band in the 1200×600 viewBox. */
+    public const LETTER_BAND_BOTTOM = 470;
+
     /** @var array<string, array{name: string, ink: string, field: string}>|null */
     private static ?array $catalog = null;
 
@@ -104,6 +116,42 @@ final class Backgrounds
             'path' => $path,
             'filename' => $filename,
         ];
+    }
+
+    /** The hex ink the game paints over this plate's letters and digits. */
+    public static function letterInkHex(string $code): string
+    {
+        return self::ink($code) === 'light' ? self::LETTER_INK_LIGHT : self::LETTER_INK_DARK;
+    }
+
+    /**
+     * WCAG 2 contrast ratio of two #RRGGBB (or #RGB) colors.
+     */
+    public static function contrastRatio(string $a, string $b): float
+    {
+        $l1 = self::relativeLuminance($a);
+        $l2 = self::relativeLuminance($b);
+        $lighter = max($l1, $l2);
+        $darker = min($l1, $l2);
+
+        return ($lighter + 0.05) / ($darker + 0.05);
+    }
+
+    public static function relativeLuminance(string $hex): float
+    {
+        $hex = ltrim($hex, '#');
+        if (strlen($hex) === 3) {
+            $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+        }
+        $n = hexdec($hex);
+        $channels = [($n >> 16) & 0xFF, ($n >> 8) & 0xFF, $n & 0xFF];
+        $lin = [];
+        foreach ($channels as $c) {
+            $s = $c / 255;
+            $lin[] = $s <= 0.04045 ? $s / 12.92 : (($s + 0.055) / 1.055) ** 2.4;
+        }
+
+        return 0.2126 * $lin[0] + 0.7152 * $lin[1] + 0.0722 * $lin[2];
     }
 
     private static function normalize(string $code): string

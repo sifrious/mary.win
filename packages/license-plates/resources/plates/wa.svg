@@ -4,8 +4,9 @@
   <defs><clipPath id="clip-wa"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
   <g clip-path="url(#clip-wa)">
     <rect x="0" y="0" width="1200" height="600" fill="#eef6fb"/>
-    <polygon points="80,600 300,470 520,600" fill="#c5d6e4"/><polygon points="700,600 900,460 1100,600" fill="#b7cdda"/>
-    <text x="600" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#1b4332">WASHINGTON</text>
+    <polygon points="80,600 300,515 520,600" fill="#c5d6e4"/><polygon points="700,600 900,510 1100,600" fill="#b7cdda"/>
+    <rect x="0" y="170" width="1200" height="300" fill="#eef6fb" data-letter-band="true"/>
+    <text x="600" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#1b4332">WASHINGTON</text>
   </g>
   <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
   <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>

@@ -2,6 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Plain license plate background">
   <title>License plate</title>
   <rect x="0" y="0" width="1200" height="600" rx="48" ry="48" fill="#d9d4c8"/>
+  <rect x="0" y="170" width="1200" height="300" fill="#d9d4c8" data-letter-band="true"/>
   <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
   <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
 </svg>

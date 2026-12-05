@@ -4,8 +4,9 @@
   <defs><clipPath id="clip-vt"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
   <g clip-path="url(#clip-vt)">
     <rect x="0" y="0" width="1200" height="600" fill="#f4f7f4"/>
-    <rect x="0" y="0" width="1200" height="28" fill="#1b4332"/><rect x="0" y="572" width="1200" height="28" fill="#1b4332"/><g fill="#1b4332"><polygon points="1130,469.4 1113.8,494.6 1146.2,494.6"/><polygon points="1130,486.6 1104.8,519.8 1155.2,519.8"/><polygon points="1130,511.79999999999995 1097.6,545 1162.4,545"/><rect x="1124.6" y="545" width="10.8" height="19.8"/></g>
-    <text x="600" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#1b4332">VERMONT</text>
+    <rect x="0" y="0" width="1200" height="28" fill="#1b4332"/><rect x="0" y="572" width="1200" height="28" fill="#1b4332"/><g fill="#1b4332"><polygon points="1130,529.0 1116.5,550.0 1143.5,550.0"/><polygon points="1130,542.0 1109.0,571.0 1151.0,571.0"/><polygon points="1130,563.0 1103.0,592 1157.0,592"/><rect x="1125.5" y="592" width="9.0" height="16.5"/></g>
+    <rect x="0" y="170" width="1200" height="300" fill="#f4f7f4" data-letter-band="true"/>
+    <text x="600" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#1b4332">VERMONT</text>
   </g>
   <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
   <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>

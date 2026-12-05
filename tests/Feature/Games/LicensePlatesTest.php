@@ -422,3 +422,18 @@ it('deals a California plate with light letters on the blue field', function () 
                 && $res['plate']['ink'] === 'light';
         });
 });
+
+it('deals a District of Columbia plate on its background', function () {
+    lpSeeds(7);
+
+    Livewire::test(LicensePlates::class)
+        ->call('selectState', 'DC')
+        ->call('newPlate')
+        ->assertReturned(function (array $res) {
+            return $res['ok'] === true
+                && $res['plate']['code'] === 'DC'
+                && $res['plate']['background'] === '/games/license-plates/plates/dc.svg'
+                && strlen($res['plate']['letters']) === 2
+                && count($res['plate']['cells']) === 6;
+        });
+});

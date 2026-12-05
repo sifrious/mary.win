@@ -5,7 +5,8 @@
   <g clip-path="url(#clip-ar)">
     <rect x="0" y="0" width="1200" height="600" fill="#f7f4ef"/>
     <rect x="0" y="0" width="1200" height="16" fill="#c41e3a"/><rect x="0" y="16" width="1200" height="16" fill="#1e3a5f"/><rect x="0" y="568" width="1200" height="16" fill="#1e3a5f"/><rect x="0" y="584" width="1200" height="16" fill="#c41e3a"/><polygon fill="none" stroke="#1e3a5f" stroke-width="5" points="70,58 92,80 70,102 48,80"/><polygon fill="none" stroke="#1e3a5f" stroke-width="5" points="1130,58 1152,80 1130,102 1108,80"/>
-    <text x="600" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#1e3a5f">ARKANSAS</text>
+    <rect x="0" y="170" width="1200" height="300" fill="#f7f4ef" data-letter-band="true"/>
+    <text x="600" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#1e3a5f">ARKANSAS</text>
   </g>
   <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
   <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
