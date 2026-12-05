@@ -135,10 +135,11 @@ LETTER_BAND_BOTTOM = 470
 
 
 def rainbow_stripes() -> str:
-    # Thin stripes at the very top, ending well above the state name (baseline y=96,
-    # cap tops around y=45 for a 68px name). Leave at least 10 units of clear field.
+    # A visible rainbow at the very top, ending well above the Hawaii name
+    # (baseline y=112, cap tops around y=58 for a 68px name). Leave at least
+    # 10 units of clear field, and stay above the letter band (y=170).
     colors = ["#c41e3a", "#e07a2f", "#f0c14d", "#2d6a4f", "#1d4e89", "#5b2c6f"]
-    h = 4
+    h = 7
     return "".join(band(i * h, h, c) for i, c in enumerate(colors))
 
 
@@ -205,6 +206,7 @@ add(
 )
 add(
     code="HI", name="Hawaii", ink="dark", field="#f7fbff", text="#1e3a5f",
+    name_y=112,
     motifs=rainbow_stripes(),
 )
 add(
@@ -392,6 +394,7 @@ def render(plate: dict) -> str:
     fill = plate.get("field_fill", field)
     motifs = plate.get("motifs", "")
     fs, ls = name_style(name.upper())
+    name_y = plate.get("name_y", 96)
     title = name
     label = f"{name} license plate background"
     clip = f"clip-{code.lower()}"
@@ -404,7 +407,7 @@ def render(plate: dict) -> str:
     <rect x="0" y="0" width="1200" height="600" fill="{fill}"/>
     {motifs}
     <rect x="0" y="{LETTER_BAND_TOP}" width="1200" height="{LETTER_BAND_BOTTOM - LETTER_BAND_TOP}" fill="{field}" data-letter-band="true"/>
-    <text x="600" y="96" text-anchor="middle" font-family="{FONT}" font-size="{fs}" font-weight="700" letter-spacing="{ls}" fill="{text}">{name.upper()}</text>
+    <text x="600" y="{name_y}" text-anchor="middle" font-family="{FONT}" font-size="{fs}" font-weight="700" letter-spacing="{ls}" fill="{text}">{name.upper()}</text>
   </g>
   <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
   <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>

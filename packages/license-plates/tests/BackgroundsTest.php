@@ -149,13 +149,15 @@ test('Hawaii\'s rainbow stripes sit clear of the state name at 4.5:1', function 
         if ($h >= 600) {
             continue;
         }
-        // Top rainbow stripes are short coloured bands near y=0.
-        if ($h <= 10 && $y < 80) {
+        // Top rainbow stripes are coloured bands near y=0 (taller than a hairline).
+        if ($h <= 20 && $y < 80) {
             $stripeBottom = max($stripeBottom, $y + $h);
         }
     }
 
-    expect($capTop - $stripeBottom)->toBeGreaterThanOrEqual(10, 'Hawaii stripes crowd the name');
+    expect($stripeBottom)->toBeGreaterThanOrEqual(36, 'Hawaii rainbow should be a visible band, not a hairline')
+        ->and($capTop - $stripeBottom)->toBeGreaterThanOrEqual(10, 'Hawaii stripes crowd the name')
+        ->and($stripeBottom)->toBeLessThan(Backgrounds::LETTER_BAND_TOP, 'Hawaii rainbow entered the letter band');
 
     $ratio = Backgrounds::contrastRatio($text->getAttribute('fill'), Backgrounds::field('HI'));
     expect($ratio)->toBeGreaterThanOrEqual(4.5, sprintf('Hawaii name contrast is %.2f:1', $ratio));
