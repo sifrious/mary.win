@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Games\LicensePlates\SeedSource;
 use App\Livewire\Games\LicensePlates;
+use LicensePlates\Art\Backgrounds;
 use LicensePlates\Core\Plate;
 use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Features\SupportTesting\Testable;
@@ -391,4 +392,33 @@ it('renders one main with three stages, live regions and a labelled word input',
     // the stages sit inside the one main
     $main = substr($html, strpos($html, '<main'), strpos($html, '</main>') - strpos($html, '<main'));
     expect(preg_match_all('/<section class="lpg__stage"/', $main))->toBe(3);
+});
+
+it('deals a Pennsylvania plate with its yellow background and dark letters', function () {
+    lpSeeds(8712);
+
+    Livewire::test(LicensePlates::class)
+        ->call('selectState', 'PA')
+        ->call('newPlate')
+        ->assertReturned(function (array $res) {
+            return $res['ok'] === true
+                && $res['plate']['code'] === 'PA'
+                && $res['plate']['background'] === '/games/license-plates/plates/pa.svg'
+                && $res['plate']['ink'] === 'dark'
+                && $res['plate']['field'] === Backgrounds::field('PA');
+        });
+});
+
+it('deals a California plate with light letters on the blue field', function () {
+    lpSeeds(7);
+
+    Livewire::test(LicensePlates::class)
+        ->call('selectState', 'CA')
+        ->call('newPlate')
+        ->assertReturned(function (array $res) {
+            return $res['ok'] === true
+                && $res['plate']['code'] === 'CA'
+                && $res['plate']['background'] === '/games/license-plates/plates/ca.svg'
+                && $res['plate']['ink'] === 'light';
+        });
 });

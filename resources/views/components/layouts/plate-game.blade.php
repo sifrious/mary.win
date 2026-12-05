@@ -68,13 +68,24 @@
                     }[reason] || 'rejected: ' + reason;
                 },
 
-                // A stable "vaguely the state" gradient from its code (decoration only, R19).
+                // The matching state's plate background (decoration only, R19), or a plain fallback.
                 plateStyle() {
                     if (!this.plate) return '';
-                    let h = 0;
-                    for (const c of this.plate.code) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-                    const a = h % 360, b = (a + 40 + ((h >> 8) % 120)) % 360;
-                    return `background: linear-gradient(135deg, hsl(${a} 55% 40%), hsl(${b} 60% 28%))`;
+                    const url = this.plate.background || '/games/license-plates/plates/generic.svg';
+                    const light = this.plate.ink === 'light';
+                    const color = light ? '#fff' : '#1a1a1a';
+                    const shadow = light
+                        ? '0 2px 3px rgba(0, 0, 0, 0.55)'
+                        : '0 1px 0 rgba(255, 255, 255, 0.55)';
+                    const field = this.plate.field || '#d9d4c8';
+                    return [
+                        `background-color: ${field}`,
+                        `background-image: url('${url}')`,
+                        'background-size: 100% 100%',
+                        'background-repeat: no-repeat',
+                        `color: ${color}`,
+                        `--cell-shadow: ${shadow}`,
+                    ].join('; ');
                 },
 
                 say(text, kind = 'ok') { this.message = text; this.messageKind = kind; },
@@ -226,7 +237,8 @@
             gap: 1.4rem;
         }
 
-        .lpg__head { display: flex; align-items: center; justify-content: space-between; }
+        .lpg__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .lpg__head-links { display: flex; align-items: center; gap: 1rem; }
         .lpg__mark { font-size: 0.72rem; letter-spacing: 0.24em; color: var(--accent); }
         .lpg__back { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; }
         .lpg__back:hover { color: var(--pop); }
@@ -284,14 +296,14 @@
             align-items: center;
             gap: 0.6rem;
         }
-        .lpg__plate-state { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+        .lpg__plate-state { /* the SVG already carries the state name along the top edge */ display: none; }
         .lpg__plate-chars { display: flex; gap: 0.45rem; }
         .lpg__cell {
             font-family: var(--font-mono);
             font-weight: 600;
             font-size: clamp(1.6rem, 6vw, 2.4rem);
             line-height: 1;
-            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+            text-shadow: var(--cell-shadow, 0 2px 3px rgba(0, 0, 0, 0.55));
         }
         .lpg__cell--num { opacity: 0.55; }
 

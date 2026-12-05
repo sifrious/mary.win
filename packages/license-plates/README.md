@@ -26,3 +26,9 @@ server returns; all rules are server-side).
 
 Run the tests: `./vendor/bin/pest --testsuite=LicensePlates` (core) and
 `./vendor/bin/pest tests/Feature/Games/LicensePlatesTest.php` (shell).
+
+## Plate backgrounds
+
+`resources/plates/` holds original, simplified SVG backgrounds for the 50 states and D.C., plus a generic fallback. They evoke typical colors and a calm motif at 12×6 (`viewBox="0 0 1200 600"`), with the center left clear for letters. They are not official plate artwork.
+
+Regenerate them with `python3 scripts/generate-plate-backgrounds.py`. The arcade serves them at `/games/license-plates/plates/{code}.svg` and offers a zip on the backgrounds page.

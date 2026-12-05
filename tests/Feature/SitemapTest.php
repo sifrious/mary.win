@@ -31,6 +31,7 @@ test('sitemap.xml lists the public pages with absolute urls', function () {
         'https://mary.win/talks/loved',
         'https://mary.win/games/four-letter-words',
         'https://mary.win/games/license-plates',
+        'https://mary.win/games/license-plates/backgrounds',
         'https://mary.win/kite',
     ]);
 });

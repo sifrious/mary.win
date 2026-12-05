@@ -7,6 +7,7 @@ namespace App\Livewire\Games;
 use App\Games\LicensePlates\SeedSource;
 use App\Games\LicensePlates\StateFormatList;
 use App\Games\LicensePlates\WordList;
+use LicensePlates\Art\Backgrounds;
 use LicensePlates\Core\Plate;
 use LicensePlates\Core\Round;
 use LicensePlates\Core\Rules;
@@ -258,6 +259,9 @@ class LicensePlates extends Component
             'name' => StateFormatList::nameOf($plate->stateCode),
             'letters' => $plate->letters,
             'cells' => $cells,
+            'background' => Backgrounds::urlPath($plate->stateCode),
+            'ink' => Backgrounds::ink($plate->stateCode),
+            'field' => Backgrounds::field($plate->stateCode),
         ];
     }
 
