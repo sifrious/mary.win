@@ -1,0 +1,28 @@
+{
+  "course_id": "demo-arrays",
+  "title": "A test course about PHP arrays",
+  "summary": "A fixture for tuitor's own tests. It is not a real course.",
+  "audience": "tuitor's test suite.",
+  "status": "draft",
+  "tools": [{"name": "php", "probe": ["php", "--version"], "min_version": "8.3", "install": "Install PHP 8.3 or newer."}],
+  "lessons": [
+    {
+      "lesson_id": "demo-arrays-01",
+      "position": 1,
+      "title": "Arrays are copied when you assign them",
+      "goal": "Say what count($a) returns after a copy of $a is changed.",
+      "notes": "notes/01-arrays-are-copied.md",
+      "pack": {"pack_id": "demo-arrays-01", "version": 1},
+      "sources": ["https://www.php.net/manual/en/language.types.array.php"]
+    },
+    {
+      "lesson_id": "demo-arrays-02",
+      "position": 2,
+      "title": "Where the copy happens",
+      "goal": "Say when PHP actually copies an array's memory.",
+      "notes": "notes/02-where-the-copy-happens.md",
+      "pack": null,
+      "sources": ["https://www.php.net/manual/en/language.types.array.php"]
+    }
+  ]
+}
