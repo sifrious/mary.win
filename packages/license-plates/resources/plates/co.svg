@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Colorado license plate background">
+  <title>Colorado</title>
+  <defs><clipPath id="clip-co"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
+  <g clip-path="url(#clip-co)">
+    <rect x="0" y="0" width="1200" height="600" fill="#eef6f0"/>
+    <polygon points="0,600 0,500 200,430 360,510 520,400 700,490 880,410 1040,500 1200,440 1200,600" fill="#2d6a4f"/><polygon points="200,600 360,455 520,600" fill="#dce8e0"/>
+    <text x="600" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#1b4332">COLORADO</text>
+  </g>
+  <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
+  <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+</svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Indiana license plate background">
+  <title>Indiana</title>
+  <defs><clipPath id="clip-in"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
+  <g clip-path="url(#clip-in)">
+    <rect x="0" y="0" width="1200" height="600" fill="#f7f4ef"/>
+    <rect x="0" y="118" width="1200" height="6" fill="#c9a227"/><rect x="0" y="574" width="1200" height="26" fill="#0b1f3a"/>
+    <text x="600" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#0b1f3a">INDIANA</text>
+  </g>
+  <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
+  <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+</svg>

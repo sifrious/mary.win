@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="West Virginia license plate background">
+  <title>West Virginia</title>
+  <defs><clipPath id="clip-wv"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
+  <g clip-path="url(#clip-wv)">
+    <rect x="0" y="0" width="1200" height="600" fill="#f7f4ef"/>
+    <rect x="0" y="118" width="1200" height="6" fill="#c9a227"/><polygon points="0,600 0,530 200,470 400,540 600,460 800,530 1000,470 1200,530 1200,600" fill="#5a6a4a"/>
+    <text x="600" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="12" fill="#0b1f3a">WEST VIRGINIA</text>
+  </g>
+  <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
+  <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+</svg>

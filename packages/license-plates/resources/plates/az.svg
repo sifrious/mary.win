@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Arizona license plate background">
+  <title>Arizona</title>
+  <defs><clipPath id="clip-az"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
+  <g clip-path="url(#clip-az)">
+    <rect x="0" y="0" width="1200" height="600" fill="#f3e3c5"/>
+    <rect x="0" y="0" width="1200" height="28" fill="#2a9d8f"/><g fill="#2d6a4f"><rect x="70" y="490" width="16" height="70" rx="8"/><rect x="48" y="512" width="22" height="12" rx="6"/><rect x="48" y="512" width="12" height="28" rx="6"/><rect x="86" y="520" width="20" height="12" rx="6"/><rect x="94" y="520" width="12" height="22" rx="6"/></g><g fill="#2d6a4f"><rect x="1100" y="490" width="16" height="70" rx="8"/><rect x="1078" y="512" width="22" height="12" rx="6"/><rect x="1078" y="512" width="12" height="28" rx="6"/><rect x="1116" y="520" width="20" height="12" rx="6"/><rect x="1124" y="520" width="12" height="22" rx="6"/></g>
+    <text x="600" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#7a1f2a">ARIZONA</text>
+  </g>
+  <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
+  <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+</svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Louisiana license plate background">
+  <title>Louisiana</title>
+  <defs><clipPath id="clip-la"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
+  <g clip-path="url(#clip-la)">
+    <rect x="0" y="0" width="1200" height="600" fill="#f8f1dc"/>
+    <rect x="0" y="0" width="1200" height="24" fill="#c9a227"/><g fill="#c9a227" transform="translate(70,530)"><circle cx="0" cy="-16" r="10"/><circle cx="-14" cy="2" r="10"/><circle cx="14" cy="2" r="10"/><rect x="-5" y="8" width="10" height="16"/><rect x="-16" y="20" width="32" height="5"/></g>
+    <text x="600" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#0b1f3a">LOUISIANA</text>
+  </g>
+  <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
+  <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+</svg>
