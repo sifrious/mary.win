@@ -80,3 +80,15 @@ it('sizes the game plate at a 2-by-1 ratio without stretching the art', function
         ->and($html)->not->toContain('background-size: 100% 100%')
         ->and($html)->not->toContain('lpg__cell--num { opacity');
 });
+
+it('sizes gallery cards at a 2-by-1 ratio so images are not letterboxed', function () {
+    $this->withoutVite();
+
+    $html = $this->get('/games/license-plates/backgrounds')->assertOk()->getContent();
+
+    expect($html)->toContain('card__art')
+        ->and($html)->toContain('height: auto')
+        ->and($html)->toContain('aspect-ratio: 2 / 1')
+        ->and($html)->toContain('width="1200"')
+        ->and($html)->toContain('height="600"');
+});

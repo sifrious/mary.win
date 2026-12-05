@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="South Carolina license plate background">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="South Carolina license plate background">
   <title>South Carolina</title>
   <defs><clipPath id="clip-sc"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
   <g clip-path="url(#clip-sc)">

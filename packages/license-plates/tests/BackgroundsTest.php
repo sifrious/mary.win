@@ -45,7 +45,9 @@ test('every catalog entry has a matching SVG with a 12-by-6 viewBox', function (
         $svg = $document->documentElement;
         expect($svg)->not->toBeNull()
             ->and($svg->tagName)->toBe('svg')
-            ->and($svg->getAttribute('viewBox'))->toBe('0 0 1200 600');
+            ->and($svg->getAttribute('viewBox'))->toBe('0 0 1200 600')
+            ->and($svg->getAttribute('width'))->toBe('1200')
+            ->and($svg->getAttribute('height'))->toBe('600');
 
         expect($xml)
             ->not->toContain('<image')
@@ -63,7 +65,9 @@ test('the generic fallback is a valid empty plate', function () {
 
     $document = new DOMDocument;
     expect($document->loadXML(file_get_contents($path)))->toBeTrue()
-        ->and($document->documentElement->getAttribute('viewBox'))->toBe('0 0 1200 600');
+        ->and($document->documentElement->getAttribute('viewBox'))->toBe('0 0 1200 600')
+        ->and($document->documentElement->getAttribute('width'))->toBe('1200')
+        ->and($document->documentElement->getAttribute('height'))->toBe('600');
 });
 
 test('known codes resolve and unknown codes do not', function () {

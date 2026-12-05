@@ -400,7 +400,7 @@ def render(plate: dict) -> str:
     clip = f"clip-{code.lower()}"
     defs_block = f"<defs><clipPath id=\"{clip}\"><rect x=\"0\" y=\"0\" width=\"1200\" height=\"600\" rx=\"48\" ry=\"48\"/></clipPath>{defs}</defs>"
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="{label}">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="{label}">
   <title>{title}</title>
   {defs_block}
   <g clip-path="url(#{clip})">
@@ -417,7 +417,7 @@ def render(plate: dict) -> str:
 
 def generic_svg() -> str:
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Plain license plate background">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Plain license plate background">
   <title>License plate</title>
   <rect x="0" y="0" width="1200" height="600" rx="48" ry="48" fill="#d9d4c8"/>
   <rect x="0" y="170" width="1200" height="300" fill="#d9d4c8" data-letter-band="true"/>

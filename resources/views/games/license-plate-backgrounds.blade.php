@@ -60,12 +60,21 @@
                 text-decoration: none;
                 color: inherit;
             }
-            .card img {
+            /* height:auto wins over the img height attribute so a 1200x600
+               SVG does not lay out at ~248x600 and letterbox the gallery. */
+            .card__art {
                 width: 100%;
                 aspect-ratio: 2 / 1;
+                overflow: hidden;
                 border-radius: 12px;
                 box-shadow: 0 8px 20px rgba(0,0,0,0.25);
                 background: #d9d4c8;
+            }
+            .card__art img {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 2 / 1;
             }
             .card span { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--soft, #d5cfc4); }
             .note { font-size: 0.75rem; color: var(--muted, #b8b0a2); line-height: 1.5; max-width: 42rem; }
@@ -90,7 +99,9 @@
             <div class="grid">
                 @foreach ($plates as $code => $plate)
                     <a class="card" href="{{ route('games.license-plates.plate', ['code' => strtolower($code)]) }}" download="{{ strtolower($code) }}.svg">
-                        <img src="{{ route('games.license-plates.plate', ['code' => strtolower($code)]) }}" alt="{{ $plate['name'] }} license plate background" width="1200" height="600">
+                        <span class="card__art">
+                            <img src="{{ route('games.license-plates.plate', ['code' => strtolower($code)]) }}" alt="{{ $plate['name'] }} license plate background" width="1200" height="600">
+                        </span>
                         <span>{{ strtolower($code) }} · {{ strtolower($plate['name']) }}</span>
                     </a>
                 @endforeach
