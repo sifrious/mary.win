@@ -20,7 +20,7 @@
                         state
                         <select x-model="stateCode" @change="pickState()">
                             <option value="">🎲 random</option>
-                            @foreach (\App\Games\LicensePlates\StateFormatList::raw() as $format)
+                            @foreach (\LicensePlates\StateFormatList::raw() as $format)
                                 <option value="{{ $format['code'] }}">{{ strtolower($format['name']) }}</option>
                             @endforeach
                         </select>

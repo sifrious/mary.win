@@ -17,7 +17,11 @@ mirroring `packages/four-letter-words`:
   `approx` are best guesses awaiting correction) and `words.txt` (ENABLE, ~172k words).
 - **tests/** — Pest tests named for the SPEC requirement or STATE constraint they trace.
 
-The imperative shell lives in the app: `App\Games\LicensePlates\*` (file loaders),
+The package is also a Composer library (`marywin/license-plates`), consumed by the native
+`plates` app through a path repository. `src/WordList.php` and `src/StateFormatList.php` load
+the reference data for both apps; they are I/O and stay out of `src/Core/`.
+
+The imperative shell lives in the app:
 `App\Games\LicensePlates\SeedSource` (the seed draw, container-bound so tests can fix it),
 `App\Livewire\Games\LicensePlates` (the component — the feature's only clock/seed reads; every
 public property is `#[Locked]`, so state changes only through its actions),

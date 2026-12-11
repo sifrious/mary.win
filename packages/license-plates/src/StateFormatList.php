@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace App\Games\LicensePlates;
+namespace LicensePlates;
 
 use LicensePlates\Core\StateFormat;
 
 /**
- * Shell-side loader for the 50 state and D.C. plate formats (STATE.md: StateFormat). I/O only —
+ * Loader for the 50 state and D.C. plate formats (STATE.md: StateFormat). I/O only —
  * reads the packaged reference file and hands the core plain value objects.
  */
 final class StateFormatList
 {
-    private const PATH = 'packages/license-plates/resources/state-formats.php';
+    private const PATH = __DIR__.'/../resources/state-formats.php';
 
     /** @var list<array{code: string, name: string, pattern: string}>|null */
     private static ?array $memo = null;
@@ -20,7 +20,7 @@ final class StateFormatList
     /** @return list<array{code: string, name: string, pattern: string}> */
     public static function raw(): array
     {
-        return self::$memo ??= require base_path(self::PATH);
+        return self::$memo ??= require self::PATH;
     }
 
     /** @return list<StateFormat> */
