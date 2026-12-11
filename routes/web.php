@@ -44,6 +44,10 @@ Route::get('/sitemap.xml', SitemapController::class)
 // TALKS — GIVEN: a static page per talk, summary + verified citations.
 Route::view('/talks/nativephp-patterns', 'talks.nativephp-patterns')->name('talks.nativephp-patterns');
 
+// QUEUED — GO: a project page and an article draft. Unlisted: noindex, and nothing on the site links here.
+Route::view('/projects/slide-events-go', 'projects.slide-events-go')->name('projects.slide-events-go');
+Route::view('/articles/go-bounded-crawl-api', 'articles.go-bounded-crawl-api')->name('articles.go-bounded-crawl-api');
+
 // RUSTY: draft chapters. Unlisted: noindex, and nothing on the site links here.
 Route::view('/rusty/inertia', 'rusty.inertia.index')->name('rusty.inertia');
 Route::view('/rusty/inertia/introduction', 'rusty.inertia.introduction')->name('rusty.inertia.introduction');
