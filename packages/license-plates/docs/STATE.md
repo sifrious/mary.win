@@ -66,7 +66,7 @@ Source: R1–R3, R9, R14, R16, R18. `timer_seconds` is essential, not derived: S
 - **C5**: `selected_state_code` (when set) and `Round.state_code` each reference an existing `StateFormat.code` (R4, R5).
 - **C6**: Every played word satisfies `is_valid` for the round (R9–R11, R14).
 - **C7**: No two played words in a round are the same — a word scores at most once (R14).
-- **C8**: StateFormat contains exactly the 50 U.S. states, with unique `code`s (R1).
+- **C8**: StateFormat contains the 50 U.S. states and D.C., with unique `code`s (R1).
 - **C9**: Every state's `pattern` contains at least one `L`, so every plate has at least one letter to build on.
 - **C10**: When a Round begins, `is_solvable` holds for its plate under the Settings in force at that moment (R20).
 - **C11**: A Round's `timer_seconds` equals the Settings' timer at the moment the Round began; a timer change during a round applies from the next round (R18).

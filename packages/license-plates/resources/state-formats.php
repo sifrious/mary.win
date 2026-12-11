@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * Standard *driver* plate formats for the 50 states, as patterns over {L, N}
+ * Standard *driver* plate formats for the 50 states and D.C., as patterns over {L, N}
  * (L = a letter slot, N = a number slot), in left-to-right order.
  *
  * ACCURACY: a first-pass, "accurate-ish" set (SPEC assumption). Entries marked
@@ -22,6 +22,7 @@ return [
     ['code' => 'CO', 'name' => 'Colorado', 'pattern' => 'LLLNNN', 'approx' => true],
     ['code' => 'CT', 'name' => 'Connecticut', 'pattern' => 'LLNNNNN', 'approx' => true],
     ['code' => 'DE', 'name' => 'Delaware', 'pattern' => 'LNNNNN', 'approx' => true],
+    ['code' => 'DC', 'name' => 'District of Columbia', 'pattern' => 'LLNNNN'],
     ['code' => 'FL', 'name' => 'Florida', 'pattern' => 'LLLNNN', 'approx' => true],
     ['code' => 'GA', 'name' => 'Georgia', 'pattern' => 'LLLNNNN'],
     ['code' => 'HI', 'name' => 'Hawaii', 'pattern' => 'LLLNNN', 'approx' => true],

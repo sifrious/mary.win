@@ -23,6 +23,7 @@ class SitemapController extends Controller
         'talks.loved',
         'games.four-letter-words',
         'games.license-plates',
+        'games.license-plates.backgrounds',
         'kite.index',
     ];
 

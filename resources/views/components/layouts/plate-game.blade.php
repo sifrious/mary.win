@@ -68,13 +68,25 @@
                     }[reason] || 'rejected: ' + reason;
                 },
 
-                // A stable "vaguely the state" gradient from its code (decoration only, R19).
+                // The matching state's plate background (decoration only, R19), or a plain fallback.
                 plateStyle() {
                     if (!this.plate) return '';
-                    let h = 0;
-                    for (const c of this.plate.code) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-                    const a = h % 360, b = (a + 40 + ((h >> 8) % 120)) % 360;
-                    return `background: linear-gradient(135deg, hsl(${a} 55% 40%), hsl(${b} 60% 28%))`;
+                    const url = this.plate.background || '/games/license-plates/plates/generic.svg';
+                    const light = this.plate.ink === 'light';
+                    const color = light ? '#fff' : '#1a1a1a';
+                    const shadow = light
+                        ? '0 2px 3px rgba(0, 0, 0, 0.55)'
+                        : '0 1px 0 rgba(255, 255, 255, 0.55)';
+                    const field = this.plate.field || '#d9d4c8';
+                    return [
+                        `background-color: ${field}`,
+                        `background-image: url('${url}')`,
+                        'background-size: cover',
+                        'background-position: center',
+                        'background-repeat: no-repeat',
+                        `color: ${color}`,
+                        `--cell-shadow: ${shadow}`,
+                    ].join('; ');
                 },
 
                 say(text, kind = 'ok') { this.message = text; this.messageKind = kind; },
@@ -212,6 +224,7 @@
             font-family: var(--font-mono);
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
         .lpg .wr-rainbow { flex: 0 0 auto; }
 
@@ -226,7 +239,8 @@
             gap: 1.4rem;
         }
 
-        .lpg__head { display: flex; align-items: center; justify-content: space-between; }
+        .lpg__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .lpg__head-links { display: flex; align-items: center; gap: 1rem; }
         .lpg__mark { font-size: 0.72rem; letter-spacing: 0.24em; color: var(--accent); }
         .lpg__back { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; }
         .lpg__back:hover { color: var(--pop); }
@@ -274,26 +288,37 @@
         .lpg__stage { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; text-align: center; }
 
         .lpg__plate {
+            box-sizing: border-box;
             width: min(100%, 420px);
+            max-width: 100%;
+            aspect-ratio: 2 / 1;
+            container-type: inline-size;
             border-radius: 16px;
-            padding: 1.1rem 1rem 0.8rem;
+            padding: 0 0.7rem;
             color: #fff;
             box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.5), inset 0 0 0 6px rgba(0, 0, 0, 0.25);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.6rem;
+            justify-content: center;
+            overflow: hidden;
         }
-        .lpg__plate-state { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
-        .lpg__plate-chars { display: flex; gap: 0.45rem; }
+        .lpg__plate-state { /* the SVG already carries the state name along the top edge */ display: none; }
+        .lpg__plate-chars {
+            display: flex;
+            gap: clamp(0.2rem, 2cqi, 0.5rem);
+            max-width: 100%;
+            justify-content: center;
+            flex-wrap: nowrap;
+        }
         .lpg__cell {
             font-family: var(--font-mono);
             font-weight: 600;
-            font-size: clamp(1.6rem, 6vw, 2.4rem);
+            font-size: clamp(1.25rem, 11.5cqi, 2.7rem);
             line-height: 1;
-            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+            text-shadow: var(--cell-shadow, 0 2px 3px rgba(0, 0, 0, 0.55));
         }
-        .lpg__cell--num { opacity: 0.55; }
+        /* Numbers stay decorative (R19) but use the same ink at full opacity so they stay at least 4.5:1. */
 
         .lpg__prompt {
             font-family: var(--font-display);

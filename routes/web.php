@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Games\BrowserGameController;
+use App\Http\Controllers\Games\LicensePlateBackgroundController;
 use App\Http\Controllers\RepositoryController;
 use App\Http\Controllers\RepositoryFilesController;
 use App\Http\Controllers\SitemapController;
@@ -154,6 +155,9 @@ Route::get('/omt', function () {
 // The arcade.
 Route::get('/games/four-letter-words', FourLetterWords::class)->name('games.four-letter-words');
 Route::get('/games/license-plates', LicensePlates::class)->name('games.license-plates');
+Route::get('/games/license-plates/backgrounds', [LicensePlateBackgroundController::class, 'index'])->name('games.license-plates.backgrounds');
+Route::get('/games/license-plates/backgrounds/state-plates.zip', [LicensePlateBackgroundController::class, 'zip'])->name('games.license-plates.backgrounds.zip');
+Route::get('/games/license-plates/plates/{code}.svg', [LicensePlateBackgroundController::class, 'show'])->where('code', 'generic|[A-Za-z]{2}')->name('games.license-plates.plate');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Games;
 
 use App\Games\LicensePlates\SeedSource;
+use LicensePlates\Art\Backgrounds;
 use LicensePlates\Core\Plate;
 use LicensePlates\Core\Round;
 use LicensePlates\Core\Rules;
@@ -258,6 +259,9 @@ class LicensePlates extends Component
             'name' => StateFormatList::nameOf($plate->stateCode),
             'letters' => $plate->letters,
             'cells' => $cells,
+            'background' => Backgrounds::urlPath($plate->stateCode),
+            'ink' => Backgrounds::ink($plate->stateCode),
+            'field' => Backgrounds::field($plate->stateCode),
         ];
     }
 

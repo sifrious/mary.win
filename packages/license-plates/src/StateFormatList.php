@@ -7,7 +7,7 @@ namespace LicensePlates;
 use LicensePlates\Core\StateFormat;
 
 /**
- * Loader for the 50 state plate formats (STATE.md: StateFormat). I/O only —
+ * Loader for the 50 state and D.C. plate formats (STATE.md: StateFormat). I/O only —
  * reads the packaged reference file and hands the core plain value objects.
  */
 final class StateFormatList

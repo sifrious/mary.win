@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Minnesota license plate background">
+  <title>Minnesota</title>
+  <defs><clipPath id="clip-mn"><rect x="0" y="0" width="1200" height="600" rx="48" ry="48"/></clipPath></defs>
+  <g clip-path="url(#clip-mn)">
+    <rect x="0" y="0" width="1200" height="600" fill="#eef5fb"/>
+    <path fill="#7eabcb" d="M0 536 C 150 518, 250 554, 400 536 S 650 554, 800 536 S 1050 554, 1200 536 L 1200 600 L 0 600 Z"/><path fill="#c5dcec" d="M0 560 C 150 542, 250 578, 400 560 S 650 578, 800 560 S 1050 578, 1200 560 L 1200 600 L 0 600 Z"/>
+    <rect x="0" y="170" width="1200" height="300" fill="#eef5fb" data-letter-band="true"/>
+    <text x="600" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="16" fill="#0b1f3a">MINNESOTA</text>
+  </g>
+  <rect x="10" y="10" width="1180" height="580" rx="40" ry="40" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="6"/>
+  <rect x="22" y="22" width="1156" height="556" rx="32" ry="32" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+</svg>

@@ -5,7 +5,10 @@
         <div class="lpg__wrap">
             <header class="lpg__head">
                 <span class="lpg__mark">LICENSE·PLATE·GAME</span>
-                <a href="{{ route('home') }}" class="lpg__back">← mary.win</a>
+                <span class="lpg__head-links">
+                    <a href="{{ route('games.license-plates.backgrounds') }}" class="lpg__back">plate backgrounds</a>
+                    <a href="{{ route('home') }}" class="lpg__back">← mary.win</a>
+                </span>
             </header>
 
             {{-- one <main>: the settings and the three stages (only one stage shows at a time) --}}
@@ -58,7 +61,8 @@
                 {{-- PLAYING --}}
                 <section class="lpg__stage" x-show="status === 'playing'" x-cloak aria-label="round in play">
                     <div class="lpg__plate" :style="plateStyle()">
-                        <span class="lpg__plate-state" x-text="plate?.name"></span>
+                        <span class="lpg__sr" x-text="plate?.name"></span>
+                        <span class="lpg__plate-state" aria-hidden="true" x-text="plate?.name"></span>
                         <div class="lpg__plate-chars">
                             <template x-for="(c, i) in (plate?.cells || [])" :key="i">
                                 <span class="lpg__cell" :class="c.t === 'N' && 'lpg__cell--num'" x-text="c.ch"></span>
