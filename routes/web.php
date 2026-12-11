@@ -16,6 +16,9 @@ use App\Models\RepositoryArticle;
 use App\Models\RepositoryToRead;
 use App\Models\ResearchSource;
 use App\Patterns\PatternLibrary;
+use App\Tuitor\CourseSnapshot;
+use App\Tuitor\Install;
+use App\Tuitor\LessonNotes;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
@@ -135,6 +138,42 @@ Route::get('/patterns/{slug}', function (PatternLibrary $library, string $slug) 
     ->where('slug', '[a-z0-9-]+')
     ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, ValidateCsrfToken::class])
     ->name('patterns.show');
+
+// TUITOR: how to install and use tuitor, then a page per course and per lesson,
+// read from the committed snapshot in resources/data/tuitor (docs/tuitor-snapshot.md).
+// Draft courses 404 unless TUITOR_SHOW_DRAFTS is on. Unlisted until Mary approves:
+// noindex, not in the sitemap, and nothing on the site links here. No database, no session.
+Route::prefix('tuitor')
+    ->name('tuitor.')
+    ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, ValidateCsrfToken::class])
+    ->group(function () {
+        Route::get('/', fn (CourseSnapshot $snapshot, Install $install) => view('tuitor.learn', [
+            'courses' => $snapshot->visible(),
+            'install' => $install,
+        ]))->name('learn');
+
+        Route::get('{course}', function (CourseSnapshot $snapshot, Install $install, string $course) {
+            $found = $snapshot->find($course);
+
+            abort_if($found === null, 404);
+
+            return view('tuitor.course', ['course' => $found, 'install' => $install]);
+        })->where('course', '[a-z][a-z0-9-]*')->name('course');
+
+        Route::get('{course}/{lesson}', function (CourseSnapshot $snapshot, Install $install, string $course, string $lesson) {
+            $found = $snapshot->find($course);
+            $current = $found === null ? null : $snapshot->lesson($found, $lesson);
+
+            abort_if($current === null, 404);
+
+            return view('tuitor.lesson', [
+                'course' => $found,
+                'lesson' => $current,
+                'notes' => LessonNotes::parse($snapshot->notes($found, $current) ?? ''),
+                'install' => $install,
+            ]);
+        })->where(['course' => '[a-z][a-z0-9-]*', 'lesson' => '[a-z][a-z0-9-]*'])->name('lesson');
+    });
 
 // TALKS — LOVED: the whole list, not just the three the home page deals out.
 Route::get('/talks/loved', function () {

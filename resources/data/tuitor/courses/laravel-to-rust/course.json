@@ -1,0 +1,43 @@
+{
+  "course_id": "laravel-to-rust",
+  "title": "Laravel to Rust",
+  "summary": "Three lessons for PHP developers on how Rust handles values: moves, ownership and borrowing. Each lesson's standards are checked against the Rust compiler in your own project.",
+  "audience": "PHP and Laravel developers starting Rust.",
+  "status": "draft",
+  "tools": [
+    {
+      "name": "cargo",
+      "probe": ["cargo", "--version"],
+      "install": "Install Rust from https://rustup.rs, then start the pack again."
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "laravel-to-rust-01",
+      "position": 1,
+      "title": "Why Rust feels hard to PHP developers",
+      "goal": "Predict what a PHP object handle does on assignment, get the Rust compiler to refuse a moved value with E0382, and fix it by borrowing.",
+      "notes": "notes/01-why-rust-feels-hard.md",
+      "pack": {"pack_id": "laravel-to-rust-01", "version": 1},
+      "sources": ["sifrious/vanilla-php-reference seeds/packs/laravel-to-rust-01/1/pack.json at 8771a80"]
+    },
+    {
+      "lesson_id": "laravel-to-rust-02",
+      "position": 2,
+      "title": "Ownership without jargon",
+      "goal": "Say who owns a value after a call, show that a `u32` passed by value is copied, and change the order in which values are dropped.",
+      "notes": "notes/02-ownership-without-jargon.md",
+      "pack": {"pack_id": "laravel-to-rust-02", "version": 1},
+      "sources": ["sifrious/vanilla-php-reference seeds/packs/laravel-to-rust-02/1/pack.json at 8771a80"]
+    },
+    {
+      "lesson_id": "laravel-to-rust-03",
+      "position": 3,
+      "title": "Borrowing, passing values without losing them",
+      "goal": "Pass a value by shared and mutable borrow, and get the Rust compiler to refuse an overlapping borrow with E0502.",
+      "notes": "notes/03-borrowing.md",
+      "pack": {"pack_id": "laravel-to-rust-03", "version": 1},
+      "sources": ["sifrious/vanilla-php-reference seeds/packs/laravel-to-rust-03/1/pack.json at 8771a80"]
+    }
+  ]
+}
