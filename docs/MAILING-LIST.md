@@ -100,8 +100,17 @@ launch.
 3. Set `MAILING_LIST_SYNCER` to that key and add the provider's credentials to
    the environment's secret store (never to the repository).
 
-No calling code changes. An unknown value for `MAILING_LIST_SYNCER` throws at
+No calling code changes. A missing, empty or `null` value means no provider. An
+unknown value for `MAILING_LIST_SYNCER` throws at
 resolution rather than silently dropping people from the downstream list.
+
+## Relationship to `subscribers`
+
+The `subscribers` table is a separate list: other sites write to it through
+`POST` requests to `SubscriberController` with an ingest token, and it has no
+confirmation step or consent record. An address can be in both tables with
+different states, and unsubscribing from one does not affect the other.
+MME-5889 covers reconciling them.
 
 ## Operations
 

@@ -8,6 +8,9 @@
 --}}
 @php
     $status = session('mailing_list');
+    // $errors is shared by the session middleware; a view rendered outside a
+    // request does not have it.
+    $errors ??= new \Illuminate\Support\ViewErrorBag;
     $hasErrors = $errors->any();
     $honeypot = config('mailing-list.honeypot_field');
 @endphp
@@ -32,8 +35,10 @@
             line-height: 1.5;
         }
 
+        /* A page that sets data-theme (the home page) has its own light/dark
+           switch, so that wins over the operating system preference. */
         @media (prefers-color-scheme: dark) {
-            .ml-signup {
+            :root:not([data-theme]) .ml-signup {
                 --ml-fg: #ededec;
                 --ml-muted: #b6b5ae;
                 --ml-bg: #0a0a0a;
@@ -43,6 +48,17 @@
                 --ml-error: #ff8f7d;
                 --ml-success: #7ee2a8;
             }
+        }
+
+        [data-theme="dark"] .ml-signup {
+            --ml-fg: #ededec;
+            --ml-muted: #b6b5ae;
+            --ml-bg: #0a0a0a;
+            --ml-border: #8a8981;
+            --ml-accent: #ededec;
+            --ml-accent-fg: #0a0a0a;
+            --ml-error: #ff8f7d;
+            --ml-success: #7ee2a8;
         }
 
         .ml-signup h2 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 .25rem; }

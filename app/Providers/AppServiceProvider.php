@@ -46,7 +46,10 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->app->singleton(MailingListSyncer::class, function (): MailingListSyncer {
-            $driver = (string) config('mailing-list.syncer');
+            // env() turns MAILING_LIST_SYNCER=null into a PHP null, and a blank
+            // value into an empty string. Both mean "no provider".
+            $configured = config('mailing-list.syncer');
+            $driver = blank($configured) ? 'null' : (string) $configured;
 
             // Fail loudly at resolution rather than silently dropping people
             // from the downstream list because of a typo in configuration.

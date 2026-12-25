@@ -1,8 +1,9 @@
 <?php
 
 use App\Models\MailingListSubscription;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 test('a valid confirmation link completes the opt-in and mirrors it to the provider', function () {
     $syncer = fakeSyncer();

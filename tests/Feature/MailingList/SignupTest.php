@@ -2,10 +2,11 @@
 
 use App\Mail\MailingListConfirmationMail;
 use App\Models\MailingListSubscription;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 /**
  * A payload as the rendered form would produce it: encrypted render timestamp,

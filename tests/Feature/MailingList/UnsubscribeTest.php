@@ -2,9 +2,10 @@
 
 use App\Http\Controllers\MailingListController;
 use App\Models\MailingListSubscription;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\URL;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 test('the signed unsubscribe link shows a confirmation step rather than acting on GET', function () {
     $subscription = MailingListSubscription::factory()->subscribed()->create(['email' => 'reader@example.com']);
@@ -35,6 +36,22 @@ test('confirming the unsubscribe removes the address and mirrors it to the provi
     expect($subscription->status)->toBe(MailingListSubscription::STATUS_UNSUBSCRIBED)
         ->and($subscription->unsubscribed_at)->not->toBeNull()
         ->and($syncer->unsubscribed)->toBe(['reader@example.com']);
+});
+
+test('a provider outage during unsubscribe still opts out locally and records the failure', function () {
+    fakeSyncer(failing: true);
+
+    $subscription = MailingListSubscription::factory()->subscribed()->create(['provider_synced_at' => null]);
+
+    $this->post(URL::signedRoute('mailing-list.unsubscribe', ['subscription' => $subscription]))
+        ->assertOk();
+
+    $subscription->refresh();
+
+    expect($subscription->status)->toBe(MailingListSubscription::STATUS_UNSUBSCRIBED)
+        ->and($subscription->provider_synced_at)->toBeNull()
+        ->and($subscription->provider_sync_failed_at)->not->toBeNull()
+        ->and($subscription->provider_sync_error)->toBe('provider unavailable');
 });
 
 test('unsubscribing twice is idempotent', function () {
