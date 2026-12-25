@@ -180,6 +180,9 @@ Route::post('mailing-list/unsubscribe/{subscription}', [MailingListController::c
     ->middleware('signed')
     ->name('mailing-list.unsubscribe');
 
+// Target of the privacy link in the signup form's consent copy.
+Route::view('privacy', 'mailing-list.privacy')->name('privacy');
+
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');

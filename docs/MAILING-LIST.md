@@ -56,6 +56,13 @@ reference one). Until it exists, the form targets WCAG 2.2 AA directly:
 * `forced-colors: active` redraws borders and the focus ring with system colors
   so nothing disappears in high-contrast mode.
 
+`tests/Feature/MailingList/AccessibilityTest.php` checks the labels, the error
+summary, the focus rule, the reduced-motion and forced-colors blocks, and the
+contrast ratio of every palette pair in
+`resources/views/components/mailing-list-signup.blade.php`. The test reads
+markup and CSS source. No browser, screen reader or high-contrast mode has been
+run against the form.
+
 ## Bot resistance
 
 Both measures work without JavaScript:
@@ -88,9 +95,13 @@ mailer is a hard requirement**: with confirmed opt-in, nobody can subscribe whil
 mail is down. Submissions are still captured as `pending` during an outage, so
 nothing is lost, but they cannot be confirmed until mail recovers.
 
-`MAILING_LIST_PRIVACY_URL` points at `/privacy`, which does not exist yet — the
-privacy notice is out of scope for MME-1338 and needs its own ticket before
-launch.
+`MAILING_LIST_PRIVACY_URL` points at `/privacy`, the `privacy` route, which
+renders `resources/views/mailing-list/privacy.blade.php`. That page lists what
+`MailingListController::store` saves (address, consent sentence, consent time,
+IP address, status) and says the list stays in the local database while the
+syncer is `null`. The wording has had no legal review; the owner should read it
+before launch. Change the page in the same commit as any change to what is
+stored or to `MAILING_LIST_SYNCER`.
 
 ## Adding a real provider
 
