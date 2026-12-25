@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 @include('partials.head')
+@include('seo.meta', ['route' => 'omt', 'title' => 'OMT (Object Modeling Technique) symbols — mary.win', 'description' => 'A basic key to the OMT class diagram symbols in Mary Perry’s design pattern slides: subclass, relation, part of, and more than one.'])
 
 <body class="bg-white text-black">
     <div

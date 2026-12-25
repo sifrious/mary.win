@@ -65,7 +65,10 @@ test('the rusty-inertia pages are unlisted', function () {
         expect($this->get($uri)->assertOk()->getContent())->toContain('<meta name="robots" content="noindex, nofollow" />');
     }
 
-    foreach (['/', '/talks/loved', '/talks/nativephp-patterns', '/sitemap.xml'] as $public) {
+    foreach (['/', '/talks/loved', '/talks/nativephp-patterns'] as $public) {
         expect($this->get($public)->assertOk()->getContent())->not->toContain('/rusty/');
     }
+
+    // The public Rust tutorials are in the sitemap; the drafts are not.
+    expect($this->get('/sitemap.xml')->assertOk()->getContent())->not->toContain('/rusty/inertia');
 });

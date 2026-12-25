@@ -42,8 +42,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>mary.win — wins, in full color</title>
-    <meta name="description"
-        content="Mary Perry — builder of things. Projects, talks, and small games, filed with the score kept honestly." />
+    @include('seo.meta', ['route' => 'home', 'title' => 'mary.win — wins, in full color', 'description' => 'Mary Perry — builder of things. Projects, talks, and small games, filed with the score kept honestly.'])
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
