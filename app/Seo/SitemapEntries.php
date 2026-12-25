@@ -32,6 +32,8 @@ class SitemapEntries
         'github.*',           // OAuth redirect and callback
         'tuitor.*',           // PR #23: its layout is noindex until Mary approves
         'privacy',            // PR #29: its layout is noindex
+        'projects.slide-events-go',      // PR #28: queued, its layout is noindex
+        'articles.go-bounded-crawl-api', // PR #28: queued, its layout is noindex
     ];
 
     public function __construct(
