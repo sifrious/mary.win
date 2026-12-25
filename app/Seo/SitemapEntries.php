@@ -31,6 +31,7 @@ class SitemapEntries
         'games.flw.saved',    // redirects without a signed-in account
         'github.*',           // OAuth redirect and callback
         'tuitor.*',           // PR #23: its layout is noindex until Mary approves
+        'privacy',            // PR #29: its layout is noindex
     ];
 
     public function __construct(
