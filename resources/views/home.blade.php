@@ -190,6 +190,10 @@
                     </div>
                 </div>
             </section>
+
+            <div class="wr-wrap" style="padding-bottom: 80px;">
+                <x-mailing-list-signup />
+            </div>
         </main>
 
         {{-- ============ FOOTER ============ --}}
