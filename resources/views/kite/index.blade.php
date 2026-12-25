@@ -1,4 +1,5 @@
 <x-layouts.kite>
+    @push('styles') @include('seo.meta', ['route' => 'kite.index', 'title' => 'Kite Reader', 'description' => 'Point Kite at a GitHub repository to surface the key functions and concepts you might be missing, and build your own vocabulary.']) @endpush
     @auth
         @if (auth()->user()->github_token)
         <div class="k-head">

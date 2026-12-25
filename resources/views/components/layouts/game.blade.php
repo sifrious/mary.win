@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ $title ?? 'four letter words — mary.win' }}</title>
+    @include('seo.meta', ['route' => 'games.four-letter-words', 'title' => 'four letter words — mary.win', 'description' => 'A one-player word game: start with a four letter word, change one letter at a time, never repeat a word, and keep the streak going.'])
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">

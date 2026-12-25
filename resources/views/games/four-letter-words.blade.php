@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Four Letter Words | mary.win</title>
+    @include('seo.meta', ['route' => 'games.flw.play', 'title' => 'Four Letter Words | mary.win', 'description' => 'Play Four Letter Words without JavaScript: start with a four-letter word, then change one letter at a time without repeating.'])
     <style>
         body { background: #edf8f8; color: #203e3e; font: 1.1rem/1.6 system-ui, sans-serif; max-width: 40rem; margin: auto; padding: 1.5rem; }
         input, button { font: inherit; padding: .6rem; } a { color: #245574; }
