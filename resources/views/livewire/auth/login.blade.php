@@ -10,6 +10,10 @@
         <div class="wr-status wra-status">{{ session('status') }}</div>
     @endif
 
+    @if (session('error'))
+        <div class="wr-status wr-status--error wra-status" role="alert">{{ session('error') }}</div>
+    @endif
+
     <div class="wr-plate">
         <div class="wr-plate__head">
             <span class="wr-label">Your Account</span>
