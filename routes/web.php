@@ -7,6 +7,7 @@ use App\Http\Controllers\RepositoryController;
 use App\Http\Controllers\RepositoryFilesController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\ProtectGameAccountResponses;
+use App\Http\Middleware\RequireGitHubConnection;
 use App\Livewire\Games\FourLetterWords;
 use App\Livewire\Games\LicensePlates;
 use App\Livewire\Settings\Appearance;
@@ -252,9 +253,12 @@ Route::prefix('kite')->name('kite.')->group(function () {
         })->name('reading');
 
         // Own repositories: sync / import / select.
-        Route::post('repositories/sync', [RepositoryController::class, 'sync'])->name('repositories.sync');
-        Route::post('repositories/import', [RepositoryController::class, 'import'])->name('repositories.import');
-        Route::get('repositories/fetch-and-select', [RepositoryController::class, 'fetchAndSelect'])->name('repositories.fetch-and-select');
+        Route::post('repositories/sync', [RepositoryController::class, 'sync'])
+            ->middleware(RequireGitHubConnection::class)->name('repositories.sync');
+        Route::post('repositories/import', [RepositoryController::class, 'import'])
+            ->middleware(RequireGitHubConnection::class)->name('repositories.import');
+        Route::get('repositories/fetch-and-select', [RepositoryController::class, 'fetchAndSelect'])
+            ->middleware(RequireGitHubConnection::class)->name('repositories.fetch-and-select');
         Route::get('repositories/select', [RepositoryController::class, 'select'])->name('repositories.select');
         Route::post('repositories/update-selection', [RepositoryController::class, 'updateSelection'])->name('repositories.update-selection');
 
@@ -270,7 +274,7 @@ Route::prefix('kite')->name('kite.')->group(function () {
 
         // Reading-list (foreign) repository analysis.
         Route::post('repositories-to-read/{repositoryToRead}/analyze', [RepositoryController::class, 'analyzeForReading'])
-            ->middleware('can:update,repositoryToRead')->name('repositories-to-read.analyze');
+            ->middleware(['can:update,repositoryToRead', RequireGitHubConnection::class])->name('repositories-to-read.analyze');
 
         // Stored files.
         Route::post('repositories/{repository}/kite-read', [RepositoryFilesController::class, 'kiteRead'])
