@@ -64,6 +64,10 @@ class GitHubAuthController extends Controller
 
         if (! $user && $githubUser->getEmail()) {
             $user = User::where('email', $githubUser->getEmail())->first();
+
+            if ($user && ! $user->hasVerifiedEmail()) {
+                return $this->requireLoginBeforeConnecting();
+            }
         }
 
         if ($user) {
@@ -83,6 +87,16 @@ class GitHubAuthController extends Controller
         Auth::login($user);
 
         return redirect()->route('kite.onboarding');
+    }
+
+    private function requireLoginBeforeConnecting(): RedirectResponse
+    {
+        redirect()->setIntendedUrl(route('kite.index'));
+
+        return redirect()->route('login')->with(
+            'error',
+            'An account here already uses your GitHub email address, but nobody has confirmed that address, so GitHub was not connected. Log in to that account first, then connect GitHub from the Kite page.',
+        );
     }
 
     /**
