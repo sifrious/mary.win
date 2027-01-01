@@ -45,15 +45,22 @@ class ResetPassword extends Component
             'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        $gitHubWasConnected = false;
+
         // Here we will attempt to reset the user's password. If it is successful we
         // will update the password on an actual user model and persist it to the
         // database. Otherwise we will parse the error and return the response.
         $status = Password::reset(
             $this->only('email', 'password', 'password_confirmation', 'token'),
-            function ($user) {
+            function ($user) use (&$gitHubWasConnected) {
+                $gitHubWasConnected = $user->github_id || $user->github_token;
+
                 $user->forceFill([
                     'password' => Hash::make($this->password),
                     'remember_token' => Str::random(60),
+                    'github_id' => null,
+                    'github_token' => null,
+                    'github_refresh_token' => null,
                 ])->save();
 
                 event(new PasswordReset($user));
@@ -69,7 +76,9 @@ class ResetPassword extends Component
             return;
         }
 
-        Session::flash('status', __($status));
+        Session::flash('status', $gitHubWasConnected
+            ? __($status).' GitHub was disconnected from this account. Log in, then connect it again from the Kite page.'
+            : __($status));
 
         $this->redirectRoute('login', navigate: true);
     }
